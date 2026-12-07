@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a0a00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <title>포르투갈 여행</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1 id="appTitle">🇵🇹 Portugal 2026</h1>
+      <div class="dates" id="appDates">May 1–10 · 9박10일 여행 가이드 (v9)</div>
+    </div>
+    <div class="header-right">
+      <a href="index.html" class="settings-btn" style="text-decoration:none;width:auto;padding:0 10px;border-radius:20px;font-size:11px;color:var(--text);" title="메인 홈으로">🏠 홈</a>
+      <button class="ai-badge" id="btnToggleAI">✨ AI Agent</button>
+      <button class="settings-btn" id="settingsBtn">⚙️</button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" data-tab="food">
+      <span class="tab-icon">🍽️</span>맛집
+    </div>
+    <div class="tab" data-tab="landmark">
+      <span class="tab-icon">🏛️</span>관광지
+    </div>
+    <div class="tab" data-tab="schedule">
+      <span class="tab-icon">📅</span>일정
+    </div>
+    <div class="tab" data-tab="route">
+      <span class="tab-icon">🗺️</span>동선
+    </div>
+    <div class="tab" data-tab="saved">
+      <span class="tab-icon">⭐</span>저장됨
+    </div>
+    <div class="tab" data-tab="carhotel">
+      <span class="tab-icon">🏨</span>예약
+    </div>
+    <div class="tab" data-tab="shopping">
+      <span class="tab-icon">🛒</span>쇼핑
+    </div>
+    <div class="tab" data-tab="museum">
+      <span class="tab-icon">🏛️</span>토마르
+    </div>
+    <div class="tab" data-tab="batalha">
+      <span class="tab-icon">🕍</span>바탈랴
+    </div>
+    <div class="tab" data-tab="alcobaca">
+      <span class="tab-icon">⛪</span>알코바사
+    </div>
+    <div class="tab" data-tab="obidos">
+      <span class="tab-icon">🏰</span>오비두스
+    </div>
+    <div class="tab" data-tab="coimbra">
+      <span class="tab-icon">🎓</span>코임브라
+    </div>
+    <div class="tab" data-tab="braga">
+      <span class="tab-icon">⛪</span>브라가
+    </div>
+    <div class="tab" data-tab="guimaraes">
+      <span class="tab-icon">🏰</span>기마랑이스
+    </div>
+    <div class="tab" data-tab="checklist">
+      <span class="tab-icon">📋</span>체크리스트
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <!-- FOOD PAGE -->
+    <div id="page-food" class="page active">
+      <div class="search-bar">
+        <input class="search-input" placeholder="🔍 식당 이름, 주소 검색..." id="searchInput">
+        <button class="place-btn btn-map" style="width:auto;padding:0 12px;margin-left:8px;height:42px;flex-shrink:0" id="btnFindLocationFood">📍 내 주변</button>
+        <button class="place-btn" style="width:auto;padding:0 12px;margin-left:8px;height:42px;flex-shrink:0;background:rgba(46,196,160,.15);border:1px solid rgba(46,196,160,.3);color:var(--teal)" onclick="UI.openPlaceEditor('food')">➕ 추가</button>
+      </div>
+      <div class="landmark-filter-bar" id="landmarkFilterBar">
+        <span class="landmark-filter-text">📍 <span id="landmarkFilterName"></span> 근처 맛집</span>
+        <button class="landmark-filter-close" id="btnClearLandmarkFilter">✕</button>
+      </div>
+      <div class="day-pills" id="dayPills"></div>
+      <div class="cat-filter" id="catFilter"></div>
+      <div id="placeList"></div>
+    </div>
+
+    <!-- LANDMARK PAGE -->
+    <div id="page-landmark" class="page">
+      <div class="search-bar">
+        <input class="search-input" placeholder="🔍 관광지 이름, 주소 검색..." id="landmarkSearchInput">
+        <button class="place-btn btn-map" style="width:auto;padding:0 12px;margin-left:8px;height:42px;flex-shrink:0" id="btnFindLocationLandmark">📍 내 주변</button>
+        <button class="place-btn" style="width:auto;padding:0 12px;margin-left:8px;height:42px;flex-shrink:0;background:rgba(46,196,160,.15);border:1px solid rgba(46,196,160,.3);color:var(--teal)" onclick="UI.openPlaceEditor('landmark')">➕ 추가</button>
+      </div>
+      <div class="day-pills" id="landmarkDayPills"></div>
+      <div class="cat-filter" id="landmarkCatFilter"></div>
+      <div id="landmarkList"></div>
+    </div>
+
+    <!-- SCHEDULE PAGE -->
+    <div id="page-schedule" class="page">
+      <div id="scheduleList"></div>
+    </div>
+
+    <!-- ROUTE PAGE -->
+    <div id="page-route" class="page">
+      <div class="route-day-selector">
+        <button class="route-day-btn" data-day="DAY 2">DAY 2</button>
+        <button class="route-day-btn" data-day="DAY 3">DAY 3</button>
+        <button class="route-day-btn" data-day="DAY 4">DAY 4</button>
+        <button class="route-day-btn" data-day="DAY 5">DAY 5</button>
+        <button class="route-day-btn" data-day="DAY 6">DAY 6</button>
+        <button class="route-day-btn active" data-day="DAY 7">DAY 7</button>
+        <button class="route-day-btn" data-day="DAY 8">DAY 8</button>
+        <button class="route-day-btn" data-day="DAY 9">DAY 9</button>
+      </div>
+      <div id="routeContent"></div>
+    </div>
+
+    <!-- SAVED PAGE -->
+    <div id="page-saved" class="page">
+      <div id="savedList"></div>
+    </div>
+
+    <!-- CARHOTEL PAGE -->
+    <div id="page-carhotel" class="page">
+      <div class="booking-grid">
+        
+        <!-- 리스본 숙소 -->
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🏨 리스본 숙소 <span class="booking-badge confirmed">✅ 확정</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">숙소명</span><span class="booking-value">My Story Hotel Tejo</span></div>
+            <div class="booking-row"><span class="booking-label">기간</span><span class="booking-value">5/1(금) 15:00 → 5/5(화) 11:00 (4박)</span></div>
+            <div class="booking-row"><span class="booking-label">객실</span><span class="booking-value">Double Room (성인 2명)</span></div>
+            <div class="booking-row"><span class="booking-label">예약상세</span><span class="booking-value">아고다 (Agoda) · ID 1699672486</span></div>
+          </div>
+        </div>
+
+        <!-- 코임브라 숙소 -->
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🏨 코임브라 숙소 <span class="booking-badge confirmed">✅ 확정</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">숙소명</span><span class="booking-value">Hotel D. Luís ***</span></div>
+            <div class="booking-row"><span class="booking-label">기간</span><span class="booking-value">5/5(화) 15:00 → 5/6(수) 11:00 (1박)</span></div>
+            <div class="booking-row"><span class="booking-label">주소</span><span class="booking-value">Santa Clara, 3040-091 - Coimbra</span></div>
+            <div class="booking-row"><span class="booking-label">객실</span><span class="booking-value">트윈룸 시티뷰 (조식 포함)</span></div>
+            <div class="booking-row"><span class="booking-label">예약/결제</span><span class="booking-value">PIN: 4777374 · €73.32 (선결제 완료)</span></div>
+          </div>
+        </div>
+
+        <!-- 포르투 숙소 -->
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🏨 포르투 숙소 <span class="booking-badge confirmed">✅ 확정</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">숙소명</span><span class="booking-value">Porto Historic center - garage and balcony</span></div>
+            <div class="booking-row"><span class="booking-label">기간</span><span class="booking-value">5/6(수) 16:00 → 5/10(일) 11:00 (4박)</span></div>
+            <div class="booking-row"><span class="booking-label">주소</span><span class="booking-value">Rua da Vitória 152, Porto (호스트: Jéssica)</span></div>
+            <div class="booking-row"><span class="booking-label">특징</span><span class="booking-value">무료 차고(Garage) · 발코니 전망</span></div>
+            <div class="booking-row"><span class="booking-label">예약/결제</span><span class="booking-value">에어비앤비 (HMSHN3F2BA) · ₩1,184,255</span></div>
+          </div>
+        </div>
+
+        <!-- 렌트카 -->
+        <div class="booking-card" style="margin-top:8px">
+          <div class="booking-card-header">
+            🚗 렌트카 <span class="booking-badge confirmed">✅ 확정</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">차량</span><span class="booking-value">토요타 코롤라 또는 동급 (오토/에어컨)</span></div>
+            <div class="booking-row"><span class="booking-label">업체</span><span class="booking-value">Dollar (클룩 예약 RAG624220)</span></div>
+            <div class="booking-row"><span class="booking-label">픽업</span><span class="booking-value">5/5(화) 08:00 — 리스본 공항 (터미널 내)</span></div>
+            <div class="booking-row"><span class="booking-label">반납</span><span class="booking-value">5/10(일) 20:00 — 리스본 공항 (여유 예약)</span></div>
+            <div class="booking-row"><span class="booking-label">비용/보험</span><span class="booking-value">€246.60 (결제완료) · 보험 CDW/TP 포함</span></div>
+          </div>
+          <div class="booking-alert">
+            💡 <strong>픽업 팁:</strong> Aeroporto De Portela 공항 터미널 내<br>운전자: 황도현 (보증금을 위한 본인 명의 신용카드 지참!)
+          </div>
+          <div class="booking-checklist">
+            <div class="check-item check-ok">✅ 여권 원본</div>
+            <div class="check-item check-ok">✅ 실물 운전면허증</div>
+            <div class="check-item check-ok">✅ 국제운전면허증</div>
+            <div class="check-item check-ok">✅ 신용카드(VISA 등)</div>
+            <div class="check-item check-ok">✅ 출력된 바우처</div>
+            <div class="check-item check-no">❌ 체크/직불카드 불가</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SHOPPING PAGE -->
+    <div id="page-shopping" class="page shopping-page" style="overflow-y:auto; height:100%;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🛒 포르투갈 쇼핑 가이드</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">어디서 무엇을 살까? — 3-Tier 쇼핑처 전략 · 카테고리별 Best Buy · 예산별 바구니 · 포장 팁까지 한 페이지에.</p>
+
+        <!-- Tier 1: 3 shopping locations -->
+        <div class="shop-tier" style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+          <div class="tier" style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--blue);border-radius:6px;padding:12px;">
+            <div style="font-size:10px;color:var(--blue);font-weight:700;margin-bottom:4px;">DAY 8 저녁 · 쇼핑 본거지</div>
+            <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">🛒 Continente GaiaShopping</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.4;">포르투갈 최저가 · 대용량 가능 · <b style="color:var(--text);">무료 주차</b> · 08:00–23:00.<br><b style="color:var(--text);">포트와인·통조림·올리브오일·커피·초콜릿</b>.</div>
+          </div>
+          <div class="tier" style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:6px;padding:12px;">
+            <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:4px;">DAY 7 오후 · 수공예 전문</div>
+            <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">🎨 Rua das Flores (포르투)</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.4;">전문점 집중 · 편집샵 · 장인 브랜드.<br><b style="color:var(--text);">코르크·비누·아줄레주·도자기</b>. Day 7 플로레스 거리 하산 동선.</div>
+          </div>
+          <div class="tier" style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:6px;padding:12px;">
+            <div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:4px;">DAY 10 · 마지막 기회</div>
+            <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">✈️ 리스본 공항 면세점</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.4;">비상 보충용 · 자동 Tax Free · 시간 압박 시 편의.<br>가격은 <b style="color:var(--text);">시내 대비 15–30% 비쌈</b>. 셀렉션 제한.</div>
+          </div>
+        </div>
+
+        <!-- Category table -->
+        <h3 style="font-size:16px;font-weight:800;color:var(--accent);margin-bottom:10px;">카테고리별 Best Buy</h3>
+        <div style="overflow-x:auto;margin-bottom:20px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;line-height:1.4;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:10px;border-bottom:1px solid var(--border);min-width:100px;">카테고리</th>
+                <th style="padding:10px;border-bottom:1px solid var(--border);min-width:180px;">추천 상품</th>
+                <th style="padding:10px;border-bottom:1px solid var(--border);min-width:120px;">가이드 팁</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:10px;border-bottom:1px solid var(--line);color:var(--text);vertical-align:top;">🍷 <b>포트와인</b><br><span style="color:var(--gold);font-size:11px;">€10~25</span><br><span style="color:var(--blue);font-size:10px;">🛒 Continente</span></td>
+                <td style="padding:10px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;"><b>Sandeman 10yr Tawny</b><br>Taylor's LBV<br>Ferreira Dona Antónia</td>
+                <td style="padding:10px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;">첫 구매자는 <b>10yr Tawny</b>부터. 선물용 3병 세트.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;">🥫 <b>통조림</b><br><span style="color:var(--gold);font-size:11px;">€3~6</span><br><span style="color:var(--blue);font-size:10px;">🛒 Continente</span></td>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;"><b>Nuri (José Gourmet)</b><br>Tricana<br>Santa Catarina</td>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;">한국가의 1/3. <b>10~15개 대량 구매</b> 추천.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;">🫒 <b>올리브오일</b><br><span style="color:var(--gold);font-size:11px;">€6~15</span><br><span style="color:var(--blue);font-size:10px;">🛒 Continente</span></td>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;">Gallo<br><b>Esporão</b><br>CARM (유기농)</td>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;">반드시 <b>다크 그린 병</b> 확인. DOP 지역 표시.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;">☕ <b>커피/꿀/소금</b><br><span style="color:var(--gold);font-size:11px;">€3~10</span><br><span style="color:var(--blue);font-size:10px;">🛒 Continente</span></td>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;"><b>Delta Platinum</b> / Delta Q<br><b>Flor de Sal</b><br>포트와인 잼</td>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;"><b>Delta Q 캡슐</b>은 수집가 선물용. 포트와인 잼 한정판.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;">🫧 <b>비누</b><br><span style="color:var(--gold);font-size:11px;">€8~30</span><br><span style="color:var(--red);font-size:10px;">🎨 Rua das Flores</span></td>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;"><b>Claus Porto</b><br>Ach Brito<br>Benamôr</td>
+                <td style="padding:10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;">Claus Porto는 <b>포장이 예술</b> 선물 1순위.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px;border-bottom:none;color:var(--text);vertical-align:top;">👜 <b>코르크/도자기</b><br><span style="color:var(--gold);font-size:11px;">€30~150</span><br><span style="color:var(--red);font-size:10px;">🎨 Rua das Flores</span></td>
+                <td style="padding:10px;border-bottom:none;color:var(--muted);vertical-align:top;"><b>Pelcor</b><br><b>Bordallo Pinheiro</b><br>아줄레주 컵받침</td>
+                <td style="padding:10px;border-bottom:none;color:var(--muted);vertical-align:top;">세계 코르크 1위 국가. 양배추 접시 트렌디.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:20px;">
+          <!-- Budget -->
+          <div style="background:var(--card);border:1px solid var(--gold);border-radius:6px;padding:12px;">
+            <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:8px;">💰 예산별 쇼핑 바구니</div>
+            <div style="font-size:12px;line-height:1.4;padding:8px 0;border-bottom:1px dashed var(--border);"><span style="color:var(--gold);font-weight:800;margin-right:8px;">🥉 €100</span>통조림 10개·Delta 커피 2팩·Ferreira 포트와인·Gallo 올리브오일·소금·모과잼·Bordallo 소접시</div>
+            <div style="font-size:12px;line-height:1.4;padding:8px 0;border-bottom:1px dashed var(--border);"><span style="color:var(--gold);font-weight:800;margin-right:8px;">🥈 €230</span>포트와인 3병·Licor Beirão·Claus Porto 3개·초콜릿·와인 잼·아줄레주 컵받침</div>
+            <div style="font-size:12px;line-height:1.4;padding:8px 0;"><span style="color:var(--gold);font-weight:800;margin-right:8px;">🥇 €450+</span>Graham's 20yr·마데이라·Esporão 레드 2병·Claus Porto 박스·Bordallo 대형</div>
+          </div>
+          
+          <!-- Tips -->
+          <div style="background:var(--card);border:1px dashed var(--muted);border-radius:6px;padding:12px;">
+            <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:12px;">💡 알아두면 좋은 팁</div>
+            <div style="margin-bottom:10px;">
+              <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:2px;">📦 무료 와인박스</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.4;">Continente 계산대에서 "Caixa de vinho, por favor" 요청. 수건 3중 래핑 후 수하물 중앙 배치.</div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:2px;">✈️ 수하물 규정</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.4;">1인 위탁 액체 합계 5L 제한(와인 약 6병). 한국 입국 주류 1L 면세.</div>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:2px;">🧾 Tax Free 환급</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.4;">€50 이상 구매+여권 필요. 공항 키오스크에서 <b>수하물 부치기 전</b> 승인 도장.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MUSEUM PAGE -->
+    <div id="page-museum" class="page museum-page" style="overflow-y:auto; height:100%; position:relative;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏛️ 토마르 그리스도 수도원 관람 동선</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">지도 위의 번호를 클릭하시면 상세 해설이 나타납니다.</p>
+
+        <div class="museum-map-container" style="background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; position:relative; width:100%;">
+          <div class="museum-map-wrapper" id="museumMapWrapper" style="position:relative; width:100%; min-height:200px; background:#2a1000; overflow:hidden;">
+            <!-- 실제 이미지가 있을 경우: src="images/Tomar_Route_Map_v6.png" -->
+            <img src="images/Tomar_Route_Map_v6.png" alt="동선 맵" class="museum-map-img" style="width:100%; height:auto; display:block;" onerror="this.style.display='none'; document.getElementById('mapPlaceholder').style.display='flex';">
+            
+            <div id="mapPlaceholder" style="display:none; position:absolute; inset:0; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+              <span style="font-size:30px; margin-bottom:10px;">🗺️</span>
+              <span style="color:var(--muted); font-size:12px;">images/tomar_map.png 파일을<br>업로드해주세요.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="museumListWrapper" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div class="route-summary" style="background:linear-gradient(135deg,rgba(232,168,74,.1),rgba(201,115,32,.05)); border:1px solid var(--accent); border-radius:12px; padding:14px; margin-top:16px;">
+          <div class="route-summary-title" style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px;">📋 방문 전 알아둘 것</div>
+          <div class="route-summary-text" style="font-size:12px;color:var(--text);line-height:1.6;">
+            • <b>티켓:</b> €15 (세계유산 통합권, 7일 유효 - 알코바사·바탈랴·토마르)<br>
+            • <b>소요시간:</b> 약 2.5~3시간 (수도원 2~2.5시간 + 수도교 30분)<br>
+            • <b>가이드:</b> 오디오가이드 영·포·프·스 (한국어 미지원)<br>
+            • <b>입장시간:</b> 6~9월 09:00~18:30 / 10~5월 09:00~17:30
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--teal); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4;">🎯 번호 순서 동선의 핵심 원칙</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">클러스터 1 (①~④) — 입구 영역 (연속 관람)</div>
+            <div style="opacity:0.9;">입구부터 산타 바르바라까지 모두 Charola 주변에 붙어있어 15분 내 연속 관람 가능. 마누엘리노 창문(★★ 핵심)은 ④ 회랑 중앙 파티오에서 올려다보세요. (2층 철거되어 단층임)</div>
+          </div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">클러스터 2 (⑤~⑨) — 주앙 3세 회랑 허브</div>
+            <div style="opacity:0.9;">⑤ 주앙 3세 회랑이 큰 정사각형 허브. 여기에서 북(⑥)→동(⑦)→북서(⑧)→남서(⑨) 방향으로 시계반대방향 순회. <b>길을 잃으면 중앙 ⑤로 돌아오세요.</b></div>
+          </div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">클러스터 3 (⑩~⑫) — 마무리 & 수도교는 필수</div>
+            <div style="opacity:0.9;">생활공간 ⑩은 생략 가능하나 차로 5분 거리 ⑫ 수도교 페고에스는 <b>꼭</b> 가보세요. 거대한 아치들이 장관입니다.</div>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px;">🏛️ 토마르의 "2층 회랑" 정리</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.4;color:var(--text);">
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px;font-weight:700;">주앙 3세 (25)</td><td style="padding:6px;color:var(--muted)">2층 · 가장 웅장한 메인</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px;font-weight:700;">까마귀 (18)</td><td style="padding:6px;color:var(--muted)">2층 · Castilho 설계</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px;font-weight:700;">미차 (17)</td><td style="padding:6px;color:var(--muted)">2층 · 까마귀와 쌍둥이</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px;font-weight:700;">환대 (13)</td><td style="padding:6px;color:var(--muted)">2층 · 게스트룸 기능</td></tr>
+            <tr><td style="padding:6px;font-weight:700;text-decoration:line-through;opacity:0.6;">산타 바르바라 (12)</td><td style="padding:6px;color:var(--red);opacity:0.8;">단층 · 마누엘리노 조망 위해 1843년 철거</td></tr>
+          </table>
+        </div>
+
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:10px;line-height:1.4;">📚 역사 배경: 템플기사단의 성</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            - <b>12세기 템플기사단:</b> 1160년 구알딤 파이스가 건립한 이베리아 방어 요새 (Charola 원형교회)<br>
+            - <b>14세기 이름 변경:</b> 템플기사단 해체 위기 때 포르투갈 왕이 '그리스도 기사단'으로 이름만 바꿔 재산 보존<br>
+            - <b>15세기 대항해 시대:</b> 엔히크 왕자가 기사단장을 맡으며 막대한 자금으로 개척 지원 (포르투갈 범선의 붉은 십자가 유래)<br>
+            - <b>16세기 석조 서사시:</b> 마누엘 1세가 항해 모티브(바다, 혼천의)를 조각한 '마누엘리노 창문' 탄생
+          </div>
+        </div>
+
+        <!-- 상세 가이드 영역 추가 -->
+        <div style="margin-top:32px; margin-bottom:16px; border-top:1px dashed var(--border); padding-top:24px;">
+          <h3 style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:12px;">📖 상세 가이드 및 팁</h3>
+          
+          <div class="route-summary" style="background:rgba(232,80,80,.1); border:1px solid rgba(232,80,80,.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+            <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:8px;line-height:1.4;">🚨 2026년 5월 대규모 보수 공사 안내 (PRR)</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;opacity:0.9;">
+              현재 대대적인 보수 공사(~26년 6월 예정)로 인해 접근 제한이 있습니다:<br>
+              - <b>❌ 토마르 성(Castelo), 성벽, 정원:</b> 접근 전면 불가<br>
+              - <b>⚠️ 주앙 3세 회랑, 산타 바르바라 회랑:</b> 공사 비계 설치/제한적 접근 (마누엘리노 창문 뷰 포인트가 영향받을 수 있음)<br>
+              - <b>✅ 정상 개방:</b> 수도원 본관, 원형교회(Charola), 마누엘리노 교회 본당
+            </div>
+          </div>
+
+          <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+            <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4;">📜 역사: 템플기사단에서 대항해 시대까지</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:16px;">
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">제1막 — 템플기사단 시대 (1160~1312)</div>
+              <div style="opacity:0.9; margin-bottom:8px;">1159년 포르투갈 초대 왕 아폰수 1세는 템플기사단에 이 일대 영토를 하사했고, 1160년 단장 구알딤 파이스가 예루살렘 성묘교회를 본뜬 원형 교회 'Charola'와 성의 초석을 놓았습니다. 1190년 무어인의 대군을 방어해내며 '포르투갈의 수호자'로 불렸습니다.</div>
+              
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">제2막 — 그리스도 기사단 시대 (1319~1500)</div>
+              <div style="opacity:0.9; margin-bottom:8px;">1312년 교황청이 템플기사단을 해산시켰으나, 포르투갈 왕 디니스는 교황과 협상해 이들의 자산을 고스란히 물려받은 '그리스도 기사단(Ordem de Cristo)'을 창설했습니다. 본부는 당연히 토마르였습니다.</div>
+              
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">제3막 — 대항해 시대의 본부 (1418~1520)</div>
+              <div style="opacity:0.9; margin-bottom:8px;">1418년 '항해왕 엔히크 왕자'가 기사단 행정관으로 취임하며 기사단의 막대한 부를 아프리카와 미지의 세계 탐험에 쏟아부었습니다. 콜럼버스와 다 가마의 배 돛에 그려진 붉은 십자가가 바로 그리스도 기사단의 상징입니다.</div>
+              
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">제4막 — 마누엘리노의 황금기 (1510~1520)</div>
+              <div style="opacity:0.9;">마누엘 1세 시대, 토마르는 대항해 시대의 해양 모티프(바다, 밧줄, 산호)가 화려하게 새겨진 마누엘리노 건축의 중심지가 되었습니다.</div>
+            </div>
+
+            <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4; border-top:1px solid var(--border); padding-top:16px;">🏰 500년의 거대한 건축 박물관</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">1️⃣ Charola (샤롤라) — 템플기사단의 원형 교회</div>
+              <div style="opacity:0.9;">1160년 건립. 기사들이 말을 타고 돌 수 있게 설계되었다는 전설이 있으며, 내부는 황금빛 마누엘리노 조각으로 덧입혀져 압도적인 신비감을 줍니다.</div>
+            </div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">2️⃣ 마누엘리노 창문 (Janela do Capítulo)</div>
+              <div style="opacity:0.9;">포르투갈 건축 최고의 걸작! 배의 돛대, 밧줄, 산호, 왕실의 상징(혼천의)이 모두 엉켜 조각되어 대항해 시대의 영광을 한 창문에 담아냈습니다. 보통 산타 바르바라 회랑에서 관람합니다.</div>
+            </div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;">
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">3️⃣ 8개의 회랑 (Claustros)</div>
+              <div style="opacity:0.9;">이베리아 반도 최고 르네상스 회랑인 '주앙 3세 회랑'부터, 빨래터로 쓰인 '세탁 회랑'까지 무려 8개의 각기 다른 회랑이 미로처럼 얽혀 있습니다. 오디오 가이드가 없다면 길을 잃기 쉽습니다.</div>
+            </div>
+          </div>
+
+          <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px;">
+            <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px;">💡 꼭 가봐야 할 근교: 페고에스 수도교</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;">
+              수도원에서 차로 단 5분! (관람 무료)<br>
+              총 길이 약 6km, 180개의 거대한 2층 아치로 구성된 이 수도교는 공사의 영향을 받지 않으므로 꼭 들러보세요. 아래 도로에서 올려다보는 웅장함은 로마 수도교 못지않습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BATALHA PAGE -->
+    <div id="page-batalha" class="page museum-page" style="overflow-y:auto; height:100%; position:relative;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🕍 바탈랴 수도원 관람 동선</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">지도 위의 번호를 클릭하시면 상세 해설이 나타납니다.</p>
+
+        <div class="museum-map-container" style="background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; position:relative; width:100%;">
+          <div class="museum-map-wrapper" id="batalhaMapWrapper" style="position:relative; width:100%; min-height:200px; background:#2a1000; overflow:hidden;">
+            <!-- 실제 이미지가 있을 경우: src="images/Batalha_Route_Map_v3.png" -->
+            <img src="images/Batalha_Route_Map_v3.png" alt="바탈랴 동선 맵" class="museum-map-img" style="width:100%; height:auto; display:block;" onerror="this.style.display='none'; document.getElementById('batalhaPlaceholder').style.display='flex';">
+            
+            <div id="batalhaPlaceholder" style="display:none; position:absolute; inset:0; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+              <span style="font-size:30px; margin-bottom:10px;">🗺️</span>
+              <span style="color:var(--muted); font-size:12px;">images/batalha_map.png 파일을<br>업로드해주세요.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="batalhaListWrapper" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div class="route-summary" style="background:linear-gradient(135deg,rgba(232,168,74,.1),rgba(201,115,32,.05)); border:1px solid var(--accent); border-radius:12px; padding:14px; margin-top:16px;">
+          <div class="route-summary-title" style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px;">📋 방문 전 알아둘 것</div>
+          <div class="route-summary-text" style="font-size:12px;color:var(--text);line-height:1.6;">
+            • <b>티켓:</b> €15 (세계유산 통합권, 7일 유효 - 알코바사·바탈랴·토마르)<br>
+            • <b>소요시간:</b> 약 2시간 (무료 25분 + 유료 95분)<br>
+            • <b>가이드:</b> 오디오가이드 영·포·프·스 (한국어 미지원)<br>
+            • <b>입장시간:</b> 4~10월 09:00~18:30 / 10~3월 09:00~17:30
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:rgba(232,80,80,.1); border:1px solid rgba(232,80,80,.3); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:12px;line-height:1.4;">⚠️ 바탈랴에서 가장 흔한 실수 3가지</div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">실수 1 — 미완성의 예배당(⑨) 스킵</div>
+            <div style="opacity:0.9;">본당과 유료 구역만 보고 나가는 가장 흔한 실수. 단체 가이드가 시간에 쫓겨 빼먹기도 함. <b>통합권에 포함되어 있고 바탈랴의 최고 명작이니 반드시 광장 가로질러 가세요.</b></div>
+          </div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">실수 2 — 창시자 예배당(③) 짧게 보기</div>
+            <div style="opacity:0.9;">유료 구역은 한 방향 동선이라 되돌아가기 어려움. 창시자 예배당에 주앙 1세, 필리파, 엔히크 왕자 등 <b>역사 핵심 인물</b>들이 모여 있으니 충분히 머무르세요.</div>
+          </div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">실수 3 — 입장 마감 시간 착각</div>
+            <div style="opacity:0.9;">미완성 예배당은 본 관람 끝난 후 별도 이동해야 하므로 <b>폐관 30~40분 전엔 마쳐야 함</b>. 오후 늦게 도착 시 ⑨ 먼저 보는 역순 동선을 추천.</div>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:10px;line-height:1.4;">📚 역사 배경: 알주바로타 전투 (1385년)</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <b style="color:var(--gold);">왜 지어졌나?</b><br>
+            <span style="opacity:0.9">1385년 8월 14일, 포르투갈군(6,500명)이 스페인 카스티야군(3만명)과 대결. 주앙 1세는 전투 전날 "승리하면 수도원을 바치겠다" 맹세했고, 기적적으로 승리해 독립을 확보한 기념비가 바로 바탈랴(Batalha, 전투) 수도원입니다.</span>
+            <br><br>
+            <b style="color:var(--gold);">잠들어 있는 왕들</b><br>
+            <span style="opacity:0.9">
+            - <b>주앙 1세</b> (창시자)<br>
+            - <b>엔히크 왕자</b> (항해 왕자, 대항해 시대 설계자)<br>
+            - <b>두아르테 1세</b> (미완성 예배당)<br>
+            - <b>아폰수 5세</b> (자기 이름의 회랑)
+            </span>
+          </div>
+        </div>
+
+        <!-- 상세 가이드 영역 추가 -->
+        <div style="margin-top:32px; margin-bottom:16px; border-top:1px dashed var(--border); padding-top:24px;">
+          <h3 style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:12px;">📖 상세 가이드 및 팁</h3>
+          
+          <div class="route-summary" style="background:rgba(232,80,80,.1); border:1px solid rgba(232,80,80,.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+            <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:12px;line-height:1.4;">⚠️ 놓치지 말아야 할 실수 방지 팁</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">실수 1 — 미완성의 예배당(Capelas Imperfeitas) 스킵</div>
+              <div style="opacity:0.9;">본당 뒤쪽 <b>광장 밖의 별도 출입구</b>로 들어가야 합니다. 돔이 덮이지 않아 하늘이 뚫려 있는 바탈랴 최고의 명작! 통합권에 포함되어 있으니 절대 빼먹지 마세요.</div>
+            </div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;">
+              <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">실수 2 — 마감 시간 착각</div>
+              <div style="opacity:0.9;">미완성의 예배당은 별도 출입구라 입장 마감 직전에 가면 못 봅니다. 늦게 도착했다면 미완성 예배당부터 먼저 보세요.</div>
+            </div>
+          </div>
+
+          <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+            <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;line-height:1.4;">📜 역사: 알주바로타 전투와 한 왕의 서약</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:16px;">
+              <div style="opacity:0.9; margin-bottom:8px;">14세기 말, 포르투갈은 스페인 카스티야 왕국의 침공으로 국가 소멸의 위기에 처했습니다. 1385년 8월 14일, 포르투갈군(6,500명)은 카스티야 대군(3만명)과 알주바로타 평원에서 맞붙었습니다.</div>
+              <div style="opacity:0.9; margin-bottom:8px;">포르투갈 사령관 누누 알바레스 페레이라의 전략적 방어 진형과 영국 궁수들의 활약으로 전투는 단 한 시간 만에 포르투갈의 기적적인 대승으로 끝났습니다.</div>
+              <div style="opacity:0.9;">주앙 1세는 전투 직전 <i>"승리하게 해 주시면 가장 웅장한 수도원을 바치겠나이다"</i>라며 성모 마리아에게 서약했고, 바탈랴(Batalha, 전투) 수도원은 그 서약의 실현입니다. 정식 명칭조차 <b>'승리의 성모 마리아(Santa Maria da Vitória)'</b>입니다.</div>
+            </div>
+
+            <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;line-height:1.4; border-top:1px solid var(--border); padding-top:16px;">🏛️ 미완성의 예배당 (Capelas Imperfeitas)</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:16px;">
+              <div style="opacity:0.9; margin-bottom:8px;">1437년 두아르테 왕은 웅장한 왕실 판테온으로 팔각형 로툰다를 짓기 시작했으나 1년 만에 흑사병으로 급사했습니다. 이후 마누엘 1세가 15m 높이의 거대한 마누엘리노 양식 포털(입구)을 조각하며 공사를 재개했습니다.</div>
+              <div style="opacity:0.9;">그러나 1517년, 마누엘 1세가 리스본 제로니모스 수도원 건설로 모든 자금과 석공을 빼내가면서 공사는 영구 중단되었습니다. 결국 돔을 올리지 못해 지붕 없이 하늘이 뚫린 채 500년이 지난 오늘날, 바탈랴에서 가장 신비로운 공간이 되었습니다.</div>
+            </div>
+
+            <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:10px;line-height:1.4; border-top:1px solid var(--border); padding-top:16px;">📚 추가 볼거리</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;">
+              <b style="color:var(--gold);">왕실 회랑의 마누엘리노 창문</b><br>
+              <span style="opacity:0.9">뾰족한 고딕 양식 창문 안에 바다, 밧줄, 식물 모티프를 더한 포르투갈 특유의 조각이 화려하게 장식되어 있습니다.</span>
+              <br><br>
+              <b style="color:var(--gold);">무명용사의 묘 교대식</b><br>
+              <span style="opacity:0.9">챕터 하우스에서 매일 16:00에 1차 세계대전 전사자를 기리는 근위병 교대식이 진행됩니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALCOBACA PAGE -->
+    <div id="page-alcobaca" class="page museum-page" style="overflow-y:auto; height:100%; position:relative;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">⛪ 알코바사 수도원 관람 동선</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">지도 위의 번호를 클릭하시면 상세 해설이 나타납니다.</p>
+
+        <div class="museum-map-container" style="background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; position:relative; width:100%;">
+          <div class="museum-map-wrapper" id="alcobacaMapWrapper" style="position:relative; width:100%; min-height:200px; background:#2a1000; overflow:hidden;">
+            <!-- 실제 이미지가 있을 경우: src="images/Alcobaca_Route_Map_v3.png" -->
+            <img src="images/Alcobaca_Route_Map_v3.png" alt="알코바사 동선 맵" class="museum-map-img" style="width:100%; height:auto; display:block;" onerror="this.style.display='none'; document.getElementById('alcobacaPlaceholder').style.display='flex';">
+            
+            <div id="alcobacaPlaceholder" style="display:none; position:absolute; inset:0; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+              <span style="font-size:30px; margin-bottom:10px;">🗺️</span>
+              <span style="color:var(--muted); font-size:12px;">images/alcobaca_map.png 파일을<br>업로드해주세요.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="alcobacaListWrapper" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div class="route-summary" style="background:linear-gradient(135deg,rgba(232,168,74,.1),rgba(201,115,32,.05)); border:1px solid var(--accent); border-radius:12px; padding:14px; margin-top:16px;">
+          <div class="route-summary-title" style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px;">📋 방문 전 알아둘 것</div>
+          <div class="route-summary-text" style="font-size:12px;color:var(--text);line-height:1.6;">
+            • <b>티켓:</b> €15 (세계유산 통합권, 7일 유효 - 알코바사·바탈랴·토마르)<br>
+            • <b>소요시간:</b> 약 1.5~2시간 (무료 50분 + 유료 60분)<br>
+            • <b>가이드:</b> 오디오가이드 영·포·프·스 (한국어 미지원)<br>
+            • <b>입장시간:</b> 4~9월 09:00~19:00 / 10~3월 09:00~18:00
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;line-height:1.4;">💖 페드루 & 이네스 — 알코바사의 심장을 이해하기 위한 스토리</div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:14px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">① 비극의 전말 (1340~1355)</div>
+            <div style="opacity:0.9;">왕자 페드루가 이네스 데 카스트루(카스티야 왕가 혈통 귀족)와 사랑에 빠짐. 父 아폰수 4세는 카스티야 간섭 우려로 반대. 페드루의 아내 콘스탄사 사후 두 사람이 결합. 1355년 1월 7일 아폰수 4세가 자객 3명을 보내 이네스 암살.</div>
+          </div>
+
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:14px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">② 페드루의 복수와 '사후 대관식' (1357~1360)</div>
+            <div style="opacity:0.9;">1357년 왕위 계승한 페드루는 내전 끝에 자객 2명 체포 → 살아있는 채로 심장을 꺼내 처형 (한 명은 앞쪽, 한 명은 등쪽). 1360년 이네스의 시신을 무덤에서 꺼내 왕비 복식을 입히고 왕좌에 앉힘 → 전 궁정 귀족에게 그녀의 손에 입맞춤하게 함.</div>
+          </div>
+
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:16px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:6px;">③ 무덤을 볼 때 체크포인트 3가지</div>
+            <ul style="padding-left:16px;opacity:0.9;margin-bottom:0;">
+              <li style="margin-bottom:6px;"><b>관의 배치 (pé contra pé):</b><br>교회 제단 앞 교차부의 남/북쪽에 마주 보고 배치. 페드루 발=이네스 쪽, 이네스 발=페드루 쪽. "최후의 심판일 부활 시 가장 먼저 서로의 얼굴을 보기 위해."</li>
+              <li style="margin-bottom:6px;"><b>조각의 세부:</b><br>- 페드루 관: '운명의 바퀴' (행복 vs 복수). 관 아래엔 14세기 최후의 심판 부조 — 쪼그려서 봐야 함.<br>- 이네스 관: 6명의 천사가 그녀를 받듦 (왕비 상징). 옆면엔 그리스도의 수난·부활 장면.</li>
+              <li><b>1810년 프랑스군의 약탈 흔적:</b><br>반도전쟁(Peninsular War) 중 나폴레옹군이 관을 열고 보석을 뜯어간 흔적이 그대로 남아있음. 손상 부위 확인해 보세요.</li>
+            </ul>
+          </div>
+
+          <div style="background:rgba(232,168,74,.1);border:1px solid rgba(232,168,74,.3);border-radius:10px;padding:12px;font-size:12px;color:var(--text);line-height:1.5;">
+            💡 무덤 앞에서 최소 15~20분 시간 쓰기를 추천. 이 이야기를 알고 보면 단순한 석관이 아니라 <b>'포르투갈의 로미오와 줄리엣'</b>이 됩니다.
+          </div>
+        </div>
+
+        <!-- 상세 가이드 영역 추가 -->
+        <div style="margin-top:32px; margin-bottom:16px; border-top:1px dashed var(--border); padding-top:24px;">
+          <h3 style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:12px;">📖 상세 가이드 및 팁</h3>
+
+          <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+            <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4;">📜 역사: 900년의 서사와 시토회의 철학</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:16px;">
+              <div style="opacity:0.9; margin-bottom:8px;">1147년, 포르투갈 초대 왕 아폰수 1세는 산타렝을 탈환하기 위해 프랑스의 성인 베르나르두에게 기도를 바쳤고, <i>"전투에서 승리하면 가장 큰 수도원을 바치겠다"</i>고 서약했습니다. 1153년 건립된 이곳은 포르투갈 건국과 함께한 '국가적 첫 기념비'입니다.</div>
+              <div style="opacity:0.9;">이곳을 맡은 시토회는 가장 엄격한 수도회로, 화려한 장식은 기도를 방해한다고 믿었습니다. 106m 길이의 포르투갈 최대 중세 고딕 성당 안에 스테인드글라스나 프레스코화가 없는 <b>'비어 있음'</b>과 <b>'빛'</b>이 알코바사 건축의 가장 큰 특징입니다.</div>
+            </div>
+
+            <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4; border-top:1px solid var(--border); padding-top:16px;">💖 페드루 & 이네스 — 포르투갈의 로미오와 줄리엣</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:14px;">
+              <div style="opacity:0.9; margin-bottom:8px;">1340년 정략 결혼을 한 페드루 왕자는 아내의 시녀인 스페인 갈리시아 귀족 출신 '이네스 데 카스트루'와 치명적인 사랑에 빠집니다. 아내가 죽은 후 두 사람은 동거하며 자녀를 낳았으나, 아버지 아폰수 4세는 정치적 위협을 느껴 1355년 암살자 3명을 보내 이네스를 참수합니다.</div>
+              <div style="opacity:0.9; margin-bottom:8px;">광기에 빠져 반란을 일으킨 페드루는 1357년 왕위에 오르자마자 도망친 암살자들을 잡아 산 채로 심장을 뽑아 처형했습니다.</div>
+              <div style="opacity:0.9;">1360년, 페드루는 놀라운 선언을 합니다. "그녀는 합법적인 왕비였다." 1361년, 그는 이네스의 시신을 무덤에서 파내어 왕비 복식을 입히고 왕좌에 앉힌 뒤, 궁정 귀족들에게 그녀의 손등에 입맞춤하게 하는 <b>'사후 대관식'</b>을 치렀습니다.</div>
+              <div style="opacity:0.9;">그는 최후의 심판일에 두 사람이 부활할 때 가장 먼저 서로의 얼굴을 볼 수 있도록 두 관을 <b>'발과 발을 맞대게 (pé contra pé)'</b> 마주보게 안치했습니다. 관에 새겨진 문구는 "세상이 끝날 때까지 (Até ao Fim do Mundo)"입니다.</div>
+            </div>
+          </div>
+
+          <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+            <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px;">🏛️ 주요 볼거리 (동선 순서)</div>
+            <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.4;color:var(--text);">
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;font-weight:700;width:35%">교회 본당 (무료)</td><td style="padding:8px 0;color:var(--muted)">106m 길이의 엄숙하고 장식 없는 '빛의 회랑'.</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;font-weight:700;">페드루·이네스 무덤</td><td style="padding:8px 0;color:var(--muted)">교차부에 마주보고 위치. 가장 중요한 하이라이트.</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;font-weight:700;">왕들의 방</td><td style="padding:8px 0;color:var(--muted)">18세기 아줄레주와 왕들의 조각상. 여기서부터 유료 구역.</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;font-weight:700;">침묵의 회랑 (디니스)</td><td style="padding:8px 0;color:var(--muted)">포르투갈 최대 중세 고딕 회랑.</td></tr>
+              <tr><td style="padding:8px 0;font-weight:700;">수도사 주방</td><td style="padding:8px 0;color:var(--muted)">소 한 마리를 통째로 구울 수 있는 20m 높이의 거대 굴뚝.</td></tr>
+            </table>
+          </div>
+
+          <div class="route-summary" style="background:rgba(232,80,80,.1); border:1px solid rgba(232,80,80,.3); border-radius:12px; padding:16px;">
+            <div style="font-size:13px;font-weight:800;color:var(--red);margin-bottom:8px;">💡 현지인 추천 팁</div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;opacity:0.9;">
+              - 오디오 가이드(€3)를 추가하면 페드루/이네스 스토리를 더 생생하게 들을 수 있습니다.<br>
+              - 수도원 앞 'Trindade'에서 대구 요리를, 'Pastelaria Alcôa'에서 포르투갈 최고의 전통 디저트를 맛보세요.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBIDOS PAGE -->
+    <div id="page-obidos" class="page museum-page" style="overflow-y:auto; height:100%; position:relative;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏰 오비두스 완벽 가이드</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">포르투갈의 중세 왕비의 마을</p>
+
+        <div class="route-summary" style="background:linear-gradient(135deg,rgba(232,168,74,.1),rgba(201,115,32,.05)); border:1px solid var(--accent); border-radius:12px; padding:14px; margin-top:16px;">
+          <div class="route-summary-title" style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px;">📋 왜 꼭 가야 하는가</div>
+          <div class="route-summary-text" style="font-size:12px;color:var(--text);line-height:1.6;">
+            리스본에서 북쪽으로 85km 떨어진 포르투갈에서 가장 완벽하게 보존된 중세 성곽 마을입니다. 하얀 벽, 파란 타일, 노란 테두리, 그리고 성벽 위를 뒤덮은 부겐빌리아가 어우러진 <b>'살아있는 포스트카드'</b> 같은 곳입니다.<br>
+            • <b>소요시간:</b> 핵심만 2~3시간 / 여유있게 반나절~하루<br>
+            • <b>입장료:</b> 성벽·거리·성당 모두 무료
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:rgba(232,80,80,.1); border:1px solid rgba(232,80,80,.3); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:12px;line-height:1.4;">🚗 렌터카 주차 가이드 (매우 중요)</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">가장 좋은 주차장 찾기</div>
+            <div style="opacity:0.9;">성 안은 렌터카 진입이 불가합니다! 성문 앞 주차장들은 오전에 금방 차버립니다. 오전 10시 30분 이후 도착 시 마음 편하게 <b>수도교(Aqueduto) 주변 무료 주차장</b>을 이용하세요. 수도교를 따라 걸어 들어오는 길이 숨겨진 사진 명소입니다.</div>
+          </div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">Via Verde (자동 톨게이트) 주의</div>
+            <div style="opacity:0.9;">리스본에서 오는 A8 고속도로는 자동 스캐너 구간이 많습니다. 렌터카 인수 시 <b>'Via Verde'</b> 단말기가 꼭 활성화되어 있는지 확인하세요!</div>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4;">📜 역사: '왕비의 마을' (Vila das Rainhas)</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="opacity:0.9; margin-bottom:8px;">1210년경 아폰수 2세가 아내 우라카 왕비에게 오비두스를 하사한 것을 시작으로, 1282년 디니스 왕이 이자벨 왕비에게 선물하며 제도가 공식화되었습니다.</div>
+            <div style="opacity:0.9; margin-bottom:8px;">이후 약 550년간 오비두스는 새 왕이 즉위하면 자동으로 왕비에게 귀속되는 <b>'왕비의 영지(Casa das Rainhas)'</b>였습니다. 1834년에 공식 폐지될 때까지 총 25명 이상의 왕비가 이곳을 거쳐갔으며, 현재까지도 길과 호텔 이름에 'Rainhas'가 많이 남아있습니다.</div>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4;">📸 꼭 봐야 할 핵심 명소 7곳</div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">1️⃣ 정문 (Porta da Vila)</div>
+            <div style="opacity:0.9;">18세기 파란 아줄레주 타일로 천장과 벽면이 뒤덮인 인증샷 1번지. 안쪽 오른쪽 벽의 숨겨진 제단을 놓치지 마세요.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">2️⃣ 성벽 걷기 (Muralhas)</div>
+            <div style="opacity:0.9;">한 바퀴 도는 데 30~40분 소요. 아침 9~10시에 햇살이 마을을 감싸는 각도가 가장 아름답습니다. 단, 난간이 낮고 좁아 고소공포증이나 어린이 동반 시 <b>매우 주의</b>해야 합니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">3️⃣ 수도교 (Aqueduto da Usseira)</div>
+            <div style="opacity:0.9;">1573년 카타리나 왕비가 건설을 시작한 6km 길이의 수도교. 주차장 쪽에서 이 수도교를 따라 걷는 것이 진짜 감상 포인트입니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">4️⃣ 오비두스 성 (Castelo de Óbidos)</div>
+            <div style="opacity:0.9;">마을 북쪽 끝에 위치한 성으로, 현재는 1950년대에 만들어진 포르투갈 최초의 국영 호텔(Pousada)로 사용 중입니다. 성 뒤쪽 전망대에서 마을 전체 뷰를 담을 수 있습니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">5️⃣ 산타 마리아 성당 (Igreja de Santa Maria)</div>
+            <div style="opacity:0.9;">1441년 아폰수 5세와 이자벨 데 코임브라가 둘 다 9세의 나이로 <b>왕실 약혼식</b>을 올렸던 무대. 17세기 파란 아줄레주와 여성 화가 조세파 드 오비두스의 작품이 있습니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">6️⃣ 메인 거리 (Rua Direita)</div>
+            <div style="opacity:0.9;">약 400m의 구불구불한 메인 거리. 하지만 진짜 매력은 홀수 번지 쪽(남쪽)의 좁고 조용한 골목길들(Travessa)에 숨어있습니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">7️⃣ 문학의 마을 서점들 (Vila Literária)</div>
+            <div style="opacity:0.9;">오비두스는 2015년 유네스코 문학 창의도시로 지정되었습니다. 옛 성당 안의 <b>Livraria de Santiago</b>나 와인 셀러를 개조한 <b>Livraria da Adega</b>를 둘러보세요.</div>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px;">🍒 먹거리 & 현지인 팁</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <b style="color:var(--gold);">진지냐 (Ginjinha de Óbidos)</b><br>
+            포르투갈 체리 리큐어. 정문 바로 앞의 'Porta 7'이 가장 유명합니다. <b>다크 초콜릿 컵</b>에 담아 달라고 하세요!<br><br>
+            <b style="color:var(--gold);">디저트 & 치즈 타르트 (Queijada)</b><br>
+            전통 디저트인 케이자다. 오전 9시나 오후 3시에 맞춰 가면 갓 구운 것을 먹을 수 있습니다.<br><br>
+            <b style="color:var(--gold);">숙박 추천</b><br>
+            당일치기보다 <b>1박</b>을 강력히 추천합니다! 저녁 6시 이후 관광객이 빠져나간 조용한 골목과 성벽의 밤 산책이 오비두스의 진짜 매력입니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COIMBRA PAGE -->
+    <div id="page-coimbra" class="page museum-page" style="overflow-y:auto; height:100%; position:relative;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🎓 코임브라 대학교 관람 가이드</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">포르투갈의 지적·문화적 심장 (UNESCO 세계유산)</p>
+
+        <!-- Map Image -->
+        <div class="museum-map-wrapper" style="position:relative; width:100%; min-height:200px; background:var(--card); overflow:hidden; border-radius:12px; border:1px solid var(--border); margin-bottom:16px;">
+          <img src="images/Coimbra_UC_Route_Map_v3.png" alt="코임브라 동선 맵" class="museum-map-img" style="width:100%; height:auto; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div style="display:none; position:absolute; inset:0; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+            <span style="font-size:30px; margin-bottom:10px;">🗺️</span>
+            <span style="color:var(--muted); font-size:12px;">맵 이미지를 찾을 수 없습니다.</span>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:linear-gradient(135deg,rgba(232,168,74,.1),rgba(201,115,32,.05)); border:1px solid var(--accent); border-radius:12px; padding:14px; margin-top:16px;">
+          <div class="route-summary-title" style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px;">📋 방문 전 알아둘 것</div>
+          <div class="route-summary-text" style="font-size:12px;color:var(--text);line-height:1.6;">
+            • <b>티켓:</b> Programa 2 (€16.50) 추천 (기본+화학 실험실 등 포함)<br>
+            • <b>소요시간:</b> 약 2.5~3시간<br>
+            • <b>도서관 예약 필수:</b> visit.uc.pt에서 방문 전 시간 예약 필수. 예약 시간에만 입장 가능. (사진 촬영 금지)<br>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:rgba(232,80,80,.1); border:1px solid rgba(232,80,80,.3); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:12px;line-height:1.4;">⚠️ 조아니나 도서관 입장 규칙 (매우 엄격!)</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;opacity:0.9;">
+            - 사진 촬영 절대 금지 (플래시는 물론 일반 촬영도 NO)<br>
+            - 소음 금지 및 침묵 필수<br>
+            - 가방 보관함 필수 사용 (책 보호 목적)<br>
+            - 예약 시간 엄수 (늦으면 입장 불가)<br>
+            - 내부 체류 시간 10~15분 제한
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4;">⏱️ 추천 관람 일정 (풀코스)</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;width:45px;color:var(--gold);font-weight:700">09:30</td><td style="padding:6px 0">코임브라 도착 · Pátio das Escolas 구경</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">10:15</td><td style="padding:6px 0">도서관 입구 대기</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">10:20</td><td style="padding:6px 0">조아니나 도서관 입장 (20분)</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">10:45</td><td style="padding:6px 0">예배당 Capela de São Miguel</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">11:15</td><td style="padding:6px 0">Sala dos Capelos (Royal Palace)</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">12:00</td><td style="padding:6px 0">시계탑 (별도 티켓 €2 추가 필요시 매표소)</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">12:30</td><td style="padding:6px 0">점심 (Café Santa Cruz)</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">14:00</td><td style="padding:6px 0">화학 실험실</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">14:30</td><td style="padding:6px 0">진기물 캐비닛 + 물리 캐비닛</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">15:30</td><td style="padding:6px 0">학술 박물관 + 광물학 캐비닛</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 0;color:var(--gold);font-weight:700">16:30</td><td style="padding:6px 0">식물원 산책 (무료)</td></tr>
+              <tr><td style="padding:6px 0;color:var(--gold);font-weight:700">18:00</td><td style="padding:6px 0">Sé Velha 계단 파두 세레나데</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;line-height:1.4;">🗺️ 10대 핵심 스팟 상세</div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">① 철문 (Porta Férrea)</div>
+            <div style="opacity:0.9;">대학의 공식 관문이자 과거 왕궁의 정문입니다. 이 문을 통과하면 '대학생이 됐다'는 전통이 있습니다.</div>
+          </div>
+
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">② 학교 안뜰 (Pátio das Escolas)</div>
+            <div style="opacity:0.9;">중앙에 주앙 3세 동상이 있으며, 남쪽 난간에서 몬데구 강과 신시가지의 멋진 파노라마 전망을 감상할 수 있습니다.</div>
+          </div>
+
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">③ 비아 라티나 (Via Latina)</div>
+            <div style="opacity:0.9;">과거 오직 라틴어만 사용이 허용되었던 구 왕궁 외곽의 아치형 회랑입니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">④ 졸업의 전당 (Sala dos Capelos)</div>
+            <div style="opacity:0.9;">원래 왕좌의 방이었으며, 현재 박사 논문 심사가 열립니다. 포르투갈 역대 왕들의 초상화가 걸려 있습니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">⑤ 시계탑 (Torre da Universidade)</div>
+            <div style="opacity:0.9;">코임브라의 상징으로, '카브라(암염소)'라고 불리는 종이 있습니다. 꼭대기에서 360도 절경을 볼 수 있습니다.</div>
+          </div>
+
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">⑥ 상 미구엘 예배당 (Capela de São Miguel)</div>
+            <div style="opacity:0.9;">마누엘리노 양식과 18세기 바로크 양식이 혼합된 예배당으로, 화려한 카펫 아줄레주와 2,000개 파이프의 오르간이 있습니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">⑦ 조아니나 도서관 (Biblioteca Joanina) ⭐⭐⭐</div>
+            <div style="opacity:0.9;">18세기 바로크 도서관의 극치. 4만 권의 고서가 있으며, 밤마다 박쥐가 벌레를 잡아먹어 책을 보호하는 곳으로 유명합니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">⑧ 학생 감옥 (Prisão Acadêmica)</div>
+            <div style="opacity:0.9;">대학이 자체 법원과 감옥을 가졌던 자치권의 증거로, 조아니나 도서관 바로 아래에 위치합니다.</div>
+          </div>
+          
+          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:12px;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">⑨ 화학 실험실 + 과학 박물관</div>
+            <div style="opacity:0.9;">18세기 계몽주의 시대의 과학 수업 환경이 잘 보존되어 있으며, 진기물 캐비닛과 물리 캐비닛을 관람할 수 있습니다.</div>
+          </div>
+
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">⑩ 식물원 (Jardim Botânico)</div>
+            <div style="opacity:0.9;">무료로 입장할 수 있는 거대한 식물원으로, 관람 후 휴식을 취하기 완벽한 힐링 장소입니다.</div>
+          </div>
+        </div>
+
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:12px;">
+          <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px;">🎓 해리포터의 영감이 된 학생 전통</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.6;">
+            <b style="color:var(--gold);">검은 망토 (Traje Académico)</b><br>
+            포르투갈에서 가장 오래된 학생 전통. J.K. 롤링이 포르투갈 거주 시절 이를 보고 호그와트 교복의 영감을 얻었다고 합니다.<br><br>
+            <b style="color:var(--gold);">코임브라 파두 (Fado de Coimbra)</b><br>
+            남성만 부르는 파두로, 학생 전통에 뿌리를 두고 있습니다. 저녁에 Fado ao Centro나 구 대성당(Sé Velha) 계단에서 세레나데를 감상해 보세요.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRAGA PAGE -->
+    <div id="page-braga" class="page museum-page" style="overflow-y:auto; height:100%; position:relative;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">⛪ 브라가 & 봉 제수스 완벽 가이드</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:20px;">포르투갈의 로마, 2000년 신앙의 도시 (2026년 5월 최신판)</p>
+
+        <!-- 1. 개요 -->
+        <div class="route-summary" style="background:linear-gradient(135deg,rgba(232,168,74,.1),rgba(201,115,32,.05)); border:1px solid var(--accent); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div class="route-summary-title" style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:10px;">📖 1. 브라가 개요 — 왜 꼭 가야 하는가</div>
+          <div class="route-summary-text" style="font-size:12px;color:var(--text);line-height:1.6;">
+            브라가(Braga)는 포르투갈 북부 미뉴 지역의 심장부로, 포르투에서 차로 45분 거리에 있습니다. <b>'포르투갈의 로마'</b>라 불리는 이곳은 포르투갈에서 가장 오래된 대주교좌이자 기독교 중심지로 2000년이 넘는 역사를 자랑합니다. 바로크 종교 건축의 극치인 <b>봉 제수스 두 몬치(Bom Jesus do Monte)</b>는 유네스코 세계유산으로 지정된 유럽의 보석입니다.
+          </div>
+        </div>
+
+        <!-- 2. 역사 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🕰️ 2. 역사 연대기 (핵심 2000년)</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.6;">
+            • <b>기원전 16년:</b> 로마 황제 아우구스투스가 Bracara Augusta 건설<br>
+            • <b>1089년:</b> 포르투갈 최초의 성당 Sé de Braga 봉헌 (독립보다 54년 빠름)<br>
+            • <b>1110년:</b> 포르투갈 초대 왕 아폰수 엔히케스가 브라가 통치권 획득<br>
+            • <b>1500년:</b> 브라질 발견 항해 후 '신세계 첫 미사 십자가' 대성당 안치<br>
+            • <b>1882년:</b> 세계 최초 물 균형식 케이블카 개통<br>
+            • <b>2015년:</b> 교황 프란치스코에 의해 봉 제수스 소바실리카(Minor Basilica) 승격<br>
+            • <b>2019년:</b> 봉 제수스 두 몬치 UNESCO 세계유산 등재
+          </div>
+        </div>
+
+        <!-- 3. 찾아가는 법 -->
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🚗 3. 찾아가는 법 (포르투 출발)</div>
+          <table style="width:100%; font-size:11px; border-collapse:collapse; color:var(--text);">
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px; font-weight:700;">A3 고속도로 (추천)</td><td style="padding:6px;">약 45분 / 톨비 €3~4</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px; font-weight:700;">N14 국도 (무료)</td><td style="padding:6px;">약 1시간 / 경치 좋음</td></tr>
+            <tr><td style="padding:6px; font-weight:700;">기차 (Urbano)</td><td style="padding:6px;">약 1시간 / 편도 €3.60</td></tr>
+          </table>
+          <div style="font-size:11px; color:var(--muted); margin-top:8px;">💡 구글맵에 'Bom Jesus do Monte'를 바로 설정하면 언덕 위 주차장으로 안내됩니다.</div>
+        </div>
+
+        <!-- 4. 주차 가이드 -->
+        <div class="route-summary" style="background:rgba(46,196,160,.1); border:1px solid rgba(46,196,160,.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;">🅿️ 4. 주차 가이드 (매우 중요)</div>
+          <div style="font-size:12px; color:var(--text); line-height:1.6; margin-bottom:10px;">
+            <b style="color:var(--gold);">[시내]</b> <b>BragaParque (Avenida Central)</b> - €0.80/시간. 대성당 도보 5분. 가장 추천.<br>
+            <b style="color:var(--gold);">[봉 제수스]</b> <b>Parque do Santuário</b> - 바실리카 앞 언덕 꼭대기 주차장(무료).
+          </div>
+          <div style="font-size:11px; background:var(--card); padding:10px; border-radius:8px; border:1px solid var(--border);">
+            💡 <b>황금 팁:</b> 토요일 13:00 이후 및 일요일/공휴일은 시내 노상 주차가 <b>무료</b>입니다! (Av. da Liberdade 주변)
+          </div>
+        </div>
+
+        <!-- 5. 5월 팁 -->
+        <div class="route-summary" style="background:rgba(232,80,80,.1); border:1px solid rgba(232,80,80,.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:12px;">🌸 5. 5월 방문자 특별 가이드</div>
+          <div style="font-size:12px; color:var(--text); line-height:1.6; margin-bottom:8px;">
+            • <b>Braga Romana 축제 (5/20~24):</b> 도시 전체가 고대 로마로 변신. 시장, 군단 행진, 검투사 경기 등 대부분 무료 관람.<br>
+            • <b>날씨:</b> 낮 21도 / 밤 10도. 일교차 크고 비가 잦으니 <b>접이식 우산+방수 신발</b> 필수.
+          </div>
+        </div>
+
+        <!-- 6. 봉 제수스 상세 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:15px; border-bottom:1px solid var(--border); padding-bottom:8px;">⛪ 6. 봉 제수스 두 몬치 완전 정복</div>
+          
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">① 바로크 계단 (Escadaria Barroca) — 573단</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              - <b>1단계 (Pórtico):</b> 십자가의 길 경당과 테라코타 조각<br>
+              - <b>2단계 (Cinco Sentidos):</b> 시각·청각·후각·미각·촉각 상징 분수<br>
+              - <b>3단계 (Três Virtudes):</b> 신앙·희망·사랑 상징 분수
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">② Elevador — 세계 최고령 물 균형 케이블카</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              - 1882년 개통. 전기 없이 오직 물탱크의 무게 차이로 작동.<br>
+              - 요금: 편도 €1.50 / 왕복 €2.50. 09:00~20:00(하계)
+            </div>
+          </div>
+
+          <div style="background:rgba(232,168,74,.1); padding:12px; border-radius:8px; font-size:11px;">
+            🚀 <b>베스트 코스:</b> 꼭대기까지 차로 이동 → 계단으로 <b>내려가며</b> 감상 → 케이블카 타고 다시 <b>올라오기</b>. (무릎 보호 및 역사 체험 동시 만족)
+          </div>
+        </div>
+
+        <!-- 7. 시내 명소 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🏛️ 7. 브라가 시내 필수 명소 8곳</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.7;">
+            1. <b>Sé de Braga:</b> 포르투갈 최초의 성당. 초대 왕 부모의 석관 안치.<br>
+            2. <b>Jardim de Santa Bárbara:</b> 바로크 정원과 꽃의 조화. 사진 명소.<br>
+            3. <b>Arco da Porta Nova:</b> 1772년 완공된 상징적 도시 입구 아치.<br>
+            4. <b>Praça da República:</b> 도시의 심장. 100년 넘은 Café Vianna 위치.<br>
+            5. <b>Palácio dos Biscainhos:</b> 17세기 귀족 저택 박물관과 비밀 정원.<br>
+            6. <b>Igreja de Santa Cruz:</b> 바로크 파사드의 걸작. 금박 제단 압권.<br>
+            7. <b>Theatro Circo:</b> 1915년 개관한 환상적인 네오르네상스 극장.<br>
+            8. <b>Alto da Cividade:</b> 로마 목욕탕 및 이시스 신전 터 로마 유적.
+          </div>
+        </div>
+
+        <!-- 8. 먹거리 -->
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🍽️ 8. 먹거리 — 브라가의 맛</div>
+          <div style="font-size:12px; color:var(--text); line-height:1.6; margin-bottom:10px;">
+            • <b>Bacalhau à Braga:</b> 튀긴 대구와 캐러멜라이즈 양파, '주먹 감자'의 조화.<br>
+            • <b>Pudim Abade de Priscos:</b> 베이컨 지방이 들어간 실크 질감의 푸딩.<br>
+            • <b>Vinho Verde:</b> 미뉴 지역 특산 '어린 와인'. 상큼한 탄산감이 일품.<br>
+            • <b>Bolo Romano:</b> 1세기 로마 레시피를 재현한 꿀과 와인 케이크.
+          </div>
+          <div style="font-size:11px; color:var(--muted);">⭐ 추천 맛집: Cozinha da Sé, Taberna do Félix, Frigideiras do Cantinho</div>
+        </div>
+
+        <!-- 9. 숙박 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🏨 9. 숙박 전략</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.6;">
+            • <b>봉 제수스 (자연/전망):</b> <b>Hotel do Elevador</b> (전 객실 시내 뷰), <b>Hotel do Parque</b> (고풍스러움).<br>
+            • <b>도심 (편리/럭셔리):</b> <b>Vila Galé Collection Braga</b> (16세기 수녀원 개조), <b>Burgus Tribute</b> (부티크 디자인).
+          </div>
+        </div>
+
+        <!-- 10. 쇼핑 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:10px;">🎁 10. 쇼핑 & 기념품</div>
+          <div style="font-size:11px; color:var(--text);">비뉴 베르드 와인, 포르투갈 자수(린넨), 바르셀로스 수탉(Galo), 종교 예술품(묵주), 코르크 지갑 등</div>
+        </div>
+
+        <!-- 11. 근교 당일치기 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🗺️ 11. 근교 당일치기 (렌터카 활용)</div>
+          <table style="width:100%; font-size:10px; border-collapse:collapse; color:var(--text);">
+            <tr style="background:rgba(255,255,255,.05);"><td style="padding:6px; font-weight:700;">Guimarães ⭐</td><td style="padding:6px;">25분 / 유네스코, 포르투갈 왕국의 탄생지</td></tr>
+            <tr><td style="padding:6px; font-weight:700;">Sameiro Sanctuary</td><td style="padding:6px;">15분 / 포르투갈 2대 성모 성지, 압도적 전망</td></tr>
+            <tr style="background:rgba(255,255,255,.05);"><td style="padding:6px; font-weight:700;">Peneda-Gerês</td><td style="padding:6px;">40~90분 / 포르투갈 유일 국립공원, 자연 힐링</td></tr>
+          </table>
+        </div>
+
+        <!-- 12. 추천 일정 -->
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">📅 12. 추천 일정표</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.5;">
+            <b>[반나절 핵심]</b> 봉 제수스(1.5h) → 시내 이동 → 대성당 → 정원 → 점심 → 광장 커피<br>
+            <b>[하루 일정]</b> 위 코스 + Sameiro 성지 + Palácio dos Biscainhos 정원 + 야간 대성당 산책<br>
+            <b>[축제 기간]</b> Mercado Romano(로마 시장) 체험 및 군단 행진 관람 위주 구성
+          </div>
+        </div>
+
+        <!-- 13. 꿀팁 15선 -->
+        <div class="route-summary" style="background:rgba(232,168,74,.1); border:1px solid rgba(232,168,74,.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:12px;">💡 13. 현지인만 아는 꿀팁 (Best 5)</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.6;">
+            1. <b>오전 9:30 방문:</b> 단체 관광객 전, 계단에 그림자가 져서 사진이 가장 드라마틱함.<br>
+            2. <b>무료 박물관:</b> 일요일 오전(09:30~14:00) 대부분의 시립 박물관 무료 개방.<br>
+            3. <b>로마 의상 대여:</b> Braga Romana 기간 관광안내소에서 로마 의상 무료 대여 가능.<br>
+            4. <b>푸딩 포장:</b> Frigideiras do Cantinho에서 냉장 포장 푸딩 구매 가능 (2~3일 보관).<br>
+            5. <b>주말 주차 주의:</b> 일요일 저녁 포르투 방향 고속도로 혼잡. 오후 4시 전 출발 권장.
+          </div>
+        </div>
+
+        <!-- 14. 실용 정보 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">📞 14. 실용 정보 & 긴급 연락처</div>
+          <div style="font-size:10px; color:var(--muted); line-height:1.5;">
+            • <b>통합 긴급전화:</b> 112 (경찰/소방/구급)<br>
+            • <b>브라가 병원:</b> +351 253 027 000 (응급실 운영)<br>
+            • <b>관광안내소:</b> +351 253 262 550 (Av. da Liberdade 1)<br>
+            • <b>중요:</b> 2026년 5월 3일(일)은 '어머니의 날'로 식당 예약 필수입니다!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUIMARAES PAGE -->
+    <div id="page-guimaraes" class="page museum-page" style="overflow-y:auto; height:100%; position:relative;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏰 기마랑이스 & 페냐 성지 완벽 가이드</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:20px;">포르투갈의 요람, 2026 유럽 녹색 수도 (2026년 5월 최신판)</p>
+
+        <!-- 1. 개요 -->
+        <div class="route-summary" style="background:linear-gradient(135deg,rgba(232,168,74,.1),rgba(201,115,32,.05)); border:1px solid var(--accent); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div class="route-summary-title" style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:10px;">📖 1. 기마랑이스 개요 — 왜 꼭 가야 하는가</div>
+          <div class="route-summary-text" style="font-size:12px;color:var(--text);line-height:1.6;">
+            기마랑이스(Guimarães)는 포르투 북동쪽 미뉴 지역의 중세 도시로, <b>'포르투갈이 태어난 곳'</b>입니다. 초대 왕 아폰수 엔히케스의 탄생지이자 2001년 유네스코 세계유산으로 지정된 중세의 보석입니다. 2026년에는 <b>유럽 녹색 수도</b>로 선정되어 더욱 깨끗하고 활기찬 도시의 모습을 보여줍니다. 오비두스가 성곽, 브라가가 바로크, 코임브라가 대학이라면 기마랑이스는 단연 국가의 탄생지입니다.
+          </div>
+        </div>
+
+        <!-- 2. 역사 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🕰️ 2. 역사 연대기 ("Aqui Nasceu Portugal")</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.6;">
+            • <b>950년:</b> 무마도나 디아스 백작부인이 기마랑이스 성 건설<br>
+            • <b>1109년:</b> 기마랑이스 성에서 초대 왕 아폰수 엔히케스 탄생<br>
+            • <b>1128년:</b> 상 마메드 전투 승리 (독립의 결정적 순간)<br>
+            • <b>1143년:</b> 사모라 조약 체결, 포르투갈 왕국 공식 탄생<br>
+            • <b>1401년:</b> 브라간사 공작 저택 건립 시작<br>
+            • <b>1995년:</b> 페냐 성지에 포르투갈 최초의 케이블카 개통<br>
+            • <b>2001년:</b> UNESCO 세계유산 등재<br>
+            • <b>2026년:</b> 유럽 녹색 수도(European Green Capital) 수상
+          </div>
+          <div style="margin-top:8px; font-size:10px; color:var(--muted); line-height:1.4;">
+            💡 <b>"Aqui Nasceu Portugal":</b> "여기서 포르투갈이 태어났다". 포르투갈 전 국민이 학교에서 배우는 1128년 독립 투쟁을 기리는 도시의 자부심입니다.
+          </div>
+        </div>
+
+        <!-- 3. 찾아가는 법 -->
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🚗 3. 찾아가는 법</div>
+          <table style="width:100%; font-size:11px; border-collapse:collapse; color:var(--text);">
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px; font-weight:700;">포르투에서 (렌터카)</td><td style="padding:6px;">A3 → A7 고속도로. 약 50분 / 톨비 €3~4</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px; font-weight:700;">포르투에서 (기차)</td><td style="padding:6px;">상 벤투역에서 Urbano 열차. 약 1시간 15분 / 편도 €3.60</td></tr>
+            <tr><td style="padding:6px; font-weight:700;">브라가에서</td><td style="padding:6px;">A11 고속도로. 약 25km (차로 25분)</td></tr>
+          </table>
+          <div style="font-size:11px; color:var(--muted); margin-top:8px;">⚠️ <b>주의:</b> A7 고속도로 톨게이트는 '스캐너만 있는 자동 톨'이 많으므로 렌터카 Via Verde 장치 활성화 필수입니다.</div>
+        </div>
+
+        <!-- 4. 주차 가이드 -->
+        <div class="route-summary" style="background:rgba(46,196,160,.1); border:1px solid rgba(46,196,160,.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--teal);margin-bottom:12px;">🅿️ 4. 주차 가이드 (시내 & 페냐)</div>
+          <div style="font-size:12px; color:var(--text); line-height:1.6; margin-bottom:10px;">
+            <b style="color:var(--gold);">[시내]</b> <b>Parque das Hortas</b> - 케이블카 하단역 바로 옆. 구시가 도보 7분. 가장 추천.<br>
+            <b style="color:var(--gold);">[시내]</b> <b>Estacionamento Camões</b> - 토우랄 광장(Largo do Toural) 도보 5분. 접근성 우수.<br>
+            <b style="color:var(--gold);">[페냐]</b> <b>Parque do Santuário</b> - 페냐 정상 바실리카 앞 무료 주차장. (주말 오전 10시 전 도착 권장)
+          </div>
+          <div style="font-size:11px; background:var(--card); padding:10px; border-radius:8px; border:1px solid var(--border);">
+            💡 <b>황금 팁:</b> 역사 지구 내부는 보행자 전용이므로 절대 차로 진입하지 마세요! 안쪽 좁은 길의 주차 공간은 거주민 전용입니다.
+          </div>
+        </div>
+
+        <!-- 5. 5월 팁 -->
+        <div class="route-summary" style="background:rgba(232,80,80,.1); border:1px solid rgba(232,80,80,.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:12px;">🌱 5. 5월 방문자 특별 가이드</div>
+          <div style="font-size:12px; color:var(--text); line-height:1.6; margin-bottom:8px;">
+            • <b>Spring Forward 페스티벌 (5/6~9):</b> 유럽 16개국 신진 안무가들의 현대무용 공연이 Centro Cultural Vila Flor에서 열립니다.<br>
+            • <b>Green Capital 2026:</b> 유럽 녹색 수도 선정 기념으로 연중 내내 친환경 생태 루트(Rota da Biodiversidade)가 운영됩니다.<br>
+            • <b>날씨 & 복장:</b> 5월 낮 21도 / 밤 12도. 구시가의 조약돌과 페냐의 거석 지대를 위해 <b>미끄럼 방지 운동화</b>가 필수입니다.
+          </div>
+        </div>
+
+        <!-- 6. 시내 명소 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:15px; border-bottom:1px solid var(--border); padding-bottom:8px;">🏛️ 6. 기마랑이스 시내 필수 명소 7곳</div>
+          
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">① 기마랑이스 성 (Castelo de Guimarães)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              포르투갈 왕국이 태어난 곳. 10세기 요새로 7개의 탑과 중앙 망루로 이루어져 있습니다. 탑 꼭대기에 오르면 구시가와 페냐 산이 한눈에 보입니다. 통합권 구매 시 입장료를 절약할 수 있습니다.
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">② 브라간사 공작 저택 (Paço dos Duques de Bragança)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              1401년 건립된 부르고뉴풍의 궁전. 하늘로 솟은 특이한 39개의 원통형 벽돌 굴뚝이 압권입니다. 대항해시대를 묘사한 Pastrana 태피스트리와 중세 무기 컬렉션을 놓치지 마세요.
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">③ 올리베이라 광장 (Largo da Oliveira)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              기적의 올리브 나무와 고딕 양식의 승전 기념비(Padrão do Salado)가 서 있는 구시가의 심장입니다. 옛 시청 아치 회랑 아래에서 마시는 에스프레소 한 잔이 필수 코스입니다.
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">④ 상 티아구 광장 (Praça de São Tiago)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              산티아고 순례길의 경유지였던 곳. 15~17세기 화강암 건물이 그대로 보존된 중세 교과서 같은 광장입니다. 오후 6시 이후 황금빛 햇살이 비칠 때의 뷰가 최고입니다.
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">⑤ 산타 마리아 거리 (Rua de Santa Maria)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              성에서 광장으로 이어지는 12세기의 가장 오랜 길. 800년 전의 화강암 포장길과 철제 난간 발코니 사이를 걷는 것만으로도 시간 여행을 하는 기분이 듭니다. 유명 제과점 Clarinha가 위치합니다.
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">⑥ 토우랄 광장 (Largo do Toural)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              옛 가축 시장이 열리던 거대한 광장. 한쪽 성벽에 거대하게 쓰여진 'Aqui Nasceu Portugal' 간판이 있는 기마랑이스 최고의 인증샷 명소입니다.
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">⑦ 상 미구엘 성당 (Igreja de São Miguel)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              성 바로 아래의 아주 작고 소박한 로마네스크 경당. 아폰수 1세가 세례를 받은 곳으로 유명하며, 원형 세례반이 그대로 남아 있습니다. 화려함보다 소박함이 더 큰 감동을 줍니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. 페냐 성지 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:15px; border-bottom:1px solid var(--border); padding-bottom:8px;">⛰️ 7. 페냐 성지 (자연과 영성의 만남)</div>
+          
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">① Teleférico da Penha (케이블카)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              1995년 개통된 포르투갈 최초의 케이블카. 요금: 왕복 €7.50. 시내에서 해발 617m 정상까지 울창한 숲을 지나며 약 5분 소요.
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">② 산투아리우 바실리카 (Santuário da Penha)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              1947년 완공된 화강암 신고전 양식의 성당. 건축가 José Marques da Silva의 마지막 대작으로 절제된 모던함이 돋보입니다.
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">③ 거석 동굴 (Grutas da Penha)</div>
+            <div style="font-size:11px; color:var(--text); line-height:1.5;">
+              페냐의 진짜 하이라이트. 거대한 화강암 바위들 사이에 <b>카르멜 성모 동굴</b>, <b>루르드 성모 동굴</b> 같은 예배당이 숨겨져 있습니다. 자연광이 쏟아지는 동굴 속의 제단은 신비로움을 더합니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. 먹거리 -->
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🍽️ 8. 먹거리 — 기마랑이스의 맛</div>
+          <div style="font-size:12px; color:var(--text); line-height:1.6; margin-bottom:10px;">
+            • <b>Torta de Guimarães:</b> 36시간이 걸리는 수제 달걀·아몬드 필링 패스트리. (추천: Clarinha 제과점)<br>
+            • <b>Toucinho do Céu:</b> '하늘의 베이컨'이라 불리는 극강의 달콤함을 자랑하는 아몬드 스펀지 케이크.<br>
+            • <b>Rojões à Minhota:</b> 돼지고기, 피 소시지, 알밤을 넣고 볶은 미뉴 지방 정통 요리.<br>
+            • <b>Vinho Verde Tinto:</b> 이 지역 사람들의 쏘울 음료인 상큼하고 청량감 넘치는 레드 '어린 와인'.
+          </div>
+          <div style="font-size:11px; color:var(--muted);">⭐ 추천 레스토랑: A Cozinha(미슐랭 1스타), Histórico by Papaboa(궁전 다이닝), Taberna Trovador</div>
+        </div>
+
+        <!-- 9. 숙박 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🏨 9. 숙박 전략 (1박 강력 추천)</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.6;">
+            • <b>Pousada Mosteiro de Guimarães ⭐:</b> 1154년에 세워진 수도원을 국영 역사 호텔로 개조. 옛 수도사의 방에서의 하룻밤은 포르투갈 최고의 경험. 조식 뷔페도 환상적.<br>
+            • <b>Hotel da Oliveira:</b> 올리베이라 광장 바로 옆에 위치한 편리하고 고풍스러운 부티크 호텔.<br>
+            • <b>EMAJ Boutique Hotel:</b> 시내 중심, 세련된 디자인과 훌륭한 스카이 바 뷰를 제공.
+          </div>
+        </div>
+
+        <!-- 10. 쇼핑 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:10px;">🎁 10. 쇼핑 & 기념품</div>
+          <div style="font-size:11px; color:var(--text);">미뉴 전통의 린넨 자수, 시내 공방에서 구운 아줄레주 마그넷(손으로 그린 것은 뒷면이 거칠음), 현지 와인, 전통 디저트 상자</div>
+        </div>
+
+        <!-- 11. 근교 당일치기 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">🗺️ 11. 근교 당일치기 코스</div>
+          <table style="width:100%; font-size:10px; border-collapse:collapse; color:var(--text);">
+            <tr style="background:rgba(255,255,255,.05);"><td style="padding:6px; font-weight:700;">Citânia de Briteiros</td><td style="padding:6px;">15km (차로 20분) / 기원전 500년 켈트족 철기시대 언덕 마을 유적.</td></tr>
+            <tr><td style="padding:6px; font-weight:700;">Braga (브라가)</td><td style="padding:6px;">25km (차로 25분) / 유네스코 세계유산. 당일 연계 최적의 동선.</td></tr>
+            <tr style="background:rgba(255,255,255,.05);"><td style="padding:6px; font-weight:700;">Amarante (아마란트)</td><td style="padding:6px;">40km (차로 40분) / 타메가 강변의 낭만적 소도시. 와인 산지로 가는 길.</td></tr>
+          </table>
+        </div>
+
+        <!-- 12. 추천 일정표 -->
+        <div class="route-summary" style="background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">📅 12. 추천 일정표</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.5;">
+            <b>[반나절 핵심]</b> (09:30~14:30) 시내 주차 → 올리베이라 광장 → 기마랑이스 성 → 공작 저택 → 타베르나 점심<br>
+            <b>[풀 데이]</b> (09:30~18:30) 위 코스 + 오후 페냐 성지 케이블카 왕복 및 거석 탐험<br>
+            <b>[1박 2일 추천]</b> (강력 추천) 12세기 수도원 호텔 1박 후 저녁 7시 이후 조명 켜진 인적 드문 구시가 산책
+          </div>
+        </div>
+
+        <!-- 13. 꿀팁 15선 -->
+        <div class="route-summary" style="background:rgba(232,168,74,.1); border:1px solid rgba(232,168,74,.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:12px;">💡 13. 현지인만 아는 꿀팁 15가지 (Best 5 요약)</div>
+          <div style="font-size:11px; color:var(--text); line-height:1.6;">
+            1. <b>오전의 Torta:</b> 유명 제과점 Clarinha의 Torta de Guimarães는 하루 120개 한정입니다. 오전에 가야 살 수 있습니다.<br>
+            2. <b>통합권 구매:</b> 성 입장(€2)과 공작 저택(€5)을 개별 구매하는 것보다 통합권(€6)을 사는 것이 유리합니다.<br>
+            3. <b>케이블카 하이킹 콤보:</b> 체력이 된다면, 케이블카로 상행 후 Rota da Penha 길로 걸어 내려오면 멋진 숲을 즐길 수 있습니다.<br>
+            4. <b>무료 박물관 개방:</b> 알베르투 삼파이우(Alberto Sampaio) 종교 예술 박물관은 일요일 오전(09:30~14:00) 무료 개방입니다.<br>
+            5. <b>완벽한 2도시 동선:</b> 아침 브라가(봉 제수스) → 점심식사 이동 → 오후 기마랑이스 구시가 → 저녁 페냐 성지로 구성하면 북부 최고의 1일 코스가 됩니다.
+          </div>
+        </div>
+
+        <!-- 14. 실용 정보 -->
+        <div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">📞 14. 실용 정보 & 예상 비용</div>
+          <div style="font-size:10px; color:var(--muted); line-height:1.5; margin-bottom:8px;">
+            • <b>통합 긴급전화:</b> 112 (경찰/소방/구급)<br>
+            • <b>관광안내소:</b> +351 253 421 221 (상 티아구 광장)<br>
+            • <b>케이블카(Turipenha):</b> +351 253 515 085<br>
+            • <b>휴무 안내:</b> 5월 1일(노동절) 공휴일 및 일부 월요일 박물관 휴관.
+          </div>
+          <div style="font-size:10px; color:var(--muted); line-height:1.5;">
+            <b>[예상 비용 가이드]</b><br>
+            시내 공영주차(4h) €3~4 / 통합권 €6 / 케이블카 왕복 €7.50 / Torta 디저트 €2 / 점심 캐주얼 식사 €15 / 수도원 호텔(Pousada) 1박 €180~280
+          </div>
+        </div>
+
+        <div style="text-align:center; padding:20px; color:var(--muted); font-size:11px;">
+          AQUI NASCEU PORTUGAL 🇵🇹
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST PAGE -->
+    <div id="page-checklist" class="page" style="overflow-y:auto; height:100%; position:relative; padding:16px; padding-bottom:80px; background:#1a0a00;">
+      <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">📋 방문 체크리스트</h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:20px;">리스본과 포르투 지역의 주요 방문지를 체크해 보세요.</p>
+      
+      <div id="checklistContainer"></div>
+    </div>
+  </div>
+
+<!-- SETTINGS PANEL -->
+<div class="settings-panel" id="settingsPanel">
+  <div class="settings-card" style="max-height:85vh;overflow-y:auto">
+    <div class="settings-title">⚙️ AI 설정</div>
+    
+    <div id="apiStatus"></div>
+
+    <!-- Provider 탭 -->
+    <div class="api-section-title">AI 제공자 선택</div>
+    <div class="provider-tabs">
+      <button class="provider-tab" id="tab-openrouter" data-provider="openrouter">
+        🔀 OpenRouter<br><span style="font-size:9px;font-weight:400">크레딧필요</span>
+      </button>
+      <button class="provider-tab active" id="tab-google" data-provider="google">
+        🆓 Google<br><span style="font-size:9px;font-weight:400">완전무료</span>
+      </button>
+      <button class="provider-tab" id="tab-anthropic" data-provider="anthropic">
+        🤖 Claude<br><span style="font-size:9px;font-weight:400">유료</span>
+      </button>
+    </div>
+
+    <!-- OpenRouter 섹션 -->
+    <div id="section-openrouter" style="display:none">
+      <div class="api-section-title">무료 모델 선택</div>
+      <div class="model-list" id="modelList">
+        <div class="model-option selected" data-model="google/gemini-2.0-flash-lite-preview-02-05:free">
+          <span class="model-option-badge badge-free">🆓 무료</span>
+          <div class="model-option-name">Gemini 2.0 Flash Lite ⭐ 추천</div>
+          <div class="model-option-desc">Google 최신 모델 · 빠르고 똑똑함</div>
+        </div>
+        <div class="model-option" data-model="meta-llama/llama-3.3-70b-instruct:free">
+          <span class="model-option-badge badge-free">🆓 무료</span>
+          <div class="model-option-name">Llama 3.3 70B</div>
+          <div class="model-option-desc">Meta 최신 고성능 모델</div>
+        </div>
+        <div class="model-option" data-model="qwen/qwen-2.5-72b-instruct:free">
+          <span class="model-option-badge badge-free">🆓 무료</span>
+          <div class="model-option-name">Qwen 2.5 72B</div>
+          <div class="model-option-desc">알리바바 최신 · 한국어 잘함</div>
+        </div>
+        <div class="model-option" data-model="openrouter/free">
+          <span class="model-option-badge badge-free" style="background:rgba(167,139,250,.15);color:#a78bfa">🔀 자동</span>
+          <div class="model-option-name">Free Router (자동)</div>
+          <div class="model-option-desc">가용한 무료 모델 자동 선택</div>
+        </div>
+      </div>
+
+      <div class="api-section-title">OPENROUTER API KEY</div>
+      <input class="settings-input" id="apiKeyInput" type="password"
+        placeholder="sk-or-v1-..."
+        autocomplete="off" autocorrect="off" autocapitalize="none">
+      <a class="settings-link" href="https://openrouter.ai/keys" target="_blank">
+        🔗 openrouter.ai/keys 에서 무료 발급 (신용카드 불필요)
+      </a>
+    </div>
+
+    <!-- Google AI Studio 섹션 -->
+    <div id="section-google">
+      <div class="model-list">
+        <div class="model-option selected" data-model="gemini-1.5-flash">
+          <span class="model-option-badge badge-free">🆓 완전무료</span>
+          <div class="model-option-name">Gemini 1.5 Flash ⭐ 추천</div>
+          <div class="model-option-desc">무료 제공량 넉넉함 · 빠르고 안정적</div>
+        </div>
+        <div class="model-option" data-model="gemini-2.0-flash">
+          <span class="model-option-badge" style="background:rgba(234,179,8,.15);color:#eab308">최신형</span>
+          <div class="model-option-name">Gemini 2.0 Flash</div>
+          <div class="model-option-desc">최신 모델 (※계정에 따라 할당량 0 에러 발생할 수 있음)</div>
+        </div>
+      </div>
+      <div class="api-section-title">GOOGLE AI STUDIO API KEY</div>
+      <input class="settings-input" id="apiKeyInputGoogle" type="password"
+        placeholder="AIzaSy..."
+        autocomplete="off" autocorrect="off" autocapitalize="none">
+      <a class="settings-link" href="https://aistudio.google.com/apikey" target="_blank">
+        🔗 aistudio.google.com/apikey 에서 무료 발급 (카드 불필요)
+      </a>
+    </div>
+
+    <!-- Anthropic 섹션 -->
+    <div id="section-anthropic" style="display:none">
+      <div class="model-list">
+        <div class="model-option selected" data-model="claude-sonnet-4-20250514">
+          <span class="model-option-badge badge-paid">💳 유료</span>
+          <div class="model-option-name">Claude Sonnet 4</div>
+          <div class="model-option-desc">가장 균형잡힌 성능 · 한국어 최고 품질</div>
+        </div>
+        <div class="model-option" data-model="claude-haiku-4-5-20251001">
+          <span class="model-option-badge badge-paid">💳 유료 (저렴)</span>
+          <div class="model-option-name">Claude Haiku 4.5</div>
+          <div class="model-option-desc">빠르고 저렴 · 간단한 추천에 적합</div>
+        </div>
+      </div>
+      <div class="api-section-title">ANTHROPIC API KEY</div>
+      <input class="settings-input" id="apiKeyInputAnthropic" type="password"
+        placeholder="sk-ant-api03-..."
+        autocomplete="off" autocorrect="off" autocapitalize="none">
+      <a class="settings-link" href="https://console.anthropic.com" target="_blank">
+        🔗 console.anthropic.com 에서 발급
+      </a>
+    </div>
+
+    <div class="settings-actions">
+      <button class="btn-cancel" id="btnSettingsClose">닫기</button>
+      <button class="btn-clear" id="btnResetApp">전체 초기화</button>
+      <button class="btn-save" id="btnSaveApiKey">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI PANEL -->
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-header">
+    <span class="ai-panel-title">✨ 포르투갈 여행 AI</span>
+    <button class="ai-close" id="btnAIClose">×</button>
+  </div>
+  <div class="ai-suggestions">
+    <div class="ai-sug" data-sug="오늘 저녁 해산물 추천해줘">🦐 해산물 추천</div>
+    <div class="ai-sug" data-sug="가성비 좋은 맛집 알려줘">💰 가성비 맛집</div>
+    <div class="ai-sug" data-sug="리스본 브런치 어디가 좋아?">☕ 브런치 추천</div>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="msg msg-ai">안녕하세요! 포르투갈 여행 도우미예요 🇵🇹<br>맛집, 일정, 꿀팁 뭐든 물어보세요!</div>
+  </div>
+  <div class="ai-input-row">
+    <input class="ai-input" id="aiInput" placeholder="여행에 대해 뭐든 물어보세요...">
+    <button class="ai-send" id="aiSend">전송</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="placeModal">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" id="btnModalClose">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- GUIDE MODAL (장소 해설 팝업) -->
+<div class="guide-modal" id="guideModal">
+  <div class="guide-card">
+    <div class="guide-header">
+      <div class="guide-header-top">
+        <span class="guide-emoji" id="guideEmoji">📍</span>
+        <div class="guide-title" id="guideTitle">장소명</div>
+        <button class="guide-close" id="btnGuideClose">✕</button>
+      </div>
+      <div class="guide-subtitle" id="guideSubtitle">장소 설명</div>
+    </div>
+    <div class="guide-content" id="guideContent">
+      <!-- 동적으로 채워짐 -->
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- LANDMARK TAG POPUP -->
+<div class="tag-popup-overlay" id="tagPopupOverlay">
+  <div class="tag-popup">
+    <div class="tag-popup-title">📍 <span id="tagPopupName"></span></div>
+    <button class="tag-popup-btn" id="btnFilterByLandmark">
+      <span class="tag-popup-btn-icon">🔍</span> 근처 맛집 보기
+    </button>
+    <button class="tag-popup-btn" id="btnOpenLandmarkMap">
+      <span class="tag-popup-btn-icon">🗺️</span> 지도에서 보기
+    </button>
+    <button class="tag-popup-btn" id="btnOpenLandmarkGuide">
+      <span class="tag-popup-btn-icon">ℹ️</span> 장소 정보
+    </button>
+  </div>
+</div>
+
+<!-- Place Editor Modal -->
+<div class="modal" id="placeEditorModal">
+  <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+    <div class="modal-header">
+      <h2 id="placeEditorTitle" style="font-size: 18px; margin: 0;">➕ 장소 추가</h2>
+      <button class="modal-close" onclick="UI.closePlaceEditor()">×</button>
+    </div>
+    
+    <div style="padding: 16px;">
+      <!-- Google Maps Fetcher -->
+      <div style="background: rgba(46,196,160,.1); border: 1px solid rgba(46,196,160,.3); padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+        <label style="font-size: 11px; font-weight: 700; color: var(--teal); display: block; margin-bottom: 6px;">🌐 구글 지도 URL로 장난감 정보 자동 채우기</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="peUrl" placeholder="https://goo.gl/maps/..." style="flex: 1; min-width: 0; background: var(--bg2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 13px;">
+          <button onclick="UI.fetchGoogleMapsData()" style="background: var(--teal); color: #000; border: none; padding: 0 12px; border-radius: 6px; font-weight: 700; white-space: nowrap;">🪄 파싱</button>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: 12px;">
+        <div>
+          <label class="pe-label">장소 이름 *</label>
+          <input type="text" id="peName" class="pe-input" placeholder="예: 구제리 로스터리">
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label class="pe-label">구분</label>
+            <select id="peType" class="pe-input">
+              <option value="cafe">맛집/카페</option>
+              <option value="landmark">관광지</option>
+            </select>
+          </div>
+          <div>
+            <label class="pe-label">선택 DAY</label>
+            <select id="peDay" class="pe-input">
+              <option value="DAY 1">DAY 1</option><option value="DAY 2">DAY 2</option><option value="DAY 3">DAY 3</option><option value="DAY 4">DAY 4</option><option value="DAY 5">DAY 5</option><option value="DAY 6">DAY 6</option><option value="DAY 7">DAY 7</option><option value="DAY 8">DAY 8</option><option value="DAY 9">DAY 9</option><option value="DAY 10">DAY 10</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div><label class="pe-label">별점</label><input type="text" id="peRating" class="pe-input" placeholder="4.5"></div>
+          <div><label class="pe-label">가격대</label><input type="text" id="pePrice" class="pe-input" placeholder="€€"></div>
+        </div>
+
+        <div>
+          <label class="pe-label">운영시간</label>
+          <input type="text" id="peHours" class="pe-input" placeholder="예: 08:00~20:00">
+        </div>
+        
+        <div>
+          <label class="pe-label">주소 / 위치</label>
+          <input type="text" id="peAddress" class="pe-input" placeholder="리스본">
+        </div>
+
+        <div>
+           <label class="pe-label">메모사항</label>
+           <textarea id="peDesc" class="pe-input" rows="3" placeholder="메뉴 추천, 방문 시 주의점 등"></textarea>
+        </div>
+      </div>
+
+      <button style="width: 100%; margin-top: 24px; background: var(--accent); color: #000; border: none; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 15px;" onclick="UI.saveCustomPlace()">저장 및 반영하기</button>
+    </div>
+  </div>
+</div>
+
+    <script src="coords_data.js"></script>
+    <script src="portugal_guides.js"></script>
+    <script src="portugal_data.js"></script>
+    <script src="js/museum_data.js"></script>
+    <script src="js/batalha_data.js"></script>
+    <script src="js/alcobaca_data.js"></script>
+    <script src="js/guimaraes_data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/data-service.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/skeleton.js"></script>
+    <script src="js/place-card.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/ui-components.js?v=37"></script>
+    <script src="js/ai-service.js"></script>
+    <script src="js/ai-controller.js"></script>
+    <script src="js/app.js?v=37"></script>
+</body>
+</html>
