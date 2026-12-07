@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a0a00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <title>🇮🇹 Italy 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1 id="appTitle">🇮🇹 Italy 2027</h1>
+      <div class="dates" id="appDates">May 23, 2027 ~ · 이탈리아 여행 가이드</div>
+    </div>
+    <div class="header-right">
+      <a href="../index.html" class="settings-btn" style="text-decoration:none;width:auto;padding:0 10px;border-radius:20px;font-size:11px;color:var(--text);" title="메인 홈으로">🏠 홈</a>
+      <button class="ai-badge" id="btnToggleAI">✨ AI Agent</button>
+      <button class="settings-btn" id="settingsBtn">⚙️</button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" data-tab="food">
+      <span class="tab-icon">🍽️</span>맛집
+    </div>
+    <div class="tab" data-tab="landmark">
+      <span class="tab-icon">🏛️</span>관광지
+    </div>
+    <div class="tab" data-tab="schedule">
+      <span class="tab-icon">📅</span>일정
+    </div>
+    <div class="tab" data-tab="route">
+      <span class="tab-icon">🗺️</span>동선
+    </div>
+    <div class="tab" data-tab="saved">
+      <span class="tab-icon">⭐</span>저장됨
+    </div>
+    <div class="tab" data-tab="carhotel">
+      <span class="tab-icon">🎟️</span>예약
+    </div>
+    <div class="tab" data-tab="shopping">
+      <span class="tab-icon">🛒</span>쇼핑
+    </div>
+    <div class="tab" data-tab="dolomiti">
+      <span class="tab-icon">🏔️</span>돌로미티
+    </div>
+    <div class="tab" data-tab="checklist">
+      <span class="tab-icon">📋</span>체크리스트
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <!-- FOOD PAGE -->
+    <div id="page-food" class="page active">
+      <div class="search-bar">
+        <input class="search-input" placeholder="🔍 식당 이름, 주소 검색..." id="searchInput">
+        <button class="place-btn btn-map" style="width:auto;padding:0 12px;margin-left:8px;height:42px;flex-shrink:0" id="btnFindLocationFood">📍 내 주변</button>
+        <button class="place-btn" style="width:auto;padding:0 12px;margin-left:8px;height:42px;flex-shrink:0;background:rgba(46,196,160,.15);border:1px solid rgba(46,196,160,.3);color:var(--teal)" onclick="UI.openPlaceEditor('food')">➕ 추가</button>
+      </div>
+      <div class="landmark-filter-bar" id="landmarkFilterBar">
+        <span class="landmark-filter-text">📍 <span id="landmarkFilterName"></span> 근처 맛집</span>
+        <button class="landmark-filter-close" id="btnClearLandmarkFilter">✕</button>
+      </div>
+      <div class="day-pills" id="dayPills"></div>
+      <div class="cat-filter" id="catFilter"></div>
+      <div id="placeList"></div>
+    </div>
+
+    <!-- LANDMARK PAGE -->
+    <div id="page-landmark" class="page">
+      <div class="search-bar">
+        <input class="search-input" placeholder="🔍 관광지 이름, 주소 검색..." id="landmarkSearchInput">
+        <button class="place-btn btn-map" style="width:auto;padding:0 12px;margin-left:8px;height:42px;flex-shrink:0" id="btnFindLocationLandmark">📍 내 주변</button>
+        <button class="place-btn" style="width:auto;padding:0 12px;margin-left:8px;height:42px;flex-shrink:0;background:rgba(46,196,160,.15);border:1px solid rgba(46,196,160,.3);color:var(--teal)" onclick="UI.openPlaceEditor('landmark')">➕ 추가</button>
+      </div>
+      <div class="day-pills" id="landmarkDayPills"></div>
+      <div class="cat-filter" id="landmarkCatFilter"></div>
+      <div id="landmarkList"></div>
+    </div>
+
+    <!-- SCHEDULE PAGE -->
+    <div id="page-schedule" class="page">
+      <div id="scheduleList"></div>
+    </div>
+
+    <!-- ROUTE PAGE -->
+    <div id="page-route" class="page">
+      <div class="route-day-selector" id="routeDaySelector"></div>
+      <div id="routeContent"></div>
+    </div>
+
+    <!-- SAVED PAGE -->
+    <div id="page-saved" class="page">
+      <div id="savedList"></div>
+    </div>
+
+    <!-- BOOKING / RESERVATIONS PAGE -->
+    <div id="page-carhotel" class="page">
+      <div class="booking-grid">
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🎟️ DAY 1 밀라노 사전 예약 필수 <span class="booking-badge" style="background:rgba(245,158,11,.15);color:#f59e0b;border-color:rgba(245,158,11,.3)">⚠️ 필수</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">1순위</span><span class="booking-value">〈최후의 만찬〉 산타 마리아 델레 그라치에 (15:00 슬롯)</span></div>
+            <div class="booking-row"><span class="booking-label">예약 팁</span><span class="booking-value">공식 홈페이지(보통 3개월 전 분기별 오픈) — 예약 없으면 입장 불가</span></div>
+            <div class="booking-row"><span class="booking-label">2순위</span><span class="booking-value">밀라노 대성당 통합권 (성당 + 테라스 엘리베이터 패스트트랙)</span></div>
+            <div class="booking-row"><span class="booking-label">일요일 한정</span><span class="booking-value">롬바르디 빌딩 39층 전망대 (10:00~18:00 무료 개방, 예약 불필요)</span></div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🚇 밀라노 교통권 참고 <span class="booking-badge confirmed">💡 팁</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">권장</span><span class="booking-value">밀라노 ATM 1일권(24시간권) 또는 컨택리스 해외결제 카드 탭 결제</span></div>
+            <div class="booking-row"><span class="booking-label">카드</span><span class="booking-value">트래블월렛 / 트래블로그 등 지하철·트램 바로 태그 가능</span></div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🚨 DAY 2~4 돌로미티 필수 예약 · 통제 체크 <span class="booking-badge" style="background:rgba(239,68,68,.15);color:#ef4444;border-color:rgba(239,68,68,.3)">⚠️ 필수</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">DAY 4 트레치메</span><span class="booking-value">아우론조 산장 주차장(Rifugio Auronzo) 온라인 사전 예매 (차량번호 등록 필수)</span></div>
+            <div class="booking-row"><span class="booking-label">DAY 3 시우시</span><span class="booking-value">콤파치오(P2) 렌터카 진입 시 주간 통제(09~17시) 전 <b>09:00 이전</b> 통과 필수</span></div>
+            <div class="booking-row"><span class="booking-label">DAY 3 세체다</span><span class="booking-value">페르메다(6/20 개장 기준) 미운행 시 오르티세이–푸르네스–세체다 시간 지정 예매</span></div>
+            <div class="booking-row"><span class="booking-label">리프트 패스</span><span class="booking-value">슈퍼썸머패스 3일권(€145) — 1~3일차 연계 시 개별 합계(€205.5~274.5)보다 유리</span></div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🚗 렌터카 (DAY 2~4 · 돌로미티 2박 3일) <span class="booking-badge confirmed">✅ 동선 확정</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">픽업</span><span class="booking-value">5/24(월) 08:30 — 밀라노 중앙역 인근 (A4→A22 북상)</span></div>
+            <div class="booking-row"><span class="booking-label">반납/도착</span><span class="booking-value">5/26(수) 저녁 — 베네치아 메스트레역 또는 공항 반납처</span></div>
+            <div class="booking-row"><span class="booking-label">차량 팁</span><span class="booking-value">5/26 이동일 짐 보관을 위해 <b>트렁크 커버</b>가 닫히는 차량 권장</span></div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🛶 DAY 4 저녁~DAY 5 베네치아 사전 예약 &amp; 교통권 <span class="booking-badge" style="background:rgba(245,158,11,.15);color:#f59e0b;border-color:rgba(245,158,11,.3)">⚠️ 필수</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">예약 필수 3곳</span><span class="booking-value"><b>산마르코 대성당</b>(10:20) · <b>산마르코 종탑</b>(10:20) · <b>콘타리니 델 보볼로</b>(09:40) 시간 지정 사전 예매</span></div>
+            <div class="booking-row"><span class="booking-label">바포레토 패스</span><span class="booking-value"><b>ACTV 24시간권(1일권)</b> 권장 — 5/26 밤(1~2회) + 5/27 낮(2회) 총 3~4회 무제한 탑승</span></div>
+            <div class="booking-row"><span class="booking-label">진입/주차</span><span class="booking-value">메스트레역→산타루치아역 기차(약 10분) 또는 본섬 초입 로마 광장(Piazzale Roma) 주차</span></div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <div class="booking-card-header">
+            🏨 숙소 · 열차 예약 <span class="booking-badge" style="background:rgba(148,163,184,.15);color:var(--muted)">📝 진행 중</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">돌로미티 2박</span><span class="booking-value">산타 크리스티나(Santa Cristina Val Gardena) 거점 · 5/24(월)~5/26(수)</span></div>
+            <div class="booking-row"><span class="booking-label">안내</span><span class="booking-value">상세 숙소명·바우처·기차 예매 내역을 전달해 주시면 차례로 채워드립니다.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOPPING PAGE -->
+    <div id="page-shopping" class="page shopping-page" style="overflow-y:auto; height:100%;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🛒 이탈리아 쇼핑 가이드 (DAY 1 밀라노)</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">밀라노 1일차 동선 기준 핵심 쇼핑 스팟 정리 — 이후 도시가 추가되면 함께 업데이트됩니다.</p>
+
+        <div class="shop-tier" style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+          <div class="tier" style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--teal);border-radius:6px;padding:12px;">
+            <div style="font-size:10px;color:var(--teal);font-weight:700;margin-bottom:4px;">DAY 1 11:30 · 프리미엄 식료품</div>
+            <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">🛒 잇탈리 밀라노 (Eataly Smeraldo)</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.5;">가리발디 문 바로 옆 위치. <b style="color:var(--text);">트러플 오일 · 발사믹 식초 · 파스타 면 · 초콜릿</b> 등 기념품 쇼핑 최적지.</div>
+          </div>
+          <div class="tier" style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--blue);border-radius:6px;padding:12px;">
+            <div style="font-size:10px;color:var(--blue);font-weight:700;margin-bottom:4px;">DAY 1 11:00 &amp; 15:30 · 편집숍 &amp; 중저가</div>
+            <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">🛍️ 코르소 코모 &amp; 토리노 거리</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.5;">코르소 코모의 <b style="color:var(--text);">10 꼬르소 꼬모</b> 편집숍, 오후 두오모 앞 <b style="color:var(--text);">토리노 거리</b>(자라·망고·세포라·로컬 편집숍).</div>
+          </div>
+          <div class="tier" style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:6px;padding:12px;">
+            <div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:4px;">DAY 1 17:40~ · 황금 사각형</div>
+            <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;">💎 밀라노 4대 명품 거리</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.5;"><b style="color:var(--text);">몬테 나폴레오네 · 만조니 · 델라 스피카 · 산탄드레아</b> 거리. 일요일 방문 시 일부 개인 부티크 영업시간 사전 확인 필요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOLOMITI GUIDE PAGE -->
+    <div id="page-dolomiti" class="page" style="overflow-y:auto; height:100%;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏔️ 돌로미티 2박 3일 가이드 (5/24~5/26)</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">밀라노 출발 → 산타 크리스티나(2박) → 베네치아 도착 · 되돌아감 없는 '8'자 서→동 동선</p>
+
+        <!-- 8자 동선 요약 -->
+        <div class="route-summary" style="margin-bottom:14px;">
+          <div class="route-summary-title">🗺️ 전체 이동 흐름 (DAY 2 ~ DAY 4)</div>
+          <div class="route-summary-text" style="line-height:1.6;">
+            <b>DAY 2 (5/24):</b> 밀라노 → 카레짜 호수 → 포르도이 → 파소 셀라 → 파소 가르데나 → 산타 크리스티나<br>
+            <b>DAY 3 (5/25):</b> 알페 디 시우시(불라치아·파노라마) → 세체다(콜라이저→페르메다) → 브라이에스 호수 → 숙소<br>
+            <b>DAY 4 (5/26):</b> 오르티세이 → 트레치메(아우론조) → 미주리나 호수 → 코르티나 → 베네치아
+          </div>
+        </div>
+
+        <!-- 5월 말 주의사항 -->
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--gold);">
+          <div class="booking-card-header">⚠️ 5월 말(5/24~26) 리프트 오픈 &amp; 패스 주의</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;padding-top:4px;">
+            • <b style="color:var(--text);">순차 개장:</b> 2026 시즌 기준 불라치아·파노라마·시우시 5/22, 티레스·노바 레반테·트레치메 일부 5/23, 사쏘룽고 5/30, 페르메다 6/20 개장 → 출발 전 2027 개장일·막차 재확인 필수.<br>
+            • <b style="color:var(--text);">슈퍼썸머패스 불가 구간:</b> 오르티세이–푸르네스, 푸르네스–세체다, 페르메다는 별도 티켓 필요(🎟️).
+          </div>
+        </div>
+
+        <!-- 슈퍼썸머패스 & 리프트 표 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">🎫 슈퍼썸머패스 &amp; 리프트 한눈에 보기 (2026 기준 €)</h3>
+        <div style="overflow-x:auto;margin-bottom:14px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:130px;">리프트</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:45px;">일정</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:65px;">패스</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:85px;">개별(편도/왕복)</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:135px;">2026 개장·시간 참고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">티레스 / 노바 레반테</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--teal);">🎫 가능</td><td style="padding:8px;border-bottom:1px solid var(--line);">티레스 18.5/26</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">5/23 개장 · 08:45~17:15</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">사스 포르도이 케이블카</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--teal);">🎫 가능</td><td style="padding:8px;border-bottom:1px solid var(--line);">18 / 32</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">5월 하순 · 09:00~17:00</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">사쏘룽고 (관짝 리프트)</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--teal);">🎫 가능</td><td style="padding:8px;border-bottom:1px solid var(--line);">30 / 45 (하행25)</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">5/30 개장 · 5/24 미개장 주의</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">오르티세이–알페 디 시우시</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--teal);">🎫 가능</td><td style="padding:8px;border-bottom:1px solid var(--line);">26 / 39</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">5/1 개장 · 08:30~17:00</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">불라치아(F2b) / 파노라마(F2a)</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--teal);">🎫 가능</td><td style="padding:8px;border-bottom:1px solid var(--line);">각 8.5 / 12.5</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">5/22 개장 · ~17:00</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">마린첸 / 레시에사</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 3~4</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--teal);">🎫 가능</td><td style="padding:8px;border-bottom:1px solid var(--line);">마린첸 13.5/21</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">마린첸 5/1 · 레시에사 5/16</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">콜라이저 곤돌라</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--teal);">🎫 확인</td><td style="padding:8px;border-bottom:1px solid var(--line);">현장 확인</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">5/22 개장 · 하산 ~17:00</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">페르메다 체어리프트</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--red);">🎟️ 불가</td><td style="padding:8px;border-bottom:1px solid var(--line);">별도 티켓</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">6/20 개장 → 5월 말 미운행 가능</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">오르티세이–푸르네스–세체다</td><td style="padding:8px;border-bottom:1px solid var(--line);">DAY 3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--red);">🎟️ 불가</td><td style="padding:8px;border-bottom:1px solid var(--line);">49 / 74</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">5/22 개장 · 시간 지정 예매</td></tr>
+              <tr><td style="padding:8px;color:var(--text);">플로제 / 크론플라츠 / 몬테 엘모</td><td style="padding:8px;">DAY 4</td><td style="padding:8px;color:var(--teal);">🎫 가능</td><td style="padding:8px;">왕복 30~36</td><td style="padding:8px;color:var(--muted);">플로제 5/14 · 크론 5/16 · 엘모 5/23</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:16px;">
+          <div class="booking-card-header">💰 슈퍼썸머패스 3일권(€145) vs 개별권 비교</div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">개별 합계</span><span class="booking-value">DAY2(€103) + DAY3(€72.5) + DAY4(€30~99) = <b>€205.5 ~ €274.5+</b></span></div>
+            <div class="booking-row"><span class="booking-label">3일권 패스</span><span class="booking-value"><b style="color:var(--teal);">€145 (약 €60.5 ~ €129.5+ 절약)</b> · 세체다(€74)·페르메다는 별도</span></div>
+          </div>
+        </div>
+
+        <!-- 주차장 표 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">🅿️ 일자별 주차장 예약 &amp; 도착 목표 시간</h3>
+        <div style="overflow-x:auto;margin-bottom:16px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:110px;">장소·주차장</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:75px;">예약 여부</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:55px;">목표</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:160px;">실전 팁</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">카레짜 호수 (DAY 2)</td><td style="padding:8px;border-bottom:1px solid var(--line);">불필요(유료)</td><td style="padding:8px;border-bottom:1px solid var(--line);">12:30</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">도로 건너편 Parking Lake Carezza 이용</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">포르도이/셀라/가르데나</td><td style="padding:8px;border-bottom:1px solid var(--line);">불필요</td><td style="padding:8px;border-bottom:1px solid var(--line);">15:00~</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">고개 및 승강장 주차 · 17:00 막차 확인</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">알페 디 시우시 P2 (DAY 3)</td><td style="padding:8px;border-bottom:1px solid var(--line);">시간 규제</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--gold);"><b>&lt;09:00</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">차량 진입 시 주간 통제(09~17시) 전 09시 이전 필수</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">세체다 (콜라이저/오르티세이)</td><td style="padding:8px;border-bottom:1px solid var(--line);">불필요(유료)</td><td style="padding:8px;border-bottom:1px solid var(--line);">11:00</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">콜라이저 막차(~17:00) · 대체 케이블카는 예매</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">브라이에스 호수 P3 (DAY 3)</td><td style="padding:8px;border-bottom:1px solid var(--line);">5월말 불필요 추정</td><td style="padding:8px;border-bottom:1px solid var(--line);">16:15</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">통제는 보통 7~9월 성수기 · 2027 규정 재확인</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">아우론조 산장 (DAY 4)</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--red);"><b>🚨 필수 예매</b></td><td style="padding:8px;border-bottom:1px solid var(--line);">11:30</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">차량번호 등록 온라인 예약 없으면 진입 불가</td></tr>
+              <tr><td style="padding:8px;color:var(--text);">미주리나 호수 (DAY 4)</td><td style="padding:8px;">불필요</td><td style="padding:8px;">14:30</td><td style="padding:8px;color:var(--muted);">호수 주변 주차 후 산책 &amp; Pizzeria Edelweiss</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 실전 운전 & 방한 팁 -->
+        <div class="booking-card">
+          <div class="booking-card-header">🚗 실전 운전 &amp; 짐 보관·방한 팁</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            • 🧳 <b style="color:var(--text);">캐리어 도난 예방:</b> 5/26(수) 이동일은 트렁크 커버가 닫히는 차량으로 짐을 가리고 귀중품은 항상 휴대하세요.<br>
+            • 🧥 <b style="color:var(--text);">고산 방한:</b> 5월 말 세체다·사스 포르도이·트레치메 상부는 바람이 차고 잔설이 남아 경량 패딩·방풍 자켓·미끄럼 방지 신발 필수.<br>
+            • 📞 <b style="color:var(--text);">1일차 저녁 확인:</b> 산타 크리스티나 도착 후 콜라이저·페르메다 개장 여부 재확인 → 미운행 시 오르티세이 케이블카 예매.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST PAGE -->
+    <div id="page-checklist" class="page" style="overflow-y:auto; height:100%;">
+      <div style="padding:16px; padding-bottom:80px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">📋 관광지 체크리스트</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">다녀온 장소를 체크해보세요! (일정별 자동 정리)</p>
+        <div id="checklistContainer"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="settings-panel" id="settingsPanel">
+  <div class="settings-card" style="max-height:85vh;overflow-y:auto">
+    <div class="settings-title">⚙️ AI 설정</div>
+    <div id="apiStatus"></div>
+
+    <div class="api-section-title">AI 제공자 선택</div>
+    <div class="provider-tabs">
+      <button class="provider-tab" id="tab-openrouter" data-provider="openrouter">
+        🔀 OpenRouter<br><span style="font-size:9px;font-weight:400">무료/유료</span>
+      </button>
+      <button class="provider-tab active" id="tab-google" data-provider="google">
+        🆓 Google<br><span style="font-size:9px;font-weight:400">완전무료</span>
+      </button>
+      <button class="provider-tab" id="tab-anthropic" data-provider="anthropic">
+        🤖 Claude<br><span style="font-size:9px;font-weight:400">유료</span>
+      </button>
+    </div>
+
+    <div id="section-openrouter" style="display:none">
+      <div class="api-section-title">무료 모델 선택</div>
+      <div class="model-list" id="modelList">
+        <div class="model-option selected" data-model="google/gemini-2.0-flash-lite-preview-02-05:free">
+          <span class="model-option-badge badge-free">🆓 무료</span>
+          <div class="model-option-name">Gemini 2.0 Flash Lite ⭐ 추천</div>
+          <div class="model-option-desc">Google 최신 모델 · 빠르고 똑똑함</div>
+        </div>
+        <div class="model-option" data-model="meta-llama/llama-3.3-70b-instruct:free">
+          <span class="model-option-badge badge-free">🆓 무료</span>
+          <div class="model-option-name">Llama 3.3 70B</div>
+          <div class="model-option-desc">Meta 최신 고성능 모델</div>
+        </div>
+        <div class="model-option" data-model="qwen/qwen-2.5-72b-instruct:free">
+          <span class="model-option-badge badge-free">🆓 무료</span>
+          <div class="model-option-name">Qwen 2.5 72B</div>
+          <div class="model-option-desc">알리바바 최신 · 한국어 잘함</div>
+        </div>
+        <div class="model-option" data-model="openrouter/free">
+          <span class="model-option-badge badge-free" style="background:rgba(167,139,250,.15);color:#a78bfa">🔀 자동</span>
+          <div class="model-option-name">Free Router (자동)</div>
+          <div class="model-option-desc">가용한 무료 모델 자동 선택</div>
+        </div>
+      </div>
+
+      <div class="api-section-title">OPENROUTER API KEY</div>
+      <input class="settings-input" id="apiKeyInput" type="password"
+        placeholder="sk-or-v1-..."
+        autocomplete="off" autocorrect="off" autocapitalize="none">
+      <a class="settings-link" href="https://openrouter.ai/keys" target="_blank">
+        🔗 openrouter.ai/keys 에서 무료 발급 (신용카드 불필요)
+      </a>
+    </div>
+
+    <div id="section-google">
+      <div class="model-list">
+        <div class="model-option selected" data-model="gemini-1.5-flash">
+          <span class="model-option-badge badge-free">🆓 완전무료</span>
+          <div class="model-option-name">Gemini 1.5 Flash ⭐ 추천</div>
+          <div class="model-option-desc">무료 제공량 넉넉함 · 빠르고 안정적</div>
+        </div>
+        <div class="model-option" data-model="gemini-2.0-flash">
+          <span class="model-option-badge" style="background:rgba(234,179,8,.15);color:#eab308">최신형</span>
+          <div class="model-option-name">Gemini 2.0 Flash</div>
+          <div class="model-option-desc">최신 모델</div>
+        </div>
+      </div>
+      <div class="api-section-title">GOOGLE AI STUDIO API KEY</div>
+      <input class="settings-input" id="apiKeyInputGoogle" type="password"
+        placeholder="AIzaSy..."
+        autocomplete="off" autocorrect="off" autocapitalize="none">
+      <a class="settings-link" href="https://aistudio.google.com/apikey" target="_blank">
+        🔗 aistudio.google.com/apikey 에서 무료 발급 (카드 불필요)
+      </a>
+    </div>
+
+    <div id="section-anthropic" style="display:none">
+      <div class="model-list">
+        <div class="model-option selected" data-model="claude-sonnet-4-20250514">
+          <span class="model-option-badge badge-paid">💳 유료</span>
+          <div class="model-option-name">Claude Sonnet 4</div>
+          <div class="model-option-desc">가장 균형잡힌 성능 · 한국어 최고 품질</div>
+        </div>
+        <div class="model-option" data-model="claude-haiku-4-5-20251001">
+          <span class="model-option-badge badge-paid">💳 유료 (저렴)</span>
+          <div class="model-option-name">Claude Haiku 4.5</div>
+          <div class="model-option-desc">빠르고 저렴 · 간단한 추천에 적합</div>
+        </div>
+      </div>
+      <div class="api-section-title">ANTHROPIC API KEY</div>
+      <input class="settings-input" id="apiKeyInputAnthropic" type="password"
+        placeholder="sk-ant-api03-..."
+        autocomplete="off" autocorrect="off" autocapitalize="none">
+      <a class="settings-link" href="https://console.anthropic.com" target="_blank">
+        🔗 console.anthropic.com 에서 발급
+      </a>
+    </div>
+
+    <div class="settings-actions">
+      <button class="btn-cancel" id="btnSettingsClose">닫기</button>
+      <button class="btn-clear" id="btnResetApp">전체 초기화</button>
+      <button class="btn-save" id="btnSaveApiKey">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI PANEL -->
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-header">
+    <span class="ai-panel-title">✨ 이탈리아 여행 AI</span>
+    <button class="ai-close" id="btnAIClose">×</button>
+  </div>
+  <div class="ai-suggestions">
+    <div class="ai-sug" data-sug="밀라노 1일차 점심과 저녁 추천해줘">🍝 밀라노 맛집 추천</div>
+    <div class="ai-sug" data-sug="돌로미티 슈퍼썸머패스 적용 리프트랑 제외 구간 알려줘">🎫 돌로미티 패스 팁</div>
+    <div class="ai-sug" data-sug="돌로미티 주차 예약 필수인 곳과 시간 제한 알려줘">🅿️ 돌로미티 주차</div>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="msg msg-ai">안녕하세요! 이탈리아 여행 도우미예요 🇮🇹<br>일정, 맛집, 동선, 예약 팁 뭐든 물어보세요!</div>
+  </div>
+  <div class="ai-input-row">
+    <input class="ai-input" id="aiInput" placeholder="여행에 대해 뭐든 물어보세요...">
+    <button class="ai-send" id="aiSend">전송</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="placeModal">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" id="btnModalClose">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- GUIDE MODAL (장소 해설 팝업) -->
+<div class="guide-modal" id="guideModal">
+  <div class="guide-card">
+    <div class="guide-header">
+      <div class="guide-header-top">
+        <span class="guide-emoji" id="guideEmoji">📍</span>
+        <div class="guide-title" id="guideTitle">장소명</div>
+        <button class="guide-close" id="btnGuideClose">✕</button>
+      </div>
+      <div class="guide-subtitle" id="guideSubtitle">장소 설명</div>
+    </div>
+    <div class="guide-content" id="guideContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- LANDMARK TAG POPUP -->
+<div class="tag-popup-overlay" id="tagPopupOverlay">
+  <div class="tag-popup">
+    <div class="tag-popup-title">📍 <span id="tagPopupName"></span></div>
+    <button class="tag-popup-btn" id="btnFilterByLandmark">
+      <span class="tag-popup-btn-icon">🔍</span> 근처 맛집 보기
+    </button>
+    <button class="tag-popup-btn" id="btnOpenLandmarkMap">
+      <span class="tag-popup-btn-icon">🗺️</span> 지도에서 보기
+    </button>
+    <button class="tag-popup-btn" id="btnOpenLandmarkGuide">
+      <span class="tag-popup-btn-icon">ℹ️</span> 장소 정보
+    </button>
+  </div>
+</div>
+
+<!-- Place Editor Modal -->
+<div class="modal" id="placeEditorModal">
+  <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+    <div class="modal-header">
+      <h2 id="placeEditorTitle" style="font-size: 18px; margin: 0;">➕ 장소 추가</h2>
+      <button class="modal-close" onclick="UI.closePlaceEditor()">×</button>
+    </div>
+
+    <div style="padding: 16px;">
+      <div style="background: rgba(46,196,160,.1); border: 1px solid rgba(46,196,160,.3); padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+        <label style="font-size: 11px; font-weight: 700; color: var(--teal); display: block; margin-bottom: 6px;">🌐 구글 지도 URL로 장소 정보 자동 채우기</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="peUrl" placeholder="https://maps.app.goo.gl/..." style="flex: 1; min-width: 0; background: var(--bg2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 13px;">
+          <button onclick="UI.fetchGoogleMapsData()" style="background: var(--teal); color: #000; border: none; padding: 0 12px; border-radius: 6px; font-weight: 700; white-space: nowrap;">🪄 파싱</button>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: 12px;">
+        <div>
+          <label class="pe-label">장소 이름 *</label>
+          <input type="text" id="peName" class="pe-input" placeholder="예: Trattoria Milanese">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label class="pe-label">구분</label>
+            <select id="peType" class="pe-input">
+              <option value="restaurant">맛집/음식점</option>
+              <option value="cafe">카페</option>
+              <option value="dessert">디저트/젤라또</option>
+              <option value="budget">가성비/간식</option>
+              <option value="landmark">관광지/랜드마크</option>
+              <option value="church">성당/교회</option>
+              <option value="viewpoint">전망대/야경</option>
+              <option value="square">광장/거리</option>
+            </select>
+          </div>
+          <div>
+            <label class="pe-label">선택 DAY</label>
+            <select id="peDay" class="pe-input">
+              <option value="DAY 1">DAY 1</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div><label class="pe-label">별점/특징</label><input type="text" id="peRating" class="pe-input" placeholder="4.5"></div>
+          <div><label class="pe-label">가격대</label><input type="text" id="pePrice" class="pe-input" placeholder="€€"></div>
+        </div>
+
+        <div>
+          <label class="pe-label">운영시간</label>
+          <input type="text" id="peHours" class="pe-input" placeholder="예: 09:00~22:00">
+        </div>
+
+        <div>
+          <label class="pe-label">주소 / 위치</label>
+          <input type="text" id="peAddress" class="pe-input" placeholder="Milano, Italy">
+        </div>
+
+        <div>
+          <label class="pe-label">메모사항</label>
+          <textarea id="peDesc" class="pe-input" rows="3" placeholder="메뉴 추천, 방문 시 주의점 등"></textarea>
+        </div>
+      </div>
+
+      <button style="width: 100%; margin-top: 24px; background: var(--accent); color: #000; border: none; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 15px;" onclick="UI.saveCustomPlace()">저장 및 반영하기</button>
+    </div>
+  </div>
+</div>
+
+    <script src="coords_data.js"></script>
+    <script src="italy_guides.js"></script>
+    <script src="italy_data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/data-service.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/skeleton.js"></script>
+    <script src="js/place-card.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/ui-components.js"></script>
+    <script src="js/ai-service.js"></script>
+    <script src="js/ai-controller.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

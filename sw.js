@@ -1,6 +1,7 @@
-const CACHE_NAME = 'portugal-travel-v38';
+const CACHE_NAME = 'travel-archive-v38';
 const ASSETS = [
   './',
+  './index.html',
   './portugal.html',
   './portugal_data.js',
   './portugal_guides.js',
@@ -8,6 +9,9 @@ const ASSETS = [
   './css/styles.css',
   './js/app.js?v=37',
   './js/ui-components.js?v=37',
+  './italy/index.html',
+  './italy/italy_data.js',
+  './italy/italy_guides.js',
   './manifest.json',
   './icons/icon-192x192.png'
 ];
