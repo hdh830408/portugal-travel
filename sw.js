@@ -1,7 +1,7 @@
-const CACHE_NAME = 'portugal-travel-v37';
+const CACHE_NAME = 'portugal-travel-v38';
 const ASSETS = [
   './',
-  './index.html',
+  './portugal.html',
   './portugal_data.js',
   './portugal_guides.js',
   './coords_data.js',
