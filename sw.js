@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travel-archive-v38';
+const CACHE_NAME = 'travel-archive-v40';
 const ASSETS = [
   './',
   './index.html',
@@ -10,20 +10,24 @@ const ASSETS = [
   './js/app.js?v=37',
   './js/ui-components.js?v=37',
   './italy/index.html',
+  './italy/css/styles.css',
   './italy/italy_data.js',
   './italy/italy_guides.js',
+  './italy/js/app.js',
+  './italy/js/ui-components.js',
   './manifest.json',
   './icons/icon-192x192.png'
 ];
 
-// 설치 (캐싱)
+// 설치 (캐싱 및 즉시 대기 해제)
 self.addEventListener('install', (e) => {
+  self.skipWaiting();
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
 });
 
-// 활성화 (구버전 캐시 정리)
+// 활성화 (구버전 캐시 정리 및 즉시 제어)
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => {
@@ -32,23 +36,27 @@ self.addEventListener('activate', (e) => {
           if (key !== CACHE_NAME) return caches.delete(key);
         })
       );
-    })
+    }).then(() => self.clients.claim())
   );
 });
 
-// 요청 (Network First 전략: 네트워크 우선, 실패 시 캐시)
+// 요청 (Network First 전략: HTTP 캐시 우회 재검증 우선, 오프라인 시 캐시 사용)
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const networkFetch = url.origin === self.location.origin
+    ? fetch(e.request.url, { cache: 'no-cache' })
+    : fetch(e.request);
+
   e.respondWith(
-    fetch(e.request)
+    networkFetch
       .then((res) => {
-        // 네트워크 요청 성공 시 캐시 업데이트 (최신 내용 유지)
-        const resClone = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+        if (res && res.status === 200 && res.type === 'basic') {
+          const resClone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+        }
         return res;
       })
-      .catch(() => {
-        // 네트워크 요청 실패(오프라인) 시 캐시 사용
-        return caches.match(e.request);
-      })
+      .catch(() => caches.match(e.request))
   );
 });

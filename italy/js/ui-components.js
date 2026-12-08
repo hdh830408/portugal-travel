@@ -149,42 +149,54 @@ function renderLandmark() {
   });
 }
 
+function getScheduleDataForDay(d) {
+  const storageKey = 'it_schedule_' + d.day.replace(/\s+/g, '');
+  let scheduleData = d.schedule;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) scheduleData = parsed;
+    }
+  } catch (e) {}
+  return scheduleData;
+}
+
+function renderScheduleBodyHtml(d) {
+  const scheduleData = getScheduleDataForDay(d);
+  return `
+    <div class="schedule-list-container">
+      ${scheduleData.map(s => `
+        <div class="schedule-item">
+          <span class="sched-time">${esc(s.time || '')}</span>
+          <span class="sched-activity">${esc(s.activity)}${typeof getLCBadgeHtml === 'function' ? getLCBadgeHtml('', s.activity) : ''}</span>
+        </div>
+      `).join('')}
+    </div>
+    ${d.tips?.map(t => `<div class="tip-box">${esc(t)}</div>`).join('') || ''}
+    <div style="font-size:11px;color:var(--muted);margin-top:8px">${esc(d.transport || '')}</div>
+    <div class="schedule-card-actions">
+      <button class="schedule-edit-btn" onclick="event.stopPropagation(); UI.editDaySchedule('${d.day}', this)">✏️ 일정 수정</button>
+    </div>
+  `;
+}
+
 function renderSchedule() {
   const container = document.getElementById('scheduleList');
   if (!container) return;
 
   container.innerHTML = APP_DATA.itinerary.map((d, idx) => {
-    const storageKey = 'it_schedule_' + d.day.replace(/\s+/g, '');
-    let scheduleData = d.schedule;
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) scheduleData = parsed;
-      }
-    } catch (e) {}
-
     const isOpen = idx === 0 ? 'open' : '';
 
     return `
-    <div class="day-card-full" id="schedule-${d.day.replace(/\s+/g, '')}">
+    <div class="day-card-full" id="schedule-${d.day.replace(/\s+/g, '')}" data-day="${esc(d.day)}">
       <div class="day-card-header ${isOpen}" onclick="toggleDay(this)">
         <span class="dc-num">${d.day}</span>
         <span class="dc-title">${esc(d.title)}</span>
-        <button class="schedule-edit-btn" onclick="event.stopPropagation(); UI.editDaySchedule('${d.day}', this)" style="margin-left:auto;margin-right:8px;">✏️ 수정</button>
         <span class="dc-chevron">▼</span>
       </div>
       <div class="day-card-body ${isOpen}">
-        <div class="schedule-list-container">
-          ${scheduleData.map(s => `
-            <div class="schedule-item">
-              <span class="sched-time">${esc(s.time || '')}</span>
-              <span class="sched-activity">${esc(s.activity)}${typeof getLCBadgeHtml === 'function' ? getLCBadgeHtml('', s.activity) : ''}</span>
-            </div>
-          `).join('')}
-        </div>
-        ${d.tips?.map(t => `<div class="tip-box">${esc(t)}</div>`).join('') || ''}
-        <div style="font-size:11px;color:var(--muted);margin-top:8px">${esc(d.transport || '')}</div>
+        ${renderScheduleBodyHtml(d)}
       </div>
     </div>
   `;
@@ -649,8 +661,20 @@ function toggleSaveFromGuide(name) {
 }
 
 function toggleDay(el) {
+  const body = el.nextElementSibling;
+  const wasOpen = el.classList.contains('open');
   el.classList.toggle('open');
-  el.nextElementSibling.classList.toggle('open');
+  if (body) {
+    body.classList.toggle('open');
+    if (wasOpen && body.querySelector('.schedule-editor-area')) {
+      const cardFull = el.closest('.day-card-full');
+      const dayKey = cardFull?.dataset.day;
+      const dayData = dayKey && typeof APP_DATA !== 'undefined'
+        ? APP_DATA.itinerary.find(d => d.day === dayKey)
+        : null;
+      if (dayData) body.innerHTML = renderScheduleBodyHtml(dayData);
+    }
+  }
 }
 
 function handlePlaceListClick(e) {
@@ -805,6 +829,8 @@ function switchRegionSubTab(pageId, subTabsId, idPrefix, storageKey, subTabKey) 
   page.querySelectorAll('.sub-page').forEach(sp => {
     sp.classList.toggle('active', sp.id === targetId);
   });
+  const contentEl = page.closest('.content');
+  if (contentEl) contentEl.scrollTop = 0;
   page.scrollTop = 0;
   try { localStorage.setItem(storageKey, subTabKey); } catch (e) {}
 }

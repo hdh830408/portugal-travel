@@ -34,6 +34,12 @@ function init() {
 
   if (typeof AIController !== 'undefined') AIController.init();
 
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    navigator.serviceWorker.getRegistrations().then(regs => {
+      regs.forEach(reg => reg.update().catch(() => {}));
+    }).catch(() => {});
+  }
+
   setupSubscriptions();
   setupEventListeners();
 }
@@ -158,6 +164,8 @@ function setupSubscriptions() {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const targetPage = document.getElementById('page-' + tab);
     if (targetPage) targetPage.classList.add('active');
+    const contentEl = document.querySelector('.content');
+    if (contentEl) contentEl.scrollTop = 0;
 
     if (tab === 'landmark') UI.renderLandmark();
     if (tab === 'saved') UI.renderSaved();

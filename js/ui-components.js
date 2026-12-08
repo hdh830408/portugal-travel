@@ -151,16 +151,15 @@ function renderSchedule() {
       scheduleData = day8ScheduleItems;
     }
 
-    const editBtnHtml = d.day === 'DAY 8' 
-      ? `<button class="schedule-edit-btn" onclick="event.stopPropagation(); UI.editDay8Schedule(this)" style="margin-left:auto;margin-right:8px;">✏️ 수정</button>` 
-      : `<div style="margin-left:auto;"></div>`; // push chevron to right
+    const editBtnHtml = d.day === 'DAY 8'
+      ? `<div style="display:flex;justify-content:flex-end;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);"><button class="schedule-edit-btn" onclick="event.stopPropagation(); UI.editDay8Schedule(this)">✏️ 일정 수정</button></div>`
+      : '';
 
     return `
     <div class="day-card-full" id="schedule-${d.day.replace(' ', '')}">
       <div class="day-card-header" onclick="toggleDay(this)">
         <span class="dc-num">${d.day}</span>
         <span class="dc-title">${esc(d.title)}</span>
-        ${editBtnHtml}
         <span class="dc-chevron">▼</span>
       </div>
       <div class="day-card-body">
@@ -174,6 +173,7 @@ function renderSchedule() {
         </div>
         ${d.tips?.map(t => `<div class="tip-box">${esc(t)}</div>`).join('') || ''}
         <div style="font-size:11px;color:var(--muted);margin-top:8px">${esc(d.transport||'')}</div>
+        ${editBtnHtml}
       </div>
     </div>
   `}).join('');
