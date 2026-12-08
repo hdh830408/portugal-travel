@@ -58,6 +58,9 @@
     <div class="tab" data-tab="tuscany">
       <span class="tab-icon">🍷</span>토스카나
     </div>
+    <div class="tab" data-tab="siena">
+      <span class="tab-icon">🐎</span>시에나
+    </div>
     <div class="tab" data-tab="checklist">
       <span class="tab-icon">📋</span>체크리스트
     </div>
@@ -546,6 +549,400 @@
             • 🚗 <b style="color:var(--text);">짐 보관:</b> 차량 이동 시 트렁크 짐이 보이지 않게 가리고 귀중품은 항상 휴대하세요.<br>
             • 🛒 <b style="color:var(--text);">시에나 동선:</b> 출발 전 Coop에서 물과 과일을 사 두면 편합니다.
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIENA GUIDE PAGE (서브탭 구조) -->
+    <div id="page-siena" class="page subtab-host">
+      <!-- 시에나 서브탭 바 (관광명소별 서브탭) -->
+      <div class="sub-tabs" id="sienaSubTabs">
+        <div class="sub-tab" data-subtab="overview" onclick="switchSienaSubTab('overview')">🗺️ 전체 코스</div>
+        <div class="sub-tab active" data-subtab="duomo" onclick="switchSienaSubTab('duomo')">⛪ 시에나 대성당</div>
+      </div>
+
+      <!-- 서브페이지 1: 시에나 전체 코스 개요 -->
+      <div id="siena-overview" class="sub-page">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🐎 시에나 (Siena) 여행 가이드</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">산지미냐노를 거쳐 도착하는 시에나 · 잘 보려면 하루가 필요한 중세 도시</p>
+
+        <div class="route-summary" style="margin-bottom:14px;">
+          <div class="route-summary-title">🗺️ 시에나 핵심 동선</div>
+          <div class="route-summary-text" style="line-height:1.6;">
+            Parking Santa Caterina (ZTL 밖 주차) → 엘리베이터·에스컬레이터 이동 → 시에나 대성당 (OPA SI PASS · 바닥 모자이크 · 피콜로미니 도서관 · 오페라 박물관 · 파차토네 전망대) → 추가 관광명소 순차 확장 예정
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:14px;border-left:4px solid var(--teal);cursor:pointer;" onclick="switchSienaSubTab('duomo')">
+          <div class="booking-card-header">⛪ 1편 · 시에나 대성당 셀프 가이드 <span class="booking-badge confirmed">✅ 등록됨</span></div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            Parking Santa Caterina 주차부터 에스컬레이터 이동, 패스 3종 비교, 바닥 대리석 패널·제단·조각(1~24번), 피콜로미니 도서관 피우스 2세 일대기 10화까지 수록되어 있습니다.<br>
+            <span style="color:var(--accent);font-weight:700;">👉 클릭하여 시에나 대성당 가이드 보기</span>
+          </div>
+        </div>
+
+        <div class="booking-card" style="border-left:4px solid var(--gold);">
+          <div class="booking-card-header">📌 추가 관광명소 서브탭 안내</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            상단 서브탭 바에 시에나의 다른 관광명소(캄포 광장, 산타 마리아 델라 스칼라, 산 도메니코 성당 등)도 계속 추가될 예정입니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 서브페이지 2: 시에나 대성당 -->
+      <div id="siena-duomo" class="sub-page active">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">⛪ 시에나 대성당 셀프 가이드 · 주차부터 미술 감상까지</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">산지미냐노를 거쳐 도착하는 시에나 · 대성당 1편 · 바닥 모자이크 · 제단·조각 · 피콜로미니 도서관</p>
+
+        <!-- 코스 요약 -->
+        <div class="route-summary" style="margin-bottom:14px;">
+          <div class="route-summary-title">🗺️ 시에나 대성당 관람 동선 한눈에 보기</div>
+          <div class="route-summary-text" style="line-height:1.6;">
+            Parking Santa Caterina 주차 → 엘리베이터·에스컬레이터 → 티켓 오피스(OPA SI PASS) → 대성당 본당(바닥 모자이크·제단·조각) → 피콜로미니 도서관 → 오페라 박물관 · 파차토네 전망대
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 14px;">검은색·흰색 줄무늬 대리석 기둥이 눈길을 끄는 시에나 대성당은 <b style="color:var(--text);">바닥 대리석 패널, 제단과 조각, 피콜로미니 도서관</b>까지 볼거리가 빽빽한 곳입니다. <b style="color:var(--text);">주차장에서 대성당까지 가는 길, 패스 고르는 법, 본당 안을 도는 순서</b>를 따라 작품을 1~24번으로 정리했습니다.</p>
+
+        <!-- 방문 전 꼭 확인하세요 -->
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--gold);">
+          <div class="booking-card-header">💡 방문 전 꼭 확인하세요</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            ① <b style="color:var(--text);">패스는 OPA SI PASS(€14)</b>를 고르면 대성당 본당·피콜로미니 도서관·오페라 박물관·세례당·지하 예배당 등을 대부분 볼 수 있습니다.<br>
+            ② <b style="color:var(--text);">바닥 모자이크는 평소 2/3 이상을 덮어 둡니다.</b> 전체 공개 기간은 보통 <b style="color:var(--gold);">6~7월 일부와 8월 중순~10월</b>이며, 이 기간에는 패스 가격이 달라집니다. 공개 기간이 아니어도 일부 패널은 볼 수 있습니다.<br>
+            ③ <b style="color:var(--text);">운영 시간</b>은 4~10월 <b style="color:var(--teal);">10:00~18:00</b>, 11~3월 <b style="color:var(--teal);">10:30~17:30</b>입니다. 방문 전에 공식 안내를 다시 확인하세요.<br>
+            ④ 시에나는 <b style="color:var(--text);">잘 보려면 하루</b>가 필요한 도시입니다. 대성당 본당만으로도 시간이 넉넉히 듭니다.
+          </div>
+        </div>
+
+        <!-- 1. 한눈에 보는 관람 순서 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:6px;">🗓️ 한눈에 보는 관람 순서 (1~24)</h3>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 8px;line-height:1.5;">
+          번호는 아래 상세 가이드와 같습니다. <b style="color:var(--blue);">파랑</b>은 바닥 대리석 패널, <b style="color:var(--accent);">주황</b>은 제단·예배당·조각, <b style="color:var(--teal);">초록</b>은 이동·입장·도서관입니다.
+        </p>
+        <div style="overflow-x:auto;margin-bottom:16px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:8px;border-bottom:1px solid var(--border);width:36px;text-align:center;">순서</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:140px;">작품 · 장소 · 지도</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:155px;">주요 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="3" style="background:rgba(46,196,160,.15);color:var(--teal);padding:6px 8px;font-weight:700;">🅿️ 도착 · 입장 준비</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">1</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('Parking Santa Caterina (시에나)')" style="cursor:pointer;text-decoration:underline;"><b>Parking Santa Caterina → 엘리베이터·에스컬레이터</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Parking+Santa+Caterina+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 주차장</a> · <a href="https://www.google.com/maps/search/?api=1&query=Via+Fontebranda+95+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 에스컬레이터</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">지상으로 올라간 뒤 에스컬레이터 표지판을 따라 이동</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('시에나 대성당 (Duomo di Siena)')" style="cursor:pointer;text-decoration:underline;"><b>대성당 티켓 오피스와 패스 선택</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Duomo+di+Siena+Piazza+del+Duomo+8" target="_blank" style="color:var(--blue);font-size:10px;">📍 시에나 대성당</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">대성당 도착 왼편, OPA SI PASS 추천</td></tr>
+
+              <tr><td colspan="3" style="background:rgba(74,158,255,.15);color:var(--blue);padding:6px 8px;font-weight:700;">🏛️ 대성당 본당 순회</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>정문 앞 바닥 패널 · 입문 예식</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">성직자들이 새겨진 외부 바닥</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>헤르메스 트리스메기스토스 패널</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">본당 중앙 통로 첫 번째 패널, 1488</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">5</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>시에나의 암늑대와 동맹 도시들</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">시에나의 상징, 로물루스와 레무스</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">6</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>성수대 (안토니오 페데리기)</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">유리 원통으로 보호된 15세기 대리석 조각</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">7</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>제국의 독수리 패널</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">황제파 도시 시에나의 정치적 선언</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">8</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>쿠마에의 시빌라 (젊은 모습과 노인)</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">베르길리우스의 목가와 메시아 예언</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">9</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>에리트레아의 시빌라</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">첫 글자를 이으면 예수 그리스도가 되는 행시</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">10</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>핀투리키오의 지혜의 산</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">바닥 패널 중 가장 유명한 걸작, 1505</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">11</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>리비아의 시빌라</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">SOLVS DEVS SVMMVS, 유일신 사상</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">12</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>피콜로미니 제단 (미켈란젤로 조각)</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">젊은 미켈란젤로의 조각 4점</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">13</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>티부르티나의 시빌라</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">아우구스투스 황제에게 메시아를 예언</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">14</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>운명의 바퀴 패널</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">권력의 오름과 추락, 인생의 덧없음</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">15</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>보티의 성모 예배당 (베르니니)</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">1260년 몬타페르티 전투 서약의 성모</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">16</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>페르시아의 시빌라</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">가장 동방의 예언자</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">17</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>지극히 거룩한 성체 경당</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">별빛 천장과 〈목자들의 경배〉</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">18</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>니콜라 피사노의 설교단</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">1265~1268, 고딕 조각의 정점</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">19</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>중앙 제단과 돔 천장</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">두초 장미창, 베카푸미 프레스코, 청동 천사</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">20</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>리카르도 페트로니 무덤 기념비</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">티노 디 카마이노, 14세기 초</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">21</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>베툴리아의 포위 · 영아 학살 패널</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">바닥에서 가장 극적인 두 장면</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">22</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>세례 요한 채플 (도나텔로)</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">도나텔로의 청동 세례 요한, 1457</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">23</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>전장 패널 · 교황과 황제 흉상</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">붉은 대리석 전투 장면과 흉상들</td></tr>
+
+              <tr><td colspan="3" style="background:rgba(46,196,160,.15);color:var(--teal);padding:6px 8px;font-weight:700;">📚 피콜로미니 도서관</td></tr>
+              <tr><td style="padding:8px;text-align:center;color:var(--teal);font-weight:700;">24</td><td style="padding:8px;color:var(--text);"><span onclick="showPlaceFromRoute('피콜로미니 도서관 (Libreria Piccolomini)')" style="cursor:pointer;text-decoration:underline;"><b>피콜로미니 도서관 (핀투리키오)</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Libreria+Piccolomini+Duomo+di+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 도서관 위치</a></td><td style="padding:8px;color:var(--muted);">피우스 2세 일대기 10화, 삼미신 조각</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. 순서별 상세 가이드 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">📍 순서별 상세 가이드</h3>
+        <div class="booking-card" style="margin-bottom:14px;border-left:4px solid var(--teal);">
+          <div class="booking-card-header">📖 읽기 전에</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            작품 설명은 현장 안내도와 공식 자료를 함께 대조하며 참고하세요. 바닥 패널은 전체 공개 기간이 아니면 2/3 이상이 덮여 있어 일부만 볼 수 있습니다.
+          </div>
+        </div>
+
+        <!-- 도착 · 입장 준비 (1~2) -->
+        <div style="font-size:13px;font-weight:800;color:var(--teal);margin:14px 0 8px;">🅿️ 도착 · 입장 준비</div>
+        <div class="booking-card" style="margin-bottom:10px;border-left:4px solid var(--teal);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--teal);">1. Parking Santa Caterina → 엘리베이터 · 에스컬레이터</b><br>
+            주소: <code style="color:var(--text);">Via Esterna di Fontebranda, 53100 Siena SI</code>. 주차 후 <b style="color:var(--text);">엘리베이터를 타고 지상으로</b> 올라가고, 주차장을 나와 조금 올라가면 <b style="color:var(--text);">에스컬레이터 표지판</b>이 보이니 따라가세요.<br>
+            이 일대는 <b style="color:var(--gold);">ZTL(차량 통제) 구역</b> 입구이므로 차로 들어가지 마세요. 곧장 가면 담벼락에 에스컬레이터 사인이 나오고 화장실도 있습니다. 리프트 표지판을 따라 올라가는데 여러 번 갈아타야 하고 수리 중인 구간도 있습니다.<br>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Parking+Santa+Caterina+Siena" target="_blank" style="color:var(--blue);">📍 Parking Santa Caterina</a> · <a href="https://www.google.com/maps/search/?api=1&query=Via+Fontebranda+95+Siena" target="_blank" style="color:var(--blue);">📍 엘리베이터·에스컬레이터 (Via Fontebranda 95)</a>
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;border-left:4px solid var(--teal);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--teal);">2. 대성당 티켓 오피스와 패스 선택</b><br>
+            대성당에 도착해 <b style="color:var(--text);">왼편으로 가면 티켓 오피스</b>가 있습니다. 패스 3종은 아래 '패스 · 운영 정보' 표를 참고하세요. 후기에서는 <b style="color:var(--text);">OPA SI PASS(€14)</b>를 추천하고, 시간이 되면 지붕 투어가 더해진 포르타 델 치에로 패스(€21)도 좋습니다. 피오 포프 패스(€12)는 오페라 박물관, 파차토네 전망대, 세례당이 빠져 있습니다.<br>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Duomo+di+Siena+Piazza+del+Duomo+8" target="_blank" style="color:var(--blue);">📍 시에나 대성당 (Piazza del Duomo 8)</a>
+          </div>
+        </div>
+
+        <!-- 대성당 본당 순회 (3~23) -->
+        <div style="font-size:13px;font-weight:800;color:var(--blue);margin:14px 0 8px;">🏛️ 대성당 본당 순회 (3~23)</div>
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">3. 정문 앞 바닥 패널 · 입문 예식</b><br>
+              대성당 정문 바로 앞 외부 바닥의 대리석 상감 패널입니다. 중앙에 기둥이 선 고전적 건축물이 있고, 집사·사제·주교 같은 성직자들이 양옆에 새겨져 있어 <b style="color:var(--text);">성당에 들어가기 전 영적 준비와 정화</b>를 상징합니다. 계단 위 바닥에는 구원받지 못한 이교도와 불신자를 뜻하는 패널이 먼저 놓여 있습니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">4. 헤르메스 트리스메기스토스 패널 (조반니 디 스테파노, 1488)</b><br>
+              <div style="text-align:center;margin:8px 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hermes_mercurius_trismegistus_siena_cathedral.jpg?width=480" alt="헤르메스 트리스메기스토스 패널 (조반니 디 스테파노, 1488)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">헤르메스 트리스메기스토스 패널 · <a href="https://commons.wikimedia.org/wiki/File:Hermes_mercurius_trismegistus_siena_cathedral.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (PD-Art)</a></div>
+              </div>
+              정문으로 들어서자마자 <b style="color:var(--text);">중앙 통로 첫 번째</b>에서 관람객을 맞는 패널입니다. 그리스의 헤르메스와 이집트의 토트가 융합된 신비주의 인물로, 중세와 르네상스 학자들은 그를 기독교 도래를 미리 알린 고대의 현자로 보았습니다. 이교도의 지혜도 결국 기독교 진리로 이어진다는 메시지입니다.<br>
+              ▪ 긴 수염의 노인이 책을 건네받는 모습<br>
+              ▪ 오른쪽 아래 등을 맞댄 두 마리 스핑크스(이집트의 지혜)<br>
+              ▪ 라틴어 명판: 신이 만물을 창조하고 독생자를 사랑했다는 내용 (르네상스 인문주의 유입의 증거)
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">5. 시에나의 암늑대와 동맹 도시들</b><br>
+              가운데 큰 원에 암늑대의 젖을 먹는 두 아기가 있고 위에 'SENA'라고 적혀 있습니다. 전설에 따르면 레무스의 아들 세니우스와 아스키우스가 시에나를 세워, 시에나 사람들은 <b style="color:var(--text);">로마의 정통 후손</b>이라는 자부심으로 암늑대를 도시의 상징으로 삼았습니다.<br>
+              주변 8개 작은 원에는 동맹 도시 상징 동물이 라틴어 이름과 함께 새겨져 있습니다: 말(비테르보), 황새(페루자), 코끼리(로마), 거위(오르비에토), 토끼(피사), 표범(루카) 등. 바닥 모자이크 중 가장 오래된 14세기 중반 원본 디자인에 기반합니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">6. 성수대 (안토니오 페데리기, 1462~1463)</b><br>
+              진입로 양옆에 대칭으로 선 성수대입니다. 시에나 출신 조각가 안토니오 페데리기가 하얀 대리석으로 새겼고, 보호를 위해 유리 원통으로 감싸 두었습니다.<br>
+              ▪ 기단: 원죄와 고통을 상징하는 기괴한 생물과 인물<br>
+              ▪ 기둥: 구원을 뜻하는 아기 천사(푸토)와 식물 문양<br>
+              ▪ 수조 아래: 날개를 편 천사들이 수조를 떠받치는 모습<br>
+              ▪ 맨 위: 조개껍데기와 소용돌이 줄기 문양
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">7. 제국의 독수리 패널</b><br>
+              암늑대 패널 근처의 둥근 문양으로, 한가운데 작은 흰 원에 <b style="color:var(--text);">날개를 편 독수리</b>가 있습니다. 신성로마제국을 상징하며, 교황파(구엘프)와 황제파(기벨린)로 나뉘어 싸우던 중세 이탈리아에서 시에나가 <b style="color:var(--text);">황제파 도시</b>였음을 보여 줍니다. 고딕 장미창을 위에서 내려다본 듯한 부채꼴 문양과 흰·검·붉은 대리석 상감의 대비가 특징입니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">8. 쿠마에의 시빌라 (젊은 모습과 노인)</b><br>
+              본당 통로 양옆에는 고대 신화의 여성 예언자 <b style="color:var(--text);">시빌라 10명</b>이 배치되어 있습니다. 쿠마에의 시빌라는 가장 권위 있는 예언자로 꼽힙니다.<br>
+              ▪ <b style="color:var(--text);">젊은 시빌라</b>(1482~83, 루이지 디 리치오 도안): 주름진 가운을 휘날리며 왼손에 예언서를 들었고, 두 아기 천사가 명판을 받치고 있습니다.<br>
+              ▪ <b style="color:var(--text);">노인 시빌라</b>(1482, 조반니 디 스테파노): 아래 라틴어는 베르길리우스 목가 4편. 두건 쓴 노파 모습은 천 년 동안 늙어 간 신화에서 왔고, 왼쪽 아래 불타는 책들은 로마 황제 앞에서 예언서를 태우며 가치를 증명한 일화입니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">9. 에리트레아의 시빌라 (1482, 안토니오 페데리기 공방)</b><br>
+              예언 시 구절의 첫 글자를 세로로 이으면 '예수 그리스도, 하느님의 아들, 구세주'가 되는 행시여서 중세 기독교인에게 가장 추앙받은 시빌라입니다. 머리를 땋아 올린 단정한 르네상스 여인상으로, 왼손은 고딕 문양 독서대 위 거대한 책을 짚고 있습니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">10. 핀투리키오의 지혜의 산 (1505)</b><br>
+              바닥 모자이크 전체에서 가장 유명하고 예술성이 높다고 평가받는 걸작입니다. 인간이 세상의 유혹을 이기고 지혜와 미덕에 이르는 여정을 한 폭의 회화처럼 새겼습니다.<br>
+              ▪ 오른쪽 아래: 한 발은 배에, 한 발은 구체에 올린 <b style="color:var(--text);">운명의 여신 포르투나</b>(변덕스러운 세상의 유혹)<br>
+              ▪ 가운데 아래: 뱀과 거북이 등이 있는 험난한 산길을 오르는 현자들<br>
+              ▪ 산 정상: 왕좌에 앉은 지혜의 여신<br>
+              ▪ 왼쪽: 면류관을 받는 소크라테스 / 오른쪽: 재산 바구니를 바다에 쏟는 철학자 크라테스
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">11. 리비아의 시빌라 (1483경, 귀도치오 코차렐리)</b><br>
+              북아프리카를 대표하는 예언자. 왼손으로 펼쳐 든 책에 'SOLVS DEVS SVMMVS(오직 지고하신 한 분)', 'DEVS ALIVS NON EST(그 외 다른 신은 없다)'가 적혀 있고, 옷 주름과 신발 끈까지 검은 재료를 채우는 그라피토 기법이 선명합니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">12. 피콜로미니 제단 (미켈란젤로 조각)</b><br>
+              본당 왼쪽 제단(안내도 17번). 안드레아 브레뇨가 완성한 화려한 건축 틀의 니치에 20대 중반의 <b style="color:var(--text);">미켈란젤로</b>가 조각 4점을 맡았습니다.<br>
+              ▪ 하단 왼쪽: 성 베드로 / 하단 오른쪽: <b style="color:var(--text);">성 바오로</b>(자화상처럼 새겼다는 유명한 조각, 번민의 눈빛)<br>
+              ▪ 상단 좌우: 성 그레고리오, 성 피우스 · 중앙 회화: 파올로 디 조반니 페이의 〈겸손의 성모〉
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">13. 티부르티나의 시빌라 (1483경, 벤베누토 디 조반니)</b><br>
+              아우구스투스 황제에게 "당신보다 위대한 진짜 왕, 그리스도가 곧 태어날 것"이라 예언해 황제가 신격화를 포기했다는 일화의 주인공. 터번 모양 모자와 동방풍 의상, 오른쪽 위 명판 위의 <b style="color:var(--text);">비둘기</b>(성령)가 특징입니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">14. 운명의 바퀴 패널 (1372년경 제작 후 복원)</b><br>
+              붉은 대리석이 두드러진 패널. 바퀴살 8개 바퀴에 시계 방향으로 <b style="color:var(--text);">꼭대기(왕좌) → 내리막 → 바닥(거꾸로 처박힘) → 오르막</b> 순으로 네 남성이 매달려 있어, 세속적 성공에 오만하지 말라는 중세의 메시지를 전합니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">15. 보티의 성모 예배당 (베르니니, 1661년경)</b><br>
+              시에나 출신 교황 알렉산데르 7세(키지 가문)가 거장 베르니니에게 의뢰해 완성한 바로크 예배당.<br>
+              ▪ 입구 기둥: 시에나 특산 노란색 대리석(Giallo di Siena)<br>
+              ▪ 제단 성모화: 1260년 피렌체와의 몬타페르티 전투 직전 시민들이 도시 봉헌을 서약하고 대승해 수호신이 된 <b style="color:var(--text);">보티의 성모</b><br>
+              ▪ 베르니니가 조각한 성 제롬과 마리아 막달레나, 황금 육각형 문양과 오쿨루스 돔 천장
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">16. 페르시아의 시빌라 (1483경, 우르바노 다 코르토나 참여)</b><br>
+              하단에 'SIBILLA PERSICA'가 새겨진 패널로 아시아의 오랜 역사에도 그리스도 예언이 흘렀다는 세계관을 완성합니다. 왼손에 예언서, 오른손으로 오병이어 등 그리스도의 기적과 구원 라틴어 명판을 가리킵니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">17. 지극히 거룩한 성체 경당 (기도 공간)</b><br>
+              제단 오른쪽 부근의 경당으로 <b style="color:var(--text);">기도하는 신자를 위한 공간</b>이므로 한 걸음 물러서서 조용히 보세요. 푸른 밤하늘에 금빛 별이 가득한 고딕 볼트 천장과 알레산드로 카솔라니의 제단화 〈목자들의 경배〉(안내도 7번)가 있습니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">18. 니콜라 피사노의 설교단 (1265~1268)</b><br>
+              <div style="text-align:center;margin:8px 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pulpito_del_duomo_di_siena_04.JPG?width=480" alt="니콜라 피사노, 시에나 대성당 설교단" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">니콜라 피사노, 시에나 대성당 설교단 · <a href="https://commons.wikimedia.org/wiki/File:Pulpito_del_duomo_di_siena_04.JPG" target="_blank" style="color:var(--blue);">Wikimedia Commons (Sailko, CC BY-SA 3.0)</a></div>
+              </div>
+              이탈리아 고딕 조각의 정점으로 불리는 팔각형 설교단입니다.<br>
+              ▪ 기둥 아래: 새끼 사자에게 젖을 먹이며 먹잇감을 움켜쥔 사자(악에 대한 승리)<br>
+              ▪ 중심 기둥 베이스: 7개 자유 학과(문법·수사학·논리학·산술·기하학·천문학·음악)와 철학의 의인화<br>
+              ▪ 상층부 부조: 수태고지·탄생·동방박사 경배·십자가 처형·최후의 심판 (고대 로마 입체 조각을 접목해 르네상스 조각의 문을 엶)
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">19. 중앙 제단과 돔 천장</b><br>
+              ▪ 푸른 별빛 볼트 천장과 두초(1287~88) 디자인 원형 장미창(진품은 박물관 소장)<br>
+              ▪ 앱스 프레스코: 도메니코 베카푸미 작품 · 대리석 제대: 발다사레 페루치(1532)<br>
+              ▪ 청동 키보리움(성해함): 일 베키에타 · 제대 좌우 청동 촛대 천사상: 베카푸미 직접 주조
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">20. 리카르도 페트로니 무덤 기념비 (티노 디 카마이노, 1314~1318)</b><br>
+              아비뇽 유배를 겪은 시에나 출신 추기경의 무덤. 누워 있는 추기경의 석관 위에서 <b style="color:var(--text);">대리석 커튼을 걷어 올리는 두 천사</b>(영혼의 입장을 알리는 장례 미술의 고전적 연출)와 최상단 고딕 천개 속 성모자상이 인상적입니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">21. 베툴리아의 포위 · 영아 학살 패널</b><br>
+              성 안사누스 제단 부근의 대형 서사 패널 두 점입니다.<br>
+              ▪ <b style="color:var(--text);">베툴리아의 포위</b>(1473경, 안토니오 페데리기 학파): 유딧이 적장 홀로페르네스를 베어 구하는 이야기. 성벽 위 'BETHVLIA' 글자와 붉고 흰 대리석 기병 돌격이 볼거리입니다.<br>
+              ▪ <b style="color:var(--text);">죄 없는 아이들의 학살</b>(1481~82, 마테오 디 조반니): 헤로데 왕과 어머니들의 절규, 궁전 기둥·아치가 연극 무대처럼 펼쳐져 바닥 전체에서 가장 정교하고 강렬하다는 평을 받습니다.
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">22. 세례 요한 채플 (도나텔로, 1457)</b><br>
+              왼쪽 익랑의 원형 채플. 1464년 교황 피우스 2세가 기증한 세례 요한의 오른팔 유골을 모시려 조성했습니다.<br>
+              ▪ 정중앙: <b style="color:var(--text);">도나텔로의 세례 요한 청동상</b>(1457, 낙타털 옷에 피골이 상접한 광야의 고독한 모습)<br>
+              ▪ 벽면: 핀투리키오(1504~1506)의 세례 요한 일대기 · 가운데: 안토니오 페데리기 등의 팔각 세례대
+            </div>
+
+            <div style="padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">23. 전장 패널 · 교황과 황제 흉상</b><br>
+              ▪ <b style="color:var(--text);">대형 전장 패널</b>: 포르투갈의 자크 추기경과 시에나의 동맹 이야기. 붉은 대리석 비중이 높아 갑옷·방패·말이 뒤엉킨 전장의 열기가 전해집니다.<br>
+              ▪ <b style="color:var(--text);">흉상들</b>: 본당 신랑 기둥 위를 둘러 <b style="color:var(--text);">172명의 교황과 32명의 황제</b> 조각상이 있습니다. 도서관 앞 왼쪽 복도 교황 흉상 아래에는 SIRICIVS, ANASTASIVS I, LEO I 등 라틴어 이름이 새겨져 있습니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 피콜로미니 도서관 (24) -->
+        <div style="font-size:13px;font-weight:800;color:var(--teal);margin:14px 0 8px;">📚 피콜로미니 도서관</div>
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--teal);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--teal);">24. 피콜로미니 도서관 (핀투리키오)</b><br>
+            정면 입구 아치 위에는 기증자 피우스 3세(피우스 2세의 조카)의 대관식 프레스코가 있습니다. 안으로 들어가면 작은 방을 꽉 채운 <b style="color:var(--text);">핀투리키오의 프레스코 10화</b>가 피우스 2세(에네아 실비오 피콜로미니)의 일대기를 시간순으로 보여 줍니다.<br>
+            <b style="color:var(--gold);">읽는 법: 오른쪽 창문 옆 첫 칸에서 시작해 시계 방향으로 한 바퀴.</b><br>
+            ▪ 천장: 한 번도 덧칠하지 않아 울트라마린 파랑·금색이 그대로인 <b style="color:var(--text);">그로테스크</b> 장식<br>
+            ▪ 중앙: 로마에서 발굴된 고대 <b style="color:var(--text);">삼미신(The Three Graces)</b> 누드 조각 (르네상스의 시대정신)<br>
+            ▪ 창문 위 방패: 초승달 5개는 피콜로미니 가문의 문장 · 양쪽 아래 나무 전시대의 채색 필사본 성가집도 꼭 보세요!
+          </div>
+        </div>
+
+        <!-- 3. 패스 · 운영 정보 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">💳 패스 · 운영 정보</h3>
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">▪ 대성당 패스 3종</div>
+          <div style="overflow-x:auto;margin-bottom:12px;border-radius:6px;border:1px solid var(--border);">
+            <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;">
+              <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+                <tr>
+                  <th style="padding:7px;border-bottom:1px solid var(--border);min-width:110px;">패스</th>
+                  <th style="padding:7px;border-bottom:1px solid var(--border);min-width:95px;">가격</th>
+                  <th style="padding:7px;border-bottom:1px solid var(--border);min-width:155px;">포함 내역</th>
+                  <th style="padding:7px;border-bottom:1px solid var(--border);min-width:110px;">비고</th>
+                </tr>
+              </thead>
+              <tbody style="color:var(--muted);">
+                <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--teal);font-weight:700;">OPA SI PASS</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">성인 €14<br>어린이(7~11세) €3</td><td style="padding:7px;border-bottom:1px solid var(--line);">대성당 본당, 피콜로미니 도서관, 오페라 박물관과 파차토네 전망대, 크립타, 세례당, 산 베르나르디노 기도원</td><td style="padding:7px;border-bottom:1px solid var(--line);">후기 추천. 바닥 공개 기간 가격 별도</td></tr>
+                <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;">PORTA del CIELO<br>(천국의 문)</td><td style="padding:7px;border-bottom:1px solid var(--line);">성인 €21<br>어린이 €6<br>학생·주민 €16</td><td style="padding:7px;border-bottom:1px solid var(--line);">OPA SI PASS 전체 + 대성당 지붕층 가이드 투어</td><td style="padding:7px;border-bottom:1px solid var(--line);">올 인클루시브, 시간 되면 추천</td></tr>
+                <tr><td style="padding:7px;color:var(--text);font-weight:700;">PIO POPE PASS</td><td style="padding:7px;">€12</td><td style="padding:7px;">대성당 본당, 피콜로미니 도서관, 파파레세 궁전 내부(공사 중)와 전망</td><td style="padding:7px;">오페라 박물관·파차토네·세례당 미포함</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">▪ 운영 시간</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px;">
+            <thead style="background:var(--card2);color:var(--gold);">
+              <tr><th style="padding:6px;border:1px solid var(--border);">시즌</th><th style="padding:6px;border:1px solid var(--border);">시간</th></tr>
+            </thead>
+            <tbody style="color:var(--muted);text-align:center;">
+              <tr><td style="padding:6px;border:1px solid var(--border);color:var(--text);font-weight:700;">4~10월</td><td style="padding:6px;border:1px solid var(--border);">10:00 ~ 18:00</td></tr>
+              <tr><td style="padding:6px;border:1px solid var(--border);color:var(--text);font-weight:700;">11~3월</td><td style="padding:6px;border:1px solid var(--border);">10:30 ~ 17:30</td></tr>
+            </tbody>
+          </table>
+
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">▪ 패스 밖 주변 시설 (OPA SI PASS로 관람)</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;">
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:6px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;width:32%;"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;">파차토네 전망대</span></td><td style="padding:6px 8px;border:1px solid var(--border);">14세기 대성당을 세계 최대로 확장하려다 흑사병으로 중단된 미완성 외벽 위에서 캄포 광장과 시에나 전경 조망</td></tr>
+              <tr><td style="padding:6px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;">두오모 오페라 박물관</span></td><td style="padding:6px 8px;border:1px solid var(--border);">성당 외벽의 진품 조각들과 두초의 대형 제단화 〈마에스타〉 관람</td></tr>
+              <tr><td style="padding:6px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;"><span onclick="showPlaceFromRoute('시에나 세례당 · 크립타')" style="cursor:pointer;text-decoration:underline;">세례당 · 크립타</span></td><td style="padding:6px 8px;border:1px solid var(--border);">세례당 청동 세례대(도나텔로·기베르티 참여) 및 약 700년 묻혀 있다 발견된 지하 예배당 중세 벽화</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4. 피우스 2세 일대기 10화 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:6px;">📚 피우스 2세 일대기 10화 (피콜로미니 도서관)</h3>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 8px;line-height:1.5;"><b style="color:var(--text);">읽는 법:</b> 방에 들어가 오른쪽 창문과 가장 가까운 첫 칸에서 시작해 시계 방향으로 한 바퀴 돕니다. 마지막 10화는 처음 시작한 창문 바로 왼쪽입니다.</p>
+        <div style="overflow-x:auto;margin-bottom:16px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:7px;border-bottom:1px solid var(--border);width:28px;text-align:center;">화</th>
+                <th style="padding:7px;border-bottom:1px solid var(--border);min-width:125px;">장면</th>
+                <th style="padding:7px;border-bottom:1px solid var(--border);min-width:170px;">볼 포인트</th>
+              </tr>
+            </thead>
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">1</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">바젤 공의회로의 출발과 폭풍우</td><td style="padding:7px;border-bottom:1px solid var(--line);">흰 말을 탄 27세 청년 에네아. 왼쪽 먹구름·번개, 오른쪽 위 맑은 하늘이 시련과 희망 암시</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">2</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">스코틀랜드 제임스 1세 궁정의 외교관</td><td style="padding:7px;border-bottom:1px solid var(--line);">왕 왼쪽에서 설득하는 붉은 옷의 에네아, 원근법 건축 배경, 금빛 라틴어 비문</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">3</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">황제에게 계관시인 화관을 받다 (1442)</td><td style="padding:7px;border-bottom:1px solid var(--line);">왼쪽 왕좌의 프리드리히 3세, 웅장한 분홍빛 광장</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">4</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">교황 에우제니오 4세에게 충성 서약 (1445)</td><td style="padding:7px;border-bottom:1px solid var(--line);">교황의 발에 입 맞추는 에네아, 왼쪽 뒤 아치 너머 사제 서품 장면</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">5</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">황제와 약혼녀 엘레오노라의 만남 (1452)</td><td style="padding:7px;border-bottom:1px solid var(--line);">시에나 카몰리아 성문 밖, 두 사람 손을 맞잡아 주는 에네아(와인 라벨에도 쓰임)</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">6</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">추기경 승품, 붉은 모자를 받다 (1456)</td><td style="padding:7px;border-bottom:1px solid var(--line);">교황 칼리스토 3세가 붉은 모자를 씌우는 장면, 밀도 높은 군중 묘사</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">7</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">교황 피우스 2세 등극 대관식 (1458)</td><td style="padding:7px;border-bottom:1px solid var(--line);">삼중관을 쓰고 가마에 앉은 교황, 뒤로 이어지는 대리석 기둥 원근법</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">8</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">만토바 공의회 연설 (1459)</td><td style="padding:7px;border-bottom:1px solid var(--line);">오스만 제국에 맞선 십자군 결의, 오른쪽 왕좌의 피우스 2세와 서기들</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">9</td><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);">시에나의 성녀 카타리나 시성 (1461)</td><td style="padding:7px;border-bottom:1px solid var(--line);">흰 수도복의 성체 앞에서 촛불을 든 시민과 수도자들</td></tr>
+              <tr><td style="padding:7px;text-align:center;color:var(--text);font-weight:700;">10</td><td style="padding:7px;color:var(--text);">안코나 항구에서의 서거 (1464)</td><td style="padding:7px;">가마에 앉아 항구를 바라보는 교황, 중앙의 외로운 나무, 1화의 바다와 수미상관</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. 실전 관람 팁 -->
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div class="booking-card-header">💡 시에나 대성당 실전 관람 팁</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            • 🚫 <b style="color:var(--text);">ZTL 주의:</b> 주차장 일대에서 시내로 차를 몰고 들어가면 안 됩니다. 엘리베이터·에스컬레이터로 올라가세요.<br>
+            • 🎟️ <b style="color:var(--text);">패스 선택:</b> 오파 시 패스가 가장 무난하고, 지붕 투어까지 보려면 포르타 델 치에로 패스를 고르세요.<br>
+            • 👀 <b style="color:var(--text);">바닥도 보세요:</b> 56개 패널이 약 500년에 걸쳐 완성되었고, 바사리가 "가장 크고 장엄한 카펫"이라 평했습니다.<br>
+            • 🧭 <b style="color:var(--text);">순서 정하기:</b> 시빌라 패널은 라틴어 이름이 하단에 새겨져 찾기 쉽고, 지혜의 산에서는 소크라테스·크라테스·지혜의 여신을 구분해 보세요.<br>
+            • ⏳ <b style="color:var(--text);">시간 배분:</b> 시에나는 잘 보려면 하루가 필요합니다. 본당 다음에는 오페라 박물관과 파차토네 전망대를 이어 보세요.<br>
+            • 🙏 <b style="color:var(--text);">예배당 예절:</b> 성체 경당은 기도하는 공간이니 조용히 한 걸음 물러서서 감상하세요.
+          </div>
+        </div>
+
+        <!-- 6. 이미지 출처 -->
+        <div class="booking-card">
+          <div class="booking-card-header">🖼️ 이미지 출처 · 라이선스</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;">
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">헤르메스 트리스메기스토스 패널</td><td style="padding:5px 8px;border:1px solid var(--border);">Giovanni di Stefano (1488)</td><td style="padding:5px 8px;border:1px solid var(--border);">퍼블릭 도메인 (PD-Art)</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">니콜라 피사노 설교단</td><td style="padding:5px 8px;border:1px solid var(--border);">Sailko</td><td style="padding:5px 8px;border:1px solid var(--border);">CC BY-SA 3.0</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

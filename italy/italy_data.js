@@ -923,6 +923,63 @@ const PLACES = [
     address: "San Gimignano, Toscana",
     description: "중세의 맨해튼 산지미냐노 마을 전체와 탑 스카이라인을 한 장에 담는 외곽 전망 포인트",
     days: ["토스카나"]
+  },
+
+  // ── 시에나 (대성당 코스) ──
+  {
+    name: "Parking Santa Caterina (시에나)",
+    searchName: "Parking Santa Caterina Siena",
+    rating: "ZTL 밖 주차",
+    price: "유료",
+    hours: "에스컬레이터 도보 연계",
+    type: "transport",
+    address: "Via Esterna di Fontebranda, 53100 Siena SI",
+    description: "ZTL 구역 진입 전 외곽 주차장. 엘리베이터로 지상 이동 후 Via Fontebranda 95 에스컬레이터로 시에나 대성당까지 올라감",
+    days: ["시에나"]
+  },
+  {
+    name: "시에나 대성당 (Duomo di Siena)",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "OPA SI PASS",
+    price: "€14 (패스)",
+    hours: "4~10월 10:00~18:00 / 11~3월 10:30~17:30",
+    type: "church",
+    address: "Piazza del Duomo 8, Siena",
+    description: "흑백 대리석 줄무늬 기둥, 56개 바닥 모자이크(지혜의 산·시빌라 10인), 피사노 설교단, 미켈란젤로·베르니니·도나텔로 걸작이 모인 대성당",
+    days: ["시에나"]
+  },
+  {
+    name: "피콜로미니 도서관 (Libreria Piccolomini)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "핀투리키오 10화",
+    price: "OPA SI PASS 포함",
+    hours: "대성당 운영시간과 동일",
+    type: "landmark",
+    address: "Piazza del Duomo 8, Siena",
+    description: "핀투리키오의 피우스 2세 일대기 10화 프레스코, 그로테스크 천장, 고대 삼미신 조각과 채색 필사본 성가집이 보존된 공간",
+    days: ["시에나"]
+  },
+  {
+    name: "두오모 오페라 박물관 · 파차토네 전망대",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "두초 마에스타·전망",
+    price: "OPA SI PASS 포함",
+    hours: "대성당 운영시간 참고",
+    type: "viewpoint",
+    address: "Piazza del Duomo 8, Siena",
+    description: "14세기 미완성 확장 외벽 위 파차토네 전망대(캄포 광장·시에나 전경)와 두초의 〈마에스타〉·외벽 진품 조각 소장 박물관",
+    days: ["시에나"]
+  },
+  {
+    name: "시에나 세례당 · 크립타",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "청동 세례대·벽화",
+    price: "OPA SI PASS 포함",
+    hours: "대성당 운영시간 참고",
+    type: "church",
+    address: "Piazza San Giovanni, Siena",
+    description: "도나텔로·기베르티 등이 참여한 세례당 청동 세례대와 약 700년 묻혀 있다 발견된 크립타(지하 예배당) 중세 벽화",
+    days: ["시에나"]
   }
 ];
 
@@ -1318,5 +1375,14 @@ const LANDMARK_DETAILS = {
     duration: "약 1시간",
     tips: "입장료 €5(티켓 오피스 현장 구입). 일요일은 12:30 개관, 11~3월은 17:00 마감. 왼쪽 구약·오른쪽 신약은 상단 루네트→중간→아래 지그재그 순서로 읽으세요!",
     nearbyNote: "치스테르나 광장 돈돌리 젤라토 도보 1분"
+  },
+  "시에나 대성당 (Duomo di Siena)": {
+    icon: "⛪",
+    subtitle: "56개 바닥 대리석 패널 · 피사노·미켈란젤로·베르니니·도나텔로의 보고",
+    history: "흑백 줄무늬 대리석 기둥으로 유명한 시에나 대성당은 약 500년에 걸쳐 완성된 56개 바닥 모자이크(헤르메스 트리스메기스토스, 시빌라 10인, 핀투리키오의 지혜의 산 등), 니콜라 피사노의 설교단, 미켈란젤로의 피콜로미니 제단 조각, 베르니니의 보티의 성모 예배당, 도나텔로의 청동 세례 요한이 한데 모여 있습니다.",
+    photoSpots: ["흑백 줄무늬 대리석 본당과 돔 천장", "파차토네 전망대에서 내려다본 캄포 광장·시에나 전경"],
+    duration: "본당 1시간 30분~2시간 + 주변 시설",
+    tips: "Parking Santa Caterina 주차 후 엘리베이터·에스컬레이터(Via Fontebranda 95) 이용(ZTL 주의). OPA SI PASS(€14) 추천, 바닥 모자이크 전체 공개(6~7월 일부, 8월 중순~10월) 외 기간은 2/3 이상 덮여 있습니다.",
+    nearbyNote: "본당 내 피콜로미니 도서관, 외부 오페라 박물관·파차토네·세례당 연계"
   }
 };

@@ -791,22 +791,32 @@ function toggleChecklist(name) {
   renderChecklist();
 }
 
-// ── 토스카나 서브탭 전환 ──
-function switchTuscanySubTab(subTabKey) {
-  const page = document.getElementById('page-tuscany');
+// ── 지역 폴더 서브탭 전환 공통 헬퍼 ──
+function switchRegionSubTab(pageId, subTabsId, idPrefix, storageKey, subTabKey) {
+  const page = document.getElementById(pageId);
   if (!page) return;
-  const targetId = 'tuscany-' + subTabKey;
+  const targetId = idPrefix + subTabKey;
   const targetEl = document.getElementById(targetId);
   if (!targetEl) return;
 
-  page.querySelectorAll('#tuscanySubTabs .sub-tab').forEach(btn => {
+  page.querySelectorAll(`#${subTabsId} .sub-tab`).forEach(btn => {
     btn.classList.toggle('active', btn.dataset.subtab === subTabKey);
   });
   page.querySelectorAll('.sub-page').forEach(sp => {
     sp.classList.toggle('active', sp.id === targetId);
   });
   page.scrollTop = 0;
-  try { localStorage.setItem('it_tuscany_subtab', subTabKey); } catch (e) {}
+  try { localStorage.setItem(storageKey, subTabKey); } catch (e) {}
+}
+
+// ── 토스카나 서브탭 전환 ──
+function switchTuscanySubTab(subTabKey) {
+  switchRegionSubTab('page-tuscany', 'tuscanySubTabs', 'tuscany-', 'it_tuscany_subtab', subTabKey);
+}
+
+// ── 시에나 서브탭 전환 ──
+function switchSienaSubTab(subTabKey) {
+  switchRegionSubTab('page-siena', 'sienaSubTabs', 'siena-', 'it_siena_subtab', subTabKey);
 }
 
 const UI = {
@@ -842,5 +852,6 @@ const UI = {
   saveCustomPlace,
   renderChecklist,
   toggleChecklist,
-  switchTuscanySubTab
+  switchTuscanySubTab,
+  switchSienaSubTab
 };
