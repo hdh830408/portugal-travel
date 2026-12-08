@@ -925,7 +925,40 @@ const PLACES = [
     days: ["토스카나"]
   },
 
-  // ── 시에나 (대성당 코스) ──
+  // ── 시에나 (전체 코스 & 대성당) ──
+  {
+    name: "캄포 광장 (Piazza del Campo)",
+    searchName: "Piazza del Campo Siena",
+    rating: "시에나의 중심",
+    price: "무료",
+    hours: "24시간 개방",
+    type: "square",
+    address: "Piazza del Campo, Siena",
+    description: "시에나 여행 코스의 상징이자 중심지. 가이아 분수, 푸블리코 궁전, 만자의 탑이 모여 있는 부채꼴 광장",
+    days: ["시에나"]
+  },
+  {
+    name: "푸블리코 궁전 & 만자의 탑 (Torre del Mangia)",
+    searchName: "Torre del Mangia Palazzo Pubblico Siena",
+    rating: "10:00 입장 추천",
+    price: "박물관 €6 / 탑 €10 / 통합 €15",
+    hours: "10:00~18:00 (11~2월 마지막 15:15)",
+    type: "viewpoint",
+    address: "Piazza del Campo 1, Siena",
+    description: "13세기 고딕 시청사(로렌체티 〈선정과 악정의 우의〉·마르티니 〈마에스타〉)와 이탈리아에서 두 번째로 높은 전망 탑",
+    days: ["시에나"]
+  },
+  {
+    name: "산 도메니코 성당 (Basilica di San Domenico)",
+    searchName: "Basilica di San Domenico Siena",
+    rating: "입장 무료",
+    price: "무료",
+    hours: "주간 개방",
+    type: "church",
+    address: "Piazza San Domenico 1, Siena",
+    description: "성녀 카테리나의 일생이 그려진 작품과 스테인드글라스가 볼거리이며, 언덕 위에서 시에나 마을 전경을 조망 가능",
+    days: ["시에나"]
+  },
   {
     name: "Parking Santa Caterina (시에나)",
     searchName: "Parking Santa Caterina Siena",
@@ -944,7 +977,7 @@ const PLACES = [
     price: "€14 (패스)",
     hours: "4~10월 10:00~18:00 / 11~3월 10:30~17:30",
     type: "church",
-    address: "Piazza del Duomo 8, Siena",
+    address: "Piazza del Duomo 7-8, Siena",
     description: "흑백 대리석 줄무늬 기둥, 56개 바닥 모자이크(지혜의 산·시빌라 10인), 피사노 설교단, 미켈란젤로·베르니니·도나텔로 걸작이 모인 대성당",
     days: ["시에나"]
   },
@@ -964,21 +997,21 @@ const PLACES = [
     searchName: "Museo dell Opera del Duomo Siena",
     rating: "두초 마에스타·전망",
     price: "OPA SI PASS 포함",
-    hours: "대성당 운영시간 참고",
+    hours: "대성당 운영시간 참고 (마감 30분 전 입장)",
     type: "viewpoint",
     address: "Piazza del Duomo 8, Siena",
-    description: "14세기 미완성 확장 외벽 위 파차토네 전망대(캄포 광장·시에나 전경)와 두초의 〈마에스타〉·외벽 진품 조각 소장 박물관",
+    description: "두치오 〈마에스타〉(1308-1311), 도나텔로 〈헤롯의 잔치〉, 조반니 피사노 원본 조각상 소장 및 Facciatone 파노라마 전망대",
     days: ["시에나"]
   },
   {
     name: "시에나 세례당 · 크립타",
-    searchName: "Battistero di San Giovanni Siena",
-    rating: "청동 세례대·벽화",
+    searchName: "Cripta del Duomo di Siena",
+    rating: "13세기 지하 벽화",
     price: "OPA SI PASS 포함",
-    hours: "대성당 운영시간 참고",
+    hours: "대성당 운영시간 참고 (마감 30분 전 입장)",
     type: "church",
     address: "Piazza San Giovanni, Siena",
-    description: "도나텔로·기베르티 등이 참여한 세례당 청동 세례대와 약 700년 묻혀 있다 발견된 크립타(지하 예배당) 중세 벽화",
+    description: "도나텔로·기베르티 청동 세례대가 있는 세례당과 약 700년 봉인됐다 1999년 재발견·2003년 공개된 크립타(지하묘지) 13세기 프레스코화",
     days: ["시에나"]
   }
 ];

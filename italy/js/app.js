@@ -169,7 +169,7 @@ function setupSubscriptions() {
       UI.switchTuscanySubTab(savedSub);
     }
     if (tab === 'siena') {
-      const savedSub = localStorage.getItem('it_siena_subtab') || 'duomo';
+      const savedSub = localStorage.getItem('it_siena_subtab') || 'overview';
       UI.switchSienaSubTab(savedSub);
     }
     if (tab === 'checklist') UI.renderChecklist();

@@ -557,40 +557,195 @@
     <div id="page-siena" class="page subtab-host">
       <!-- 시에나 서브탭 바 (관광명소별 서브탭) -->
       <div class="sub-tabs" id="sienaSubTabs">
-        <div class="sub-tab" data-subtab="overview" onclick="switchSienaSubTab('overview')">🗺️ 전체 코스</div>
-        <div class="sub-tab active" data-subtab="duomo" onclick="switchSienaSubTab('duomo')">⛪ 시에나 대성당</div>
+        <div class="sub-tab active" data-subtab="overview" onclick="switchSienaSubTab('overview')">🗺️ 전체 코스</div>
+        <div class="sub-tab" data-subtab="duomo" onclick="switchSienaSubTab('duomo')">⛪ 시에나 대성당</div>
       </div>
 
-      <!-- 서브페이지 1: 시에나 전체 코스 개요 -->
-      <div id="siena-overview" class="sub-page">
-        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🐎 시에나 (Siena) 여행 가이드</h2>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">산지미냐노를 거쳐 도착하는 시에나 · 잘 보려면 하루가 필요한 중세 도시</p>
+      <!-- 서브페이지 1: 시에나 전체 코스 -->
+      <div id="siena-overview" class="sub-page active">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🐎 시에나 (Siena) 전체 여행 코스</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">캄포 광장에서 시작해 두오모 복합 단지·산 도메니코 성당까지 둘러보는 시에나 1~6번 코스</p>
 
+        <!-- 전체 동선 요약 -->
         <div class="route-summary" style="margin-bottom:14px;">
-          <div class="route-summary-title">🗺️ 시에나 핵심 동선</div>
+          <div class="route-summary-title">🗺️ 시에나 핵심 동선 한눈에 보기</div>
           <div class="route-summary-text" style="line-height:1.6;">
-            Parking Santa Caterina (ZTL 밖 주차) → 엘리베이터·에스컬레이터 이동 → 시에나 대성당 (OPA SI PASS · 바닥 모자이크 · 피콜로미니 도서관 · 오페라 박물관 · 파차토네 전망대) → 추가 관광명소 순차 확장 예정
+            1. 캄포 광장 (가이아 분수) → 2. 푸블리코 궁전 &amp; 만자의 탑 (10:00 입장 추천) → 3. 시에나 대성당 &amp; 피콜로미니 도서관 (OPA SI PASS) → 4. 대성당 오페라 박물관 &amp; Facciatone 전망대 → 5. 시에나 두오모 지하묘지 (Cripta) → 6. 산 도메니코 성당
           </div>
         </div>
 
-        <div class="booking-card" style="margin-bottom:14px;border-left:4px solid var(--teal);cursor:pointer;" onclick="switchSienaSubTab('duomo')">
-          <div class="booking-card-header">⛪ 1편 · 시에나 대성당 셀프 가이드 <span class="booking-badge confirmed">✅ 등록됨</span></div>
+        <!-- 1. 한눈에 보는 시에나 코스 표 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:6px;">🗓️ 한눈에 보는 시에나 코스 (순서 1~6)</h3>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 8px;">🎟️ 표시는 OPA SI PASS 또는 별도 티켓이 필요한 장소입니다.</p>
+        <div style="overflow-x:auto;margin-bottom:16px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:8px;border-bottom:1px solid var(--border);width:36px;text-align:center;">순서</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:140px;">장소 · 지도</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:160px;">주요 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">1</td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">
+                  <span onclick="showPlaceFromRoute('캄포 광장 (Piazza del Campo)')" style="cursor:pointer;text-decoration:underline;"><b>캄포 광장 (Piazza del Campo)</b></span><br>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Piazza+del+Campo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 캄포 광장</a> · <a href="https://www.google.com/maps/search/?api=1&query=Fonte+Gaia+Piazza+del+Campo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 가이아 분수</a>
+                </td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">시에나 여행 코스의 상징, 여행의 중심지 · 가이아 분수</td>
+              </tr>
+              <tr>
+                <td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">2</td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">
+                  <span onclick="showPlaceFromRoute('푸블리코 궁전 & 만자의 탑 (Torre del Mangia)')" style="cursor:pointer;text-decoration:underline;"><b>푸블리코 궁전 &amp; 만자의 탑 🎟️</b></span><br>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Palazzo+Pubblico+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 푸블리코 궁전</a> · <a href="https://www.google.com/maps/search/?api=1&query=Torre+del+Mangia+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 만자의 탑</a>
+                </td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">박물관 €6 · 탑 €10 · 통합권 €15, 10:00 입장 추천</td>
+              </tr>
+              <tr>
+                <td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">3</td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">
+                  <span onclick="showPlaceFromRoute('시에나 대성당 (Duomo di Siena)')" style="cursor:pointer;text-decoration:underline;"><b>시에나 대성당 (Duomo di Siena) 🎟️</b></span><br>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Duomo+di+Siena+Piazza+del+Duomo+7" target="_blank" style="color:var(--blue);font-size:10px;">📍 시에나 대성당</a> · <span onclick="switchSienaSubTab('duomo')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 1~24 상세 보기</span>
+                </td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">OPA SI PASS 바우처 교환 · 피콜로미니 제단·도서관, 대리석 바닥 모자이크</td>
+              </tr>
+              <tr>
+                <td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">
+                  <span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;"><b>대성당 오페라 박물관 &amp; 파노라마 전망대 🎟️</b></span><br>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 Facciatone 전망대</a>
+                </td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">두치오 〈마에스타〉 원본 · Facciatone 전망대는 필수!</td>
+              </tr>
+              <tr>
+                <td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">5</td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">
+                  <span onclick="showPlaceFromRoute('시에나 세례당 · 크립타')" style="cursor:pointer;text-decoration:underline;"><b>시에나 두오모 지하묘지 (Cripta) 🎟️</b></span><br>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Cripta+del+Duomo+di+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 지하묘지</a>
+                </td>
+                <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">700년 봉인됐다 재발견된 13세기 프레스코화</td>
+              </tr>
+              <tr>
+                <td style="padding:8px;text-align:center;color:var(--accent);font-weight:700;">6</td>
+                <td style="padding:8px;color:var(--text);">
+                  <span onclick="showPlaceFromRoute('산 도메니코 성당 (Basilica di San Domenico)')" style="cursor:pointer;text-decoration:underline;"><b>산 도메니코 성당</b></span><br>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Basilica+di+San+Domenico+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 산 도메니코 성당</a>
+                </td>
+                <td style="padding:8px;color:var(--muted);">카테리나의 일생 · 스테인드글라스 · 언덕 위 전망, 입장 무료</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. 여행 tip · OPA SI PASS 구매 -->
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--gold);">
+          <div class="booking-card-header">🎟️ 여행 tip · OPA SI PASS 구매</div>
           <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
-            Parking Santa Caterina 주차부터 에스컬레이터 이동, 패스 3종 비교, 바닥 대리석 패널·제단·조각(1~24번), 피콜로미니 도서관 피우스 2세 일대기 10화까지 수록되어 있습니다.<br>
-            <span style="color:var(--accent);font-weight:700;">👉 클릭하여 시에나 대성당 가이드 보기</span>
+            <b style="color:var(--text);">입장 가능한 곳:</b> 성 요한 세례당, 산 베르나르디노 오라토리오, 피콜로미니 도서관, 오페라 델라 메트로폴리타나(두오모 오페라 박물관, 전망대 필수 · 피네스트라 창문이 매우 화려함), 시에나 두오모 지하묘지, Facciatone 전망대, 시에나 대성당<br><br>
+            • <b style="color:var(--text);">포함 구역:</b> 본당, 피콜로미니 도서관, 파치아토네(Facciatone) 파노라마 전망대, 지하 크립트(Crypt), 산 조반니 세례당 등 복합 단지 주요 공간 포함. (대성당 지붕 투어 <b style="color:var(--gold);">'천국의 문(Porta del Cielo)'</b>은 별도 티켓 필요)<br>
+            • <b style="color:var(--text);">유효 기간:</b> 구매일 또는 지정일 기준 <b style="color:var(--teal);">연속 3일간 유효</b>하므로 당일치기라도 동선에 맞춰 유연하게 활용 가능.<br>
+            • <b style="color:var(--text);">매표소 교환 및 입장 주의:</b> 온라인 바우처 소지 시 두오모 광장 인근 공식 매표소(크립트 매표소 등)에서 실물 패스 교환이 필요할 수 있음. 성당·주요 구역은 보통 <b style="color:var(--gold);">폐장 30분 전 입장 마감</b>, <b style="color:var(--gold);">일요일 오전</b>은 미사 등으로 본당 입장 제한·개장 지연 가능.<br>
+            • <b style="color:var(--text);">복장 규정:</b> 대성당과 예배 공간 입장 시 <b style="color:var(--text);">어깨와 무릎을 가리는 단정한 복장</b> 필수.
           </div>
         </div>
 
-        <div class="booking-card" style="border-left:4px solid var(--gold);">
-          <div class="booking-card-header">📌 추가 관광명소 서브탭 안내</div>
+        <!-- 3. 장소별 상세 가이드 (1~6) -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">📍 장소별 상세 가이드 (1~6)</h3>
+
+        <!-- 1. 캄포 광장 -->
+        <div class="booking-card" style="margin-bottom:12px;border-left:4px solid var(--teal);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--teal);font-size:13px;">1. 캄포 광장 (Piazza del Campo)</b><br>
+            시에나 여행 코스의 상징이자 여행의 중심지입니다. 광장에는 <b style="color:var(--text);">가이아 분수, 푸블리코 궁전, 만자의 탑</b>이 모여 있습니다.<br>
+            만자의 탑은 입장 시간이 정해져 있으니, <b style="color:var(--gold);">캄포 광장에 도착하자마자 티켓을 예약</b>하고 입장 시간까지 광장 주변을 즐기면 좋습니다.<br>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Piazza+del+Campo+Siena" target="_blank" style="color:var(--blue);">📍 캄포 광장</a> · <a href="https://www.google.com/maps/search/?api=1&query=Fonte+Gaia+Piazza+del+Campo+Siena" target="_blank" style="color:var(--blue);">📍 가이아 분수</a>
+          </div>
+        </div>
+
+        <!-- 2. 푸블리코 궁전 & 만자의 탑 -->
+        <div class="booking-card" style="margin-bottom:12px;border-left:4px solid var(--teal);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--teal);font-size:13px;">2. 푸블리코 궁전 &amp; 만자의 탑 (Torre del Mangia) 🎟️</b><br>
+            <b style="color:var(--text);">▪ 푸블리코 궁전 (Palazzo Pubblico):</b> 13세기 고딕 양식 궁전으로 현재 시청사 겸 프레스코화·조각상 전시 박물관으로 이용됩니다. <b style="color:var(--text);">만자의 탑</b>은 이탈리아에서 두 번째로 높은 탑입니다.<br>
+            <b style="color:var(--text);">▪ 입장 요금 &amp; 시간:</b> 박물관 <b style="color:var(--text);">€6</b> · 만자의 탑 <b style="color:var(--text);">€10</b> · 통합권 <b style="color:var(--gold);">€15</b><br>
+            🕙 <b style="color:var(--text);">10:00 입장 추천</b> · 입장 타임: <code style="color:var(--text);">10:00, 10:45, 11:30, 12:15, 13:00, 13:45, 14:30, 15:15, 16:00, 17:30, 18:00</code> (※ 11~2월 겨울 마지막 타임 15:15)<br><br>
+            <b style="color:var(--text);">▪ 만자의 탑(Torre del Mangia) 이름의 유래:</b> Torre(탑) + del(di+il, ~의) + Mangia(먹다 <i>mangiare</i>에서 파생된 '먹보') = 직역하면 <b style="color:var(--text);">'먹보의 탑'</b>. 14세기 중반 초대 종지기 조반니 디 발두초의 별명 '만자과다그니(Mangiaguadagni, 번 돈을 다 먹어 치우는 사람)'에서 유래했습니다.<br><br>
+            <b style="color:var(--gold);">▪ 푸블리코 궁전 추천 감상 작품 — 두 거장 비교:</b><br>
+            ① <b style="color:var(--text);">암브로조 로렌체티 (Ambrogio Lorenzetti):</b> 도시의 정치·사회적 질서와 시민 생활 묘사 — 세 면 벽화 연작<br>
+            &nbsp;&nbsp;• 북쪽 벽: 〈좋은 정부의 알레고리〉<br>
+            &nbsp;&nbsp;• 동쪽 벽: 〈도시와 농촌에서의 좋은 정부의 효과〉<br>
+            &nbsp;&nbsp;• 서쪽 벽: 〈나쁜 정부의 알레고리와 그 효과〉<br>
+            ② <b style="color:var(--text);">시모네 마르티니 (Simone Martini):</b> 우아한 인물 표현과 화려한 화풍<br>
+            &nbsp;&nbsp;• 〈마에스타(Maestà)〉: 성모 마리아가 천사·성인들에게 둘러싸여 왕좌에 앉은 작품<br>
+            &nbsp;&nbsp;• 〈몬테마시 포위전의 구이도리초 다 폴리아노〉: 몬테마시 성 점령을 기념하는 가로로 긴 작품<br>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Palazzo+Pubblico+Siena" target="_blank" style="color:var(--blue);">📍 푸블리코 궁전</a> · <a href="https://www.google.com/maps/search/?api=1&query=Torre+del+Mangia+Siena" target="_blank" style="color:var(--blue);">📍 만자의 탑</a>
+          </div>
+        </div>
+
+        <!-- 3. 시에나 대성당 -->
+        <div class="booking-card" style="margin-bottom:12px;border-left:4px solid var(--blue);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--blue);font-size:13px;">3. 시에나 대성당 (Duomo di Siena) 🎟️</b><br>
+            OPA SI PASS 구매 후 두오모 광장 인근 공식 매표소에서 바우처를 교환해 입장합니다 (<code style="color:var(--text);">Piazza del Duomo, 7, 53100 Siena SI</code>).<br>
+            대성당 안에서는 <b style="color:var(--text);">피콜로미니 제단, 대리석 바닥 모자이크, 도나텔로 조각</b>과 <b style="color:var(--text);">피콜로미니 도서관</b>(화려한 황금빛 프레스코화)을 감상하세요. 어깨·무릎을 가리는 단정한 복장이 필요합니다.<br>
+            <div style="margin-top:8px;">
+              <button onclick="switchSienaSubTab('duomo')" style="background:rgba(74,158,255,.15);border:1px solid rgba(74,158,255,.35);color:var(--blue);padding:6px 12px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;">⛪ 시에나 대성당 1~24번 상세 가이드 열기 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 대성당 오페라 박물관 & 파노라마 전망대 -->
+        <div class="booking-card" style="margin-bottom:12px;border-left:4px solid var(--blue);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--blue);font-size:13px;">4. 대성당 오페라 박물관 &amp; 파노라마 전망대 🎟️</b><br>
+            <b style="color:var(--text);">▪ 시에나 대성당 오페라 박물관 (Museo dell'Opera del Duomo):</b> 대성당 오른쪽 인접 건물. 대성당 건축·운영 기구(Opera della Metropolitana di Siena)가 관리하는 보물창고·역사기록관·조각·회화 갤러리입니다. ('오페라'는 라틴어 <i>opere</i> 작업·공사에서 유래)<br>
+            <b style="color:var(--text);">▪ 대표 전시 작품:</b><br>
+            • <b style="color:var(--text);">두치오 〈마에스타〉 (1308–1311):</b> 황금 배경의 양면 제단화. 앞면 즉위한 성모와 천사·성인들, 뒷면 예수 수난과 부활 장면(26개 패널)<br>
+            • <b style="color:var(--text);">도나텔로 〈헤롯의 잔치〉:</b> 초기 르네상스 원근법과 극적인 감정 표현이 돋보이는 대리석 부조<br>
+            • <b style="color:var(--text);">조반니 피사노 파사드 원본 조각상:</b> 대성당 정면을 장식했던 선지자·성인·교부 원본 석상<br>
+            • <b style="color:var(--text);">로렌체티 형제 제단화 및 성인화</b> · <b style="color:var(--text);">원본 스테인드글라스</b><br><br>
+            <b style="color:var(--gold);">▪ ⭐ 필수 명소 · 파노라마 테라스 (Facciatone 전망대):</b> 과거 시에나가 계획했던 거대 신대성당(La Grande Basilica)의 미완성 파사드 벽면 위를 걷는 전망대. <b style="color:var(--text);">캄포 광장·만자의 탑·토스카나 구릉지대</b>까지 시에나 전경이 한눈에 들어옵니다.<br>
+            <b style="color:var(--teal);">▪ 추천 관람 동선:</b> ① 시에나 대성당 → ② 피콜로미니 도서관 → ③ 오페라 박물관 → ④ 파노라마 전망대(Facciatone)<br>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);">📍 Facciatone 전망대</a>
+          </div>
+        </div>
+
+        <!-- 5. 시에나 두오모 지하묘지 -->
+        <div class="booking-card" style="margin-bottom:12px;border-left:4px solid var(--blue);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--blue);font-size:13px;">5. 시에나 두오모 지하묘지 (Cripta del Duomo di Siena) 🎟️</b><br>
+            약 <b style="color:var(--text);">700년 동안 봉인</b>되었다가 <b style="color:var(--text);">1999년</b> 복원·발굴 중 우연히 재발견되어 <b style="color:var(--text);">2003년</b> 일반 공개된 13세기 프레스코화 유적입니다.<br>
+            • <b style="color:var(--text);">역사:</b> 본래 성직자들의 기도·예비 공간(산 조반니노·젠나로 예배당)이었으나 14세기 성당 확장 과정에서 벽으로 막힘.<br>
+            • <b style="color:var(--text);">프레스코화:</b> 13세기 후반 시에나 화파(디에티살비 디 스페메, 귀도 디 그라치아노, 리날도 다 시에나 및 어린 두치오 추정)가 그린 구약·신약 성경과 예수 수난 장면.<br>
+            • <b style="color:var(--text);">관람 팁:</b> 빛이 차단됐던 덕분에 당시의 선명한 색감이 그대로 보존되어 있습니다. OPA SI PASS에 포함.<br>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Cripta+del+Duomo+di+Siena" target="_blank" style="color:var(--blue);">📍 지하묘지</a>
+          </div>
+        </div>
+
+        <!-- 6. 산 도메니코 성당 -->
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--accent);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <b style="color:var(--accent);font-size:13px;">6. 산 도메니코 성당 (Basilica di San Domenico)</b><br>
+            화려한 르네상스 분위기의 성당으로 <b style="color:var(--text);">카테리나의 일생</b>이 그려진 작품과 스테인드글라스 등이 주요 볼거리입니다. 언덕 위에 있어 시에나 마을 전망이 좋고 <b style="color:var(--teal);">입장료 무료</b>입니다.<br>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Basilica+di+San+Domenico+Siena" target="_blank" style="color:var(--blue);">📍 산 도메니코 성당</a>
+          </div>
+        </div>
+
+        <!-- 4. 한눈에 보는 핵심 팁 -->
+        <div class="booking-card">
+          <div class="booking-card-header">💡 한눈에 보는 시에나 핵심 팁</div>
           <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
-            상단 서브탭 바에 시에나의 다른 관광명소(캄포 광장, 산타 마리아 델라 스칼라, 산 도메니코 성당 등)도 계속 추가될 예정입니다.
+            • 🗼 <b style="color:var(--text);">만자의 탑은 도착 즉시 예약:</b> 캄포 광장 도착하자마자 10:00 입장 시간대를 잡고 주변을 즐기세요.<br>
+            • 🎟️ <b style="color:var(--text);">OPA SI PASS 하나로 복합 단지 정복:</b> 3일 유효, 폐장 30분 전 입장 마감, 일요일 오전 본당 입장 제한 가능, 어깨·무릎 가리는 복장 필수.<br>
+            • 🌅 <b style="color:var(--text);">시에나 최고의 뷰는 Facciatone 전망대:</b> 오페라 박물관을 거쳐 올라가 캄포 광장과 토스카나 구릉지대를 한눈에 담으세요.
           </div>
         </div>
       </div>
 
       <!-- 서브페이지 2: 시에나 대성당 -->
-      <div id="siena-duomo" class="sub-page active">
+      <div id="siena-duomo" class="sub-page">
         <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">⛪ 시에나 대성당 셀프 가이드 · 주차부터 미술 감상까지</h2>
         <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">산지미냐노를 거쳐 도착하는 시에나 · 대성당 1편 · 바닥 모자이크 · 제단·조각 · 피콜로미니 도서관</p>
 
