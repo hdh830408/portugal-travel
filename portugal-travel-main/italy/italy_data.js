@@ -833,6 +833,96 @@ const PLACES = [
     address: "Accademia SX, Venezia",
     description: "아카데미아 인근 점심 후 2번 바포레토 탑승해 산타루치아역(Ferrovia)으로 복귀",
     days: ["DAY 5"]
+  },
+
+  // ── 토스카나 (산지미냐노 당일 코스) ──
+  {
+    name: "돈돌리 젤라토 (Gelateria Dondoli)",
+    searchName: "Gelateria Dondoli San Gimignano",
+    rating: "월드컵 우승",
+    price: "€",
+    hours: "오후 방문 추천",
+    type: "dessert",
+    address: "Piazza della Cisterna, San Gimignano",
+    description: "세르조 돈돌리의 세계 유명 젤라토. 크레마 디 산타 피나(사프란·바닐라), 베르나차(화이트와인), 샴펠모 추천",
+    days: ["토스카나"]
+  },
+  {
+    name: "Coop 슈퍼 (산지미냐노)",
+    searchName: "Coop Via Baccanella 37 San Gimignano",
+    rating: "장보기",
+    price: "€",
+    hours: "시에나 출발 전",
+    type: "budget",
+    address: "Via Baccanella 37, San Gimignano",
+    description: "마을 가까이에 위치해 자동차 여행자가 시에나 방면 출발 전 물과 과일을 사기 좋은 슈퍼마켓",
+    days: ["토스카나"]
+  },
+  {
+    name: "P2 주차장 (Parcheggio 2 Montemaggio)",
+    searchName: "Parcheggio 2 Montemaggio San Gimignano",
+    rating: "성벽 앞 주차",
+    price: "1h €3 / 최대 €15",
+    hours: "오전 일찍 추천",
+    type: "transport",
+    address: "Piazzale Martiri di Montemaggio, 53037 San Gimignano SI",
+    description: "성벽 바로 앞 유료 주차장. 야간(20:00~08:00) 최대 €5, 2일차 €13, 3일차 €10",
+    days: ["토스카나"]
+  },
+  {
+    name: "치스테르나 광장 (산지미냐노)",
+    searchName: "Piazza della Cisterna San Gimignano",
+    rating: "13세기 우물",
+    price: "무료",
+    hours: "24시간 개방",
+    type: "square",
+    address: "Piazza della Cisterna, San Gimignano",
+    description: "1287년 지하 수조·1346년 8각형 대리석 우물이 있는 삼각형 중심 광장. 젤라토 들고 우물 앞 휴식 추천",
+    days: ["토스카나"]
+  },
+  {
+    name: "산지미냐노 두오모 성당",
+    searchName: "Collegiata di Santa Maria Assunta San Gimignano",
+    rating: "프레스코 명소",
+    price: "€5 (현장 구입)",
+    hours: "평일 10:00~19:30 / 일 12:30~",
+    type: "church",
+    address: "Piazza del Duomo, San Gimignano",
+    description: "14세기 시에나 화파 구약·신약 벽화 연작과 도메니코 기를란다요의 산타 피나 예배당이 있는 핵심 성당(약 1시간)",
+    days: ["토스카나"]
+  },
+  {
+    name: "토레 그로사 (Torre Grossa)",
+    searchName: "Torre Grossa San Gimignano",
+    rating: "54m 최고 탑",
+    price: "유료(현장 확인)",
+    hours: "두오모 관람 후",
+    type: "viewpoint",
+    address: "Piazza del Duomo 2, San Gimignano",
+    description: "1311년 완공, 현존 14개 탑 중 가장 높은 54m이자 유일하게 꼭대기까지 오를 수 있는 탑",
+    days: ["토스카나"]
+  },
+  {
+    name: "로카 요새 (Rocca di Montestaffoli)",
+    searchName: "Rocca di Montestaffoli San Gimignano",
+    rating: "숨은 하이라이트",
+    price: "무료",
+    hours: "상시 개방",
+    type: "viewpoint",
+    address: "Via della Rocca 6, San Gimignano",
+    description: "등나무 꽃 돌벽 포토스팟과 올리브 숲 위로 솟은 탑들의 스카이라인을 무료로 감상하는 뷰포인트",
+    days: ["토스카나"]
+  },
+  {
+    name: "산지미냐노 파노라마 뷰포인트",
+    searchName: "Panorama su San Gimignano",
+    rating: "전경 뷰",
+    price: "무료",
+    hours: "출발 전 선택",
+    type: "viewpoint",
+    address: "San Gimignano, Toscana",
+    description: "중세의 맨해튼 산지미냐노 마을 전체와 탑 스카이라인을 한 장에 담는 외곽 전망 포인트",
+    days: ["토스카나"]
   }
 ];
 
@@ -1166,7 +1256,9 @@ const NEARBY_LANDMARKS = {
   "오르티세이 마을 마트 장보기": ["오르티세이 중심가", "레시에사 푸니쿨라", "트레치메 디 라바레도 (아우론조 산장)"],
   "Pizzeria Edelweiss (미주리나 호수)": ["미주리나 호수", "트레치메 디 라바레도 (아우론조 산장)", "코르티나 담페초"],
   "산마르코 광장 인근 해산물 저녁": ["산마르코 광장 (베네치아)", "리알토 다리", "산마르코 대성당", "두칼레 궁전 (외관) & 탄식의 다리"],
-  "아카데미아 인근 점심": ["아카데미아 다리", "산타 마리아 델라 살루테 성당", "아카데미아 선착장"]
+  "아카데미아 인근 점심": ["아카데미아 다리", "산타 마리아 델라 살루테 성당", "아카데미아 선착장"],
+  "돈돌리 젤라토 (Gelateria Dondoli)": ["치스테르나 광장 (산지미냐노)", "산지미냐노 두오모 성당", "토레 그로사 (Torre Grossa)", "로카 요새 (Rocca di Montestaffoli)"],
+  "Coop 슈퍼 (산지미냐노)": ["P2 주차장 (Parcheggio 2 Montemaggio)", "산지미냐노 파노라마 뷰포인트"]
 };
 
 // ─────────────────────────────────────────────
@@ -1217,5 +1309,14 @@ const LANDMARK_DETAILS = {
     duration: "25~30분",
     tips: "입장 인원 제한이 있어 시간대별 사전 예매를 꼭 해두세요.",
     nearbyNote: "리알토 다리 ~ 산마르코 사이 골목 카페"
+  },
+  "산지미냐노 두오모 성당": {
+    icon: "🎨",
+    subtitle: "글을 모르는 중세인을 위한 성경책 · 시에나 화파 프레스코의 정수",
+    history: "10세기경 처음 지어져 1148년 교황 에우제니오 3세가 축성한 콜레지아타 성당입니다. 외관은 소박한 로마네스크 양식이지만 내부 사방 벽이 바르톨로 디 프레디(구약, 1367), 리포 메미 공방(신약), 베노초 고촐리(성 세바스티아노, 1465), 도메니코 기를란다요(산타 피나 예배당, 1475)의 걸작으로 가득합니다.",
+    photoSpots: ["소박한 로마네스크 정면 계단과 두오모 광장", "성당 밖으로 나와 토레 그로사 올려다보기"],
+    duration: "약 1시간",
+    tips: "입장료 €5(티켓 오피스 현장 구입). 일요일은 12:30 개관, 11~3월은 17:00 마감. 왼쪽 구약·오른쪽 신약은 상단 루네트→중간→아래 지그재그 순서로 읽으세요!",
+    nearbyNote: "치스테르나 광장 돈돌리 젤라토 도보 1분"
   }
 };

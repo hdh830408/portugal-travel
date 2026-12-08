@@ -44,7 +44,8 @@ const DataService = {
       'Canazei': 'CAN', 'Carezza': 'CAR', 'Braies': 'BRA',
       'Misurina': 'MIS', 'Auronzo': 'AUR', 'Cortina': 'COR',
       'Mestre': 'VCE', 'Pordoi': 'POR', 'Sella': 'SEL', 'Seceda': 'SEC',
-      'San Marco': 'VCE', 'Rialto': 'VCE', 'Accademia': 'VCE', 'Santa Lucia': 'VCE'
+      'San Marco': 'VCE', 'Rialto': 'VCE', 'Accademia': 'VCE', 'Santa Lucia': 'VCE',
+      'San Gimignano': 'TUS', 'Siena': 'TUS', 'Toscana': 'TUS'
     };
     const STOP_WORDS = ['RISTORANTE', 'TRATTORIA', 'OSTERIA', 'CAFE', 'BAR', 'HOTEL', 'PIAZZA', 'VIA', 'DI', 'DELLA', 'DEL', 'DEI', 'DAL'];
 
