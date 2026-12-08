@@ -164,6 +164,10 @@ function setupSubscriptions() {
     if (tab === 'route') UI.renderRoute(ROUTES);
     if (tab === 'schedule') UI.renderSchedule();
     if (tab === 'food') UI.renderFood();
+    if (tab === 'tuscany') {
+      const savedSub = localStorage.getItem('it_tuscany_subtab') || 'sangimignano';
+      UI.switchTuscanySubTab(savedSub);
+    }
     if (tab === 'checklist') UI.renderChecklist();
   });
 
@@ -287,7 +291,7 @@ function setupEventListeners() {
 
 async function resetApp() {
   if (confirm('앱을 초기화하고 최신 데이터를 받아오시겠습니까?\n(저장된 설정과 캐시가 모두 삭제됩니다)')) {
-    ['it_model', 'it_api_key', 'it_gemini_key', 'it_ai_provider'].forEach(k => localStorage.removeItem(k));
+    ['it_model', 'it_api_key', 'it_gemini_key', 'it_ai_provider', 'it_tuscany_subtab'].forEach(k => localStorage.removeItem(k));
     try {
       if ('serviceWorker' in navigator) {
         const registrations = await navigator.serviceWorker.getRegistrations();
@@ -304,6 +308,7 @@ async function resetApp() {
 
 window.resetApp = resetApp;
 window.switchTab = switchTab;
+window.switchTuscanySubTab = (subTabKey) => UI.switchTuscanySubTab(subTabKey);
 window.onSearch = onSearch;
 window.findMyLocation = findMyLocation;
 window.clearLandmarkFilter = clearLandmarkFilter;

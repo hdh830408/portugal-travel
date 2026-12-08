@@ -55,6 +55,9 @@
     <div class="tab" data-tab="dolomiti">
       <span class="tab-icon">🏔️</span>돌로미티
     </div>
+    <div class="tab" data-tab="tuscany">
+      <span class="tab-icon">🍷</span>토스카나
+    </div>
     <div class="tab" data-tab="checklist">
       <span class="tab-icon">📋</span>체크리스트
     </div>
@@ -295,6 +298,253 @@
             • 🧳 <b style="color:var(--text);">캐리어 도난 예방:</b> 5/26(수) 이동일은 트렁크 커버가 닫히는 차량으로 짐을 가리고 귀중품은 항상 휴대하세요.<br>
             • 🧥 <b style="color:var(--text);">고산 방한:</b> 5월 말 세체다·사스 포르도이·트레치메 상부는 바람이 차고 잔설이 남아 경량 패딩·방풍 자켓·미끄럼 방지 신발 필수.<br>
             • 📞 <b style="color:var(--text);">1일차 저녁 확인:</b> 산타 크리스티나 도착 후 콜라이저·페르메다 개장 여부 재확인 → 미운행 시 오르티세이 케이블카 예매.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUSCANY GUIDE PAGE (서브탭 구조) -->
+    <div id="page-tuscany" class="page subtab-host">
+      <!-- 토스카나 서브탭 바 -->
+      <div class="sub-tabs" id="tuscanySubTabs">
+        <div class="sub-tab active" data-subtab="sangimignano" onclick="switchTuscanySubTab('sangimignano')">🏰 산지미냐노</div>
+      </div>
+
+      <!-- 서브페이지 1: 산지미냐노 -->
+      <div id="tuscany-sangimignano" class="sub-page active">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏰 산지미냐노 당일 코스 · 미술 감상</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">피렌체에서 차로 약 50분 · 걸어서 2시간 · 중세의 맨해튼 &amp; 두오모 미술 감상</p>
+
+        <!-- 코스 요약 -->
+        <div class="route-summary" style="margin-bottom:14px;">
+          <div class="route-summary-title">🗺️ 산지미냐노 당일 동선 한눈에 보기</div>
+          <div class="route-summary-text" style="line-height:1.6;">
+            P2 주차장 → 구시가 골목 → 치스테르나 광장 → 두오모 성당 → 토레 그로사 · 시청사 광장 → 로카 요새 → 돈돌리 젤라토 → 베르나차 와인·기념품 → Coop 장보기 후 시에나 방면 출발
+          </div>
+        </div>
+
+        <!-- 방문 전 꼭 확인하세요 -->
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--gold);">
+          <div class="booking-card-header">💡 방문 전 꼭 확인하세요</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            ① <b style="color:var(--text);">두오모 개관 시간:</b> 일요일은 <b style="color:var(--gold);">12:30</b>에 열고, 11~3월은 17:00에 닫습니다. 요일에 맞춰 순서를 조정하세요.<br>
+            ② <b style="color:var(--text);">토레 그로사는 유료:</b> 비용을 아끼려면 무료인 <b style="color:var(--teal);">로카 요새</b>에서 탑들의 스카이라인을 감상하세요.<br>
+            ③ <b style="color:var(--text);">이른 도착 권장:</b> 오전부터 관광객이 많으므로 일찍 도착하면 주차와 골목 이동이 훨씬 수월합니다.<br>
+            ④ <b style="color:var(--text);">기대치 조절:</b> 두오모는 외관이 소박하고 규모가 작지만, 벽화 이야기를 알고 보면 14세기 시에나 화파의 보고입니다.
+          </div>
+        </div>
+
+        <!-- 1. 한눈에 보는 타임테이블 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">🗓️ 한눈에 보는 타임테이블 (순서 1~9)</h3>
+        <div style="overflow-x:auto;margin-bottom:16px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:8px;border-bottom:1px solid var(--border);width:36px;text-align:center;">순서</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:135px;">장소 · 지도</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:165px;">주요 포인트 및 팁</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="3" style="background:rgba(46,196,160,.15);color:var(--teal);padding:6px 8px;font-weight:700;">🌅 오전 · 도착과 구시가 산책</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">1</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('P2 주차장 (Parcheggio 2 Montemaggio)')" style="cursor:pointer;text-decoration:underline;"><b>P2 주차장 도착</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Parcheggio+2+Montemaggio+San+Gimignano" target="_blank" style="color:var(--blue);font-size:10px;">📍 지도</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">성벽 바로 앞에 주차하고 성문으로 도보 진입</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>구시가 골목 산책</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">돌바닥 골목 끝으로 탑이 보이는 포토 포인트 (14개 탑 잔존)</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('치스테르나 광장 (산지미냐노)')" style="cursor:pointer;text-decoration:underline;"><b>치스테르나 광장</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Piazza+della+Cisterna+San+Gimignano" target="_blank" style="color:var(--blue);font-size:10px;">📍 지도</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">13세기 대리석 우물(1287 지하 수조·1346 팔각 우물) · 삼각형 광장</td></tr>
+
+              <tr><td colspan="3" style="background:rgba(74,158,255,.15);color:var(--blue);padding:6px 8px;font-weight:700;">🎨 정오 · 두오모 미술 감상</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('산지미냐노 두오모 성당')" style="cursor:pointer;text-decoration:underline;"><b>두오모 성당 (약 1시간)</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Collegiata+di+Santa+Maria+Assunta+San+Gimignano" target="_blank" style="color:var(--blue);font-size:10px;">📍 지도</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">구약·신약 프레스코 벽화, 산타 피나 예배당 (€5 현장 구입)</td></tr>
+
+              <tr><td colspan="3" style="background:rgba(232,168,74,.15);color:var(--accent);padding:6px 8px;font-weight:700;">🌇 오후 · 탑 · 요새 · 젤라토</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">5</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('토레 그로사 (Torre Grossa)')" style="cursor:pointer;text-decoration:underline;"><b>토레 그로사 · 시청사 광장</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Torre+Grossa+San+Gimignano" target="_blank" style="color:var(--blue);font-size:10px;">📍 지도</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">54m(1311년), 유일하게 오를 수 있는 탑 (유료)</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">6</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('로카 요새 (Rocca di Montestaffoli)')" style="cursor:pointer;text-decoration:underline;"><b>로카 요새 전망</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Rocca+di+Montestaffoli+San+Gimignano" target="_blank" style="color:var(--blue);font-size:10px;">📍 지도</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">무료 · 연보라 등나무 꽃 &amp; 탑들의 스카이라인 뷰포인트</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">7</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('돈돌리 젤라토 (Gelateria Dondoli)')" style="cursor:pointer;text-decoration:underline;"><b>돈돌리 젤라토 &amp; 우물 휴식</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Gelateria+Dondoli+San+Gimignano" target="_blank" style="color:var(--blue);font-size:10px;">📍 지도</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">크레마 디 산타 피나·베르나차·샴펠모 (회전 빠름)</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">8</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>베르나차 와인 · 기념품 쇼핑</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">주차장 가는 길 상점 (화이트와인 €10대 · 화산석 라벤더 방향제)</td></tr>
+              <tr><td style="padding:8px;text-align:center;color:var(--accent);font-weight:700;">9</td><td style="padding:8px;color:var(--text);"><span onclick="showPlaceFromRoute('Coop 슈퍼 (산지미냐노)')" style="cursor:pointer;text-decoration:underline;"><b>Coop 장보기 후 시에나 출발</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Coop+Via+Baccanella+37+San+Gimignano" target="_blank" style="color:var(--blue);font-size:10px;">📍 Coop</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+su+San+Gimignano" target="_blank" style="color:var(--blue);font-size:10px;">📍 전망</a></td><td style="padding:8px;color:var(--muted);">Via Baccanella 37 물·과일 구입, 여유 시 Panorama 뷰포인트</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. 순서별 상세 가이드 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">📍 순서별 상세 가이드</h3>
+        <div class="booking-card" style="margin-bottom:16px;">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <div style="margin-bottom:10px;"><b style="color:var(--teal);">1. P2 주차장 (Parcheggio 2 Montemaggio)</b><br>주소: <code style="color:var(--text);">Piazzale Martiri di Montemaggio, 53037 San Gimignano SI</code>. 주차장 바로 앞이 성벽이라 성문을 통과하자마자 14세기 중세로 들어선 기분이 듭니다.</div>
+            <div style="margin-bottom:10px;"><b style="color:var(--teal);">2. 구시가 골목 산책</b><br>로마 순례길 <b>비아 프란치제나</b> 무역으로 부를 쌓은 귀족들이 탑 쌓기 경쟁을 벌여 전성기 72개 탑이 솟아 있었고, 1348년 흑사병 이후 개발을 피해 1990년 유네스코 세계문화유산 지정(현재 14개 탑 잔존). 돌바닥 골목의 아치·돌벽 틈 포토존!</div>
+            <div style="margin-bottom:10px;"><b style="color:var(--teal);">3. 치스테르나 광장 (Piazza della Cisterna)</b><br>1287년 지하 수조(Cisterna) 조성 후 1346년 8각형 우물 정비. 테두리에는 수백 년간 밧줄이 남긴 홈이 그대로 패어 있습니다.</div>
+            <div style="margin-bottom:10px;"><b style="color:var(--blue);">4. 두오모 성당 (Collegiata di Santa Maria Assunta)</b><br>10세기 창건, 1148년 교황 에우제니오 3세 축성. 외관은 소박한 로마네스크지만 13~14세기 내부 사방 벽을 프레스코화로 가득 채웠습니다. (입장 €5, 약 1시간)</div>
+            <div style="margin-bottom:10px;"><b style="color:var(--accent);">5. 토레 그로사 (Torre Grossa)</b><br>1311년 완공, 54m 최고 높이이자 유일하게 꼭대기까지 오를 수 있는 탑(유료). 시청사 탑보다 높게 짓지 말라는 법을 어겨 윗부분이 잘린 살부치 가문 쌍둥이 탑 일화가 전해집니다.</div>
+            <div style="margin-bottom:10px;"><b style="color:var(--accent);">6. 로카 요새 (Rocca di Montestaffoli · Via della Rocca 6)</b><br>후기에서 꼽은 <b>숨은 하이라이트</b>. 입구 돌벽의 연보랏빛 <b>등나무 꽃</b>이 포토 포인트이며, 무료로 탑들의 스카이라인과 올리브 숲을 내려다볼 수 있습니다.</div>
+            <div style="margin-bottom:10px;"><b style="color:var(--accent);">7. 돈돌리 젤라토 (Gelateria Dondoli)</b><br>치스테르나 광장 명물. <b style="color:var(--text);">크레마 디 산타 피나</b>(사프란·바닐라), <b style="color:var(--text);">베르나차</b>(화이트 와인 소르베), <b style="color:var(--text);">샴펠모</b>(자몽·스파클링 와인) 추천.</div>
+            <div style="margin-bottom:10px;"><b style="color:var(--accent);">8. 베르나차 와인 &amp; 화산석 방향제</b><br>주차장 돌아가는 길 상점에서 산지미냐노 대표 화이트 와인 <b>베르나차</b>(약 €10대)와, 아로마 오일을 계속 떨어뜨려 재사용 가능한 <b>라벤더 화산석 방향제</b> 인기.</div>
+            <div><b style="color:var(--accent);">9. Coop 슈퍼 &amp; 파노라마 뷰포인트</b><br>Coop 슈퍼(Via Baccanella 37)에서 시에나 출발 전 물·과일 구입. 시간이 남으면 <a href="https://www.google.com/maps/search/?api=1&query=Panorama+su+San+Gimignano" target="_blank" style="color:var(--blue);">Panorama su San Gimignano</a>에서 마을 전체 실루엣 촬영!</div>
+          </div>
+        </div>
+
+        <!-- 3. 두오모 미술 감상 포인트 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">🎨 두오모 미술 감상 포인트</h3>
+        <div class="booking-card" style="margin-bottom:12px;border-left:4px solid var(--teal);">
+          <div class="booking-card-header">📖 이 성당은 하나의 성경책입니다</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            왼쪽 벽은 <b style="color:var(--text);">구약</b>, 오른쪽 벽은 <b style="color:var(--text);">신약</b>, 입구 벽은 <b style="color:var(--text);">최후의 심판과 성 세바스티아노</b>입니다. 글을 모르는 중세인들을 위한 시각적 성경이자 14세기 시에나 화파 회화의 정수입니다.<br>
+            <b style="color:var(--gold);">감상 순서:</b> ① 왼쪽 구약 벽화 6칸(입구→제단) → ② 제단·천장 &amp; 입구 정면 벽 → ③ 오른쪽 신약 벽화 6칸(입구→제단) → ④ 제단 오른편 <b>산타 피나 예배당</b><br>
+            <span style="font-size:10px;opacity:0.8;">※ 작품명·작가·연도는 현장 안내문과 함께 참고하세요.</span>
+          </div>
+        </div>
+
+        <!-- 구약 벽화 -->
+        <div style="font-size:13px;font-weight:800;color:var(--blue);margin:12px 0 4px;">▪ 왼쪽 벽: 구약 (바르톨로 디 프레디, 1367년작)</div>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.5;">입구 쪽부터 6칸, 칸마다 3단. <b style="color:var(--text);">세로가 아니라</b> 상단 루네트 → 중간 좌·우 → 아래 좌·우 순으로 지그재그로 읽습니다.</p>
+        <div style="overflow-x:auto;margin-bottom:10px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.4;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:6px;border-bottom:1px solid var(--border);width:26px;text-align:center;">칸</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">상단 루네트</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">중간 왼쪽</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">중간 오른쪽</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">아래 왼쪽</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">아래 오른쪽</th>
+              </tr>
+            </thead>
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">1</td><td style="padding:6px;border-bottom:1px solid var(--line);">천지창조</td><td style="padding:6px;border-bottom:1px solid var(--line);">낙원 추방</td><td style="padding:6px;border-bottom:1px solid var(--line);">카인과 아벨</td><td style="padding:6px;border-bottom:1px solid var(--line);">노동하는 아담·하와</td><td style="padding:6px;border-bottom:1px solid var(--line);color:var(--text);">형들을 용서하는 요셉</td></tr>
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">2</td><td style="padding:6px;border-bottom:1px solid var(--line);">아담 창조</td><td style="padding:6px;border-bottom:1px solid var(--line);color:var(--text);">노아 방주 건축</td><td style="padding:6px;border-bottom:1px solid var(--line);">방주로 들어가는 동물</td><td style="padding:6px;border-bottom:1px solid var(--line);">파라오 앞 모세·아론</td><td style="padding:6px;border-bottom:1px solid var(--line);color:var(--text);">홍해 수장 이집트 군대</td></tr>
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">3</td><td style="padding:6px;border-bottom:1px solid var(--line);">이름 짓는 아담</td><td style="padding:6px;border-bottom:1px solid var(--line);">방주에서 나오는 동물</td><td style="padding:6px;border-bottom:1px solid var(--line);">노아 포도주·함의 조롱</td><td style="padding:6px;border-bottom:1px solid var(--line);">출애굽 이스라엘</td><td style="padding:6px;border-bottom:1px solid var(--line);">홍해 건넌 모세와 백성</td></tr>
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">4</td><td style="padding:6px;border-bottom:1px solid var(--line);">하와 창조</td><td style="padding:6px;border-bottom:1px solid var(--line);color:var(--text);">아브라함·롯 출발</td><td style="padding:6px;border-bottom:1px solid var(--line);color:var(--text);">아브라함·롯 결별</td><td style="padding:6px;border-bottom:1px solid var(--line);">욥의 시험(하나님·사탄)</td><td style="padding:6px;border-bottom:1px solid var(--line);">욥의 종들 살해</td></tr>
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">5</td><td style="padding:6px;border-bottom:1px solid var(--line);">에덴의 아담·하와</td><td style="padding:6px;border-bottom:1px solid var(--line);">요셉의 꿈</td><td style="padding:6px;border-bottom:1px solid var(--line);">우물에 던져진 요셉</td><td style="padding:6px;border-bottom:1px solid var(--line);">욥 자녀들 집 붕괴</td><td style="padding:6px;border-bottom:1px solid var(--line);color:var(--text);">재앙 소식 듣는 욥</td></tr>
+              <tr><td style="padding:6px;text-align:center;color:var(--text);font-weight:700;">6</td><td style="padding:6px;" colspan="3">(오르간·문 설치로 훼손)</td><td style="padding:6px;">욥 친구들의 위로</td><td style="padding:6px;"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">
+            <b style="color:var(--gold);">구약 보는 포인트:</b> ① 2번 칸 중간: 중세 목공 도구가 사실적으로 담긴 방주 건축 · ② 2번 칸 아래 우: 가장 역동적인 홍해 전투화 · ③ 4번 칸 중간: 생생한 가축 떼 묘사 · ④ 1번 칸 아래 우: 눈물로 형들을 용서하는 요셉 대단원 · ⑤ 5번 칸 아래 우: 색감·건축 묘사가 잘 보존된 욥의 믿음
+          </div>
+        </div>
+
+        <!-- 신약 벽화 -->
+        <div style="font-size:13px;font-weight:800;color:var(--blue);margin:12px 0 4px;">▪ 오른쪽 벽: 신약 (리포 메미와 공방 / 전통적으로 바르나 다 시에나)</div>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.5;">구약보다 훼손이 적고 울트라마린 블루·붉은색이 선명하며 인물 감정과 극적인 순간을 강조합니다.</p>
+        <div style="overflow-x:auto;margin-bottom:10px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.4;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:6px;border-bottom:1px solid var(--border);width:26px;text-align:center;">칸</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">상단 루네트</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">중간 왼쪽</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">중간 오른쪽</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">아래 왼쪽</th>
+                <th style="padding:6px;border-bottom:1px solid var(--border);min-width:85px;">아래 오른쪽</th>
+              </tr>
+            </thead>
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">1</td><td style="padding:6px;border-bottom:1px solid var(--line);">수태고지</td><td style="padding:6px;border-bottom:1px solid var(--line);">예루살렘 입성</td><td style="padding:6px;border-bottom:1px solid var(--line);">성전 정화</td><td style="padding:6px;border-bottom:1px solid var(--line);">유다의 배신</td><td style="padding:6px;border-bottom:1px solid var(--line);">최후의 만찬</td></tr>
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">2</td><td style="padding:6px;border-bottom:1px solid var(--line);">예수 탄생</td><td style="padding:6px;border-bottom:1px solid var(--line);">거룩한 변모</td><td style="padding:6px;border-bottom:1px solid var(--line);">라자로의 부활</td><td style="padding:6px;border-bottom:1px solid var(--line);">유다의 입맞춤·체포</td><td style="padding:6px;border-bottom:1px solid var(--line);">겟세마네 기도</td></tr>
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">3</td><td style="padding:6px;border-bottom:1px solid var(--line);">동방박사 경배</td><td style="padding:6px;border-bottom:1px solid var(--line);">베드로·안드레 부르심</td><td style="padding:6px;border-bottom:1px solid var(--line);color:var(--text);">가나의 혼인 잔치</td><td style="padding:6px;border-bottom:1px solid var(--line);">채찍질 당하심</td><td style="padding:6px;border-bottom:1px solid var(--line);">가야바 앞의 예수</td></tr>
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">4</td><td style="padding:6px;border-bottom:1px solid var(--line);">성전 봉헌</td><td style="padding:6px;border-bottom:1px solid var(--line);">12세 예수 토론</td><td style="padding:6px;border-bottom:1px solid var(--line);">예수의 세례</td><td style="padding:6px;border-bottom:1px solid var(--line);">십자가 지고 가심</td><td style="padding:6px;border-bottom:1px solid var(--line);">가시관 희롱</td></tr>
+              <tr><td style="padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;">5</td><td style="padding:6px;border-bottom:1px solid var(--line);">영아 학살</td><td style="padding:6px;border-bottom:1px solid var(--line);color:var(--gold);font-weight:700;" colspan="4">십자가 처형 (중간·아래단을 합친 신약 벽화 정점 대형 파노라마)</td></tr>
+              <tr><td style="padding:6px;text-align:center;color:var(--text);font-weight:700;">6</td><td style="padding:6px;">이집트 피난</td><td style="padding:6px;">예수 승천</td><td style="padding:6px;">예수 부활</td><td style="padding:6px;" colspan="2">토마스의 의심(또는 매장, 훼손 심함)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">
+            <b style="color:var(--gold);">신약 보는 포인트:</b> ① <b style="color:var(--text);">5번 칸 십자가 처형</b>: 중간·아래 통합 대형 화면 · ② 좌우 천사의 성혈 배와 강도 위 천사/악마 대비 · ③ <b style="color:var(--text);">백마 탄 롱기누스</b>(회개 후 머리 뒤 후광) · ④ 아래 좌: 실신한 성모 마리아, 막달라 마리아, 사도 요한 · ⑤ 3번 칸 중간 우: 가나의 혼인 잔치 물항아리 6개 채우는 하인들
+          </div>
+        </div>
+
+        <!-- 입구 벽 & 산타 피나 예배당 -->
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div class="booking-card-header">🖼️ 입구 벽 &amp; 산타 피나 예배당</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            <b style="color:var(--blue);">[입구 벽 — 장미창 정면 안쪽]</b><br>
+            ① <b style="color:var(--text);">최후의 심판 (타데오 디 바르톨로, 1393):</b> 장미창 아래 12사도, 천국·지옥 대비.<br>
+            ② <b style="color:var(--text);">성 세바스티아노의 순교 (베노초 고촐리, 1465):</b> 흑사병 방지를 기원하는 수호성인 걸작. 르네상스 원근법과 위쪽 천사들의 순교자 왕관.<br>
+            ③ <b style="color:var(--text);">수태고지 채색 목조 조각 (야코포 델라 퀘르차, 1421~1426):</b> 좌·우 기둥 가브리엘 &amp; 성모 마리아 3차원 조각.<br>
+            ④ <b style="color:var(--text);">수태고지 프레스코 (세바스티아노 마이나르디, 1482):</b> 선반의 책·유리병이 당시 실내를 세밀히 표현.<br><br>
+            <b style="color:var(--teal);">[산타 피나 예배당 (Cappella di Santa Fina, 1468) — 제단 오른편]</b><br>
+            "토스카나 르네상스 건축과 회화의 진주". 10세에 전신 마비를 얻어 5년간 참나무 널빤지 위에서 기도하다 3월 12일 선종하자 흰 꽃이 피고 도시 종이 저절로 울렸다는 <b style="color:var(--text);">성 피나(1238~1253)</b>를 모신 공간입니다.<br>
+            • <b style="color:var(--text);">건축:</b> 줄리아노 다 마이아노 (브루넬레스키 비례·균형) / <b style="color:var(--text);">조각:</b> 베네데토 다 마이아노 (대리석 제단·유골함·성모자 부조) / <b style="color:var(--text);">회화:</b> 도메니코 기를란다요(1475년경)<br>
+            • <b style="color:var(--text);">찾아볼 것:</b> 천장 4대 복음서 저자 메달리온 &amp; 아기 천사 띠, 유해함 아래 <b>참나무 널빤지 유물</b> 유리관<br>
+            • <b style="color:var(--gold);">왼쪽 벽 〈성 그레고리우스 교황의 임종 예고〉:</b> 널빤지 아래 핀 흰 꽃, 유모 벨디아의 슬픈 표정, 열린 창밖 토스카나 풍경, 황금 접시·석류·놋그릇 정물<br>
+            • <b style="color:var(--gold);">오른쪽 벽 〈성녀 피나의 장례식〉:</b> 시신을 만져 마비가 풀린 유모 벨디아, 눈을 뜨는 소년, 탑 종루에서 종 치는 천사들, 지금 마을과 똑같은 배경의 중세 탑들!
+          </div>
+        </div>
+
+        <!-- 작품 요약표 -->
+        <h3 style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:8px;">▪ 두오모 주요 작품 요약표</h3>
+        <div style="overflow-x:auto;margin-bottom:16px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:7px;border-bottom:1px solid var(--border);min-width:110px;">작품</th>
+                <th style="padding:7px;border-bottom:1px solid var(--border);min-width:115px;">작가</th>
+                <th style="padding:7px;border-bottom:1px solid var(--border);min-width:65px;">연도</th>
+                <th style="padding:7px;border-bottom:1px solid var(--border);min-width:90px;">위치</th>
+              </tr>
+            </thead>
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;">구약 벽화 연작</td><td style="padding:7px;border-bottom:1px solid var(--line);">바르톨로 디 프레디</td><td style="padding:7px;border-bottom:1px solid var(--line);">1367</td><td style="padding:7px;border-bottom:1px solid var(--line);">왼쪽 벽</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;">신약 벽화 연작</td><td style="padding:7px;border-bottom:1px solid var(--line);">리포 메미와 공방(바르나 다 시에나)</td><td style="padding:7px;border-bottom:1px solid var(--line);">14세기</td><td style="padding:7px;border-bottom:1px solid var(--line);">오른쪽 벽</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;">최후의 심판</td><td style="padding:7px;border-bottom:1px solid var(--line);">타데오 디 바르톨로</td><td style="padding:7px;border-bottom:1px solid var(--line);">1393</td><td style="padding:7px;border-bottom:1px solid var(--line);">입구 벽 장미창 주변</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;">성 세바스티아노의 순교</td><td style="padding:7px;border-bottom:1px solid var(--line);">베노초 고촐리</td><td style="padding:7px;border-bottom:1px solid var(--line);">1465</td><td style="padding:7px;border-bottom:1px solid var(--line);">입구 벽 중앙</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;">수태고지 채색 목조 조각</td><td style="padding:7px;border-bottom:1px solid var(--line);">야코포 델라 퀘르차</td><td style="padding:7px;border-bottom:1px solid var(--line);">1421~1426</td><td style="padding:7px;border-bottom:1px solid var(--line);">입구 벽 좌우 기둥</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;">수태고지 프레스코</td><td style="padding:7px;border-bottom:1px solid var(--line);">세바스티아노 마이나르디</td><td style="padding:7px;border-bottom:1px solid var(--line);">1482</td><td style="padding:7px;border-bottom:1px solid var(--line);">두오모 내부</td></tr>
+              <tr><td style="padding:7px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;">산타 피나 예배당 프레스코</td><td style="padding:7px;border-bottom:1px solid var(--line);">도메니코 기를란다요</td><td style="padding:7px;border-bottom:1px solid var(--line);">1475년경</td><td style="padding:7px;border-bottom:1px solid var(--line);">제단 오른편 예배당</td></tr>
+              <tr><td style="padding:7px;color:var(--text);font-weight:700;">예배당 건축 · 제단 부조</td><td style="padding:7px;">줄리아노 · 베네데토 다 마이아노</td><td style="padding:7px;">1468 전후</td><td style="padding:7px;">제단 오른편 예배당</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4. 요금 · 운영 · 주차 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">💰 요금 · 운영 · 주차</h3>
+        <div class="booking-card" style="margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">▪ 두오모 성당 운영 시간 (입장료 €5 · 현장 구입)</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px;">
+            <thead style="background:var(--card2);color:var(--gold);">
+              <tr><th style="padding:6px;border:1px solid var(--border);">시즌</th><th style="padding:6px;border:1px solid var(--border);">월~금</th><th style="padding:6px;border:1px solid var(--border);">토</th><th style="padding:6px;border:1px solid var(--border);">일</th></tr>
+            </thead>
+            <tbody style="color:var(--muted);text-align:center;">
+              <tr><td style="padding:6px;border:1px solid var(--border);color:var(--text);font-weight:700;">4~10월</td><td style="padding:6px;border:1px solid var(--border);">10:00~19:30</td><td style="padding:6px;border:1px solid var(--border);">10:00~17:00</td><td style="padding:6px;border:1px solid var(--border);color:var(--gold);">12:30~19:30</td></tr>
+              <tr><td style="padding:6px;border:1px solid var(--border);color:var(--text);font-weight:700;">11~3월</td><td style="padding:6px;border:1px solid var(--border);">10:00~17:00</td><td style="padding:6px;border:1px solid var(--border);">10:00~17:00</td><td style="padding:6px;border:1px solid var(--border);color:var(--gold);">12:30~17:00</td></tr>
+            </tbody>
+          </table>
+
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">▪ P2 주차장 요금 (Parcheggio 2 Montemaggio · 2025.11 기준)</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px;">
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);">1시간 (또는 단위)</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right;">€3.00</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);">2시간</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right;">€2.50</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);">이후 1시간마다</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right;">€2.00</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);">하루 최대 (24시간)</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right;color:var(--gold);font-weight:700;">€15.00</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);">야간 최대 (20:00~08:00)</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right;">€5.00</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);">주차 2일차 / 3일차부터</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right;">€13.00 / €10.00</td></tr>
+            </tbody>
+          </table>
+
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">▪ 장소별 예약 · 입장 요약</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;">
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">P2 주차장</td><td style="padding:5px 8px;border:1px solid var(--border);">유료</td><td style="padding:5px 8px;border:1px solid var(--border);">성벽 바로 앞, 이른 시간부터 차 많음</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">치스테르나 광장</td><td style="padding:5px 8px;border:1px solid var(--border);">무료</td><td style="padding:5px 8px;border:1px solid var(--border);">예약 불필요 · 돈돌리 젤라토 인근</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">두오모 성당</td><td style="padding:5px 8px;border:1px solid var(--border);">€5</td><td style="padding:5px 8px;border:1px solid var(--border);">티켓 오피스 현장 구입 (일 12:30 개관)</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">토레 그로사</td><td style="padding:5px 8px;border:1px solid var(--border);">유료</td><td style="padding:5px 8px;border:1px solid var(--border);">요금 현장 확인</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">로카 요새</td><td style="padding:5px 8px;border:1px solid var(--border);">무료</td><td style="padding:5px 8px;border:1px solid var(--border);">예약 불필요 · 탑 스카이라인 무료 전망</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">Coop 슈퍼</td><td style="padding:5px 8px;border:1px solid var(--border);">—</td><td style="padding:5px 8px;border:1px solid var(--border);">시에나 출발 전 물·과일 장보기</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. 실전 여행 팁 -->
+        <div class="booking-card">
+          <div class="booking-card-header">💡 산지미냐노 실전 여행 팁</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            • ⏰ <b style="color:var(--text);">이른 도착:</b> 아침부터 관광객이 많아 일찍 들어가야 골목과 광장이 수월합니다.<br>
+            • 👟 <b style="color:var(--text);">미끄럼 주의:</b> 흐린 날은 돌바닥이 미끄러울 수 있어 미끄럼 방지 신발 추천.<br>
+            • 🖼️ <b style="color:var(--text);">벽화 읽는 법:</b> 왼쪽→오른쪽 · 위→아래 지그재그로 읽어야 이야기가 이어집니다.<br>
+            • 🗼 <b style="color:var(--text);">유료 탑 대안:</b> 토레 그로사 입장료가 부담이면 무료인 로카 요새에서 스카이라인을 감상하세요.<br>
+            • 🚗 <b style="color:var(--text);">짐 보관:</b> 차량 이동 시 트렁크 짐이 보이지 않게 가리고 귀중품은 항상 휴대하세요.<br>
+            • 🛒 <b style="color:var(--text);">시에나 동선:</b> 출발 전 Coop에서 물과 과일을 사 두면 편합니다.
           </div>
         </div>
       </div>
