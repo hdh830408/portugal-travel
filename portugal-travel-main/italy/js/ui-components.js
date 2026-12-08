@@ -791,6 +791,24 @@ function toggleChecklist(name) {
   renderChecklist();
 }
 
+// ── 토스카나 서브탭 전환 ──
+function switchTuscanySubTab(subTabKey) {
+  const page = document.getElementById('page-tuscany');
+  if (!page) return;
+  const targetId = 'tuscany-' + subTabKey;
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl) return;
+
+  page.querySelectorAll('#tuscanySubTabs .sub-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.subtab === subTabKey);
+  });
+  page.querySelectorAll('.sub-page').forEach(sp => {
+    sp.classList.toggle('active', sp.id === targetId);
+  });
+  page.scrollTop = 0;
+  try { localStorage.setItem('it_tuscany_subtab', subTabKey); } catch (e) {}
+}
+
 const UI = {
   esc,
   showToast: Toast.show,
@@ -823,5 +841,6 @@ const UI = {
   fetchGoogleMapsData,
   saveCustomPlace,
   renderChecklist,
-  toggleChecklist
+  toggleChecklist,
+  switchTuscanySubTab
 };

@@ -856,3 +856,54 @@ html,body{height:100%;overflow:hidden;font-family:'Noto Sans KR',sans-serif;back
   font-size: 12px;
   font-weight: 800;
 }
+
+/* ── SUB-TABS (2단 지역 서브탭) ── */
+.page.subtab-host {
+  padding: 0;
+  overflow-y: auto;
+  height: 100%;
+}
+.sub-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(22, 11, 0, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.sub-tabs::-webkit-scrollbar { display: none; }
+.sub-tab {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.sub-tab:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.sub-tab.active {
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: #1a0a00;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.sub-page {
+  display: none;
+  padding: 16px;
+  padding-bottom: 80px;
+}
+.sub-page.active {
+  display: block;
+}
