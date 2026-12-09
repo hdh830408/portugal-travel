@@ -1004,14 +1004,25 @@ const PLACES = [
     days: ["시에나"]
   },
   {
-    name: "시에나 세례당 · 크립타",
+    name: "성 요한 세례당 (Battistero di San Giovanni)",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "청동 세례반·프레스코",
+    price: "OPA SI PASS 포함",
+    hours: "대성당 운영시간 참고 (마감 30분 전 입장)",
+    type: "church",
+    address: "Piazza San Giovanni, Siena",
+    description: "대성당 뒤편 외부 계단 아래 세례당. 야코포 델라 퀘르차 설계·도나텔로·기베르티 청동 부조의 세례반(1417~1431)과 베키에타의 〈사도신경〉 천장 프레스코",
+    days: ["시에나"]
+  },
+  {
+    name: "시에나 대성당 크립타 (Cripta del Duomo)",
     searchName: "Cripta del Duomo di Siena",
     rating: "13세기 지하 벽화",
     price: "OPA SI PASS 포함",
     hours: "대성당 운영시간 참고 (마감 30분 전 입장)",
     type: "church",
-    address: "Piazza San Giovanni, Siena",
-    description: "도나텔로·기베르티 청동 세례대가 있는 세례당과 약 700년 봉인됐다 1999년 재발견·2003년 공개된 크립타(지하묘지) 13세기 프레스코화",
+    address: "Via dei Fusari, Siena",
+    description: "약 700년 봉인됐다 1999년 재발견·2003년 공개된 지하 공간. 1270~1280년대 시에나 화가들의 수태고지·예수 탄생·십자가에서 내리심 프레스코가 선명한 색으로 남아 있음",
     days: ["시에나"]
   }
 ];

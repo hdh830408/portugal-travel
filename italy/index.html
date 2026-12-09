@@ -559,6 +559,7 @@
       <div class="sub-tabs" id="sienaSubTabs">
         <div class="sub-tab active" data-subtab="overview" onclick="switchSienaSubTab('overview')">🗺️ 전체 코스</div>
         <div class="sub-tab" data-subtab="duomo" onclick="switchSienaSubTab('duomo')">⛪ 시에나 대성당</div>
+        <div class="sub-tab" data-subtab="complex" onclick="switchSienaSubTab('complex')">🔭 세례당·크립타·전망대</div>
       </div>
 
       <!-- 서브페이지 1: 시에나 전체 코스 -->
@@ -615,15 +616,15 @@
                 <td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td>
                 <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">
                   <span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;"><b>대성당 오페라 박물관 &amp; 파노라마 전망대 🎟️</b></span><br>
-                  <a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 Facciatone 전망대</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 Facciatone 전망대</a> · <span onclick="switchSienaSubTab('complex')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 상세 보기</span>
                 </td>
                 <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">두치오 〈마에스타〉 원본 · Facciatone 전망대는 필수!</td>
               </tr>
               <tr>
                 <td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">5</td>
                 <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">
-                  <span onclick="showPlaceFromRoute('시에나 세례당 · 크립타')" style="cursor:pointer;text-decoration:underline;"><b>시에나 두오모 지하묘지 (Cripta) 🎟️</b></span><br>
-                  <a href="https://www.google.com/maps/search/?api=1&query=Cripta+del+Duomo+di+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 지하묘지</a>
+                  <span onclick="showPlaceFromRoute('시에나 대성당 크립타 (Cripta del Duomo)')" style="cursor:pointer;text-decoration:underline;"><b>시에나 두오모 지하묘지 (Cripta) 🎟️</b></span><br>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Cripta+del+Duomo+di+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 지하묘지</a> · <span onclick="switchSienaSubTab('complex')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 상세 보기</span>
                 </td>
                 <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">700년 봉인됐다 재발견된 13세기 프레스코화</td>
               </tr>
@@ -692,6 +693,7 @@
             대성당 안에서는 <b style="color:var(--text);">피콜로미니 제단, 대리석 바닥 모자이크, 도나텔로 조각</b>과 <b style="color:var(--text);">피콜로미니 도서관</b>(화려한 황금빛 프레스코화)을 감상하세요. 어깨·무릎을 가리는 단정한 복장이 필요합니다.<br>
             <div style="margin-top:8px;">
               <button onclick="switchSienaSubTab('duomo')" style="background:rgba(74,158,255,.15);border:1px solid rgba(74,158,255,.35);color:var(--blue);padding:6px 12px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;">⛪ 시에나 대성당 1~24번 상세 가이드 열기 →</button>
+              <button onclick="switchSienaSubTab('complex')" style="background:rgba(74,158,255,.15);border:1px solid rgba(74,158,255,.35);color:var(--blue);padding:6px 12px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;margin-top:6px;">🔭 세례당·크립타·파차토네 상세 가이드 열기 →</button>
             </div>
           </div>
         </div>
@@ -1080,7 +1082,8 @@
             <tbody style="color:var(--muted);">
               <tr><td style="padding:6px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;width:32%;"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;">파차토네 전망대</span></td><td style="padding:6px 8px;border:1px solid var(--border);">14세기 대성당을 세계 최대로 확장하려다 흑사병으로 중단된 미완성 외벽 위에서 캄포 광장과 시에나 전경 조망</td></tr>
               <tr><td style="padding:6px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;">두오모 오페라 박물관</span></td><td style="padding:6px 8px;border:1px solid var(--border);">성당 외벽의 진품 조각들과 두초의 대형 제단화 〈마에스타〉 관람</td></tr>
-              <tr><td style="padding:6px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;"><span onclick="showPlaceFromRoute('시에나 세례당 · 크립타')" style="cursor:pointer;text-decoration:underline;">세례당 · 크립타</span></td><td style="padding:6px 8px;border:1px solid var(--border);">세례당 청동 세례대(도나텔로·기베르티 참여) 및 약 700년 묻혀 있다 발견된 지하 예배당 중세 벽화</td></tr>
+              <tr><td style="padding:6px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;"><span onclick="showPlaceFromRoute('성 요한 세례당 (Battistero di San Giovanni)')" style="cursor:pointer;text-decoration:underline;">세례당</span></td><td style="padding:6px 8px;border:1px solid var(--border);">세례당 청동 세례대(도나텔로·기베르티 참여)와 베키에타 프레스코</td></tr>
+              <tr><td style="padding:6px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;"><span onclick="showPlaceFromRoute('시에나 대성당 크립타 (Cripta del Duomo)')" style="cursor:pointer;text-decoration:underline;">크립타</span></td><td style="padding:6px 8px;border:1px solid var(--border);">약 700년 묻혀 있다 발견된 지하 예배당 중세 벽화</td></tr>
             </tbody>
           </table>
         </div>
@@ -1132,6 +1135,306 @@
             <tbody style="color:var(--muted);">
               <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">헤르메스 트리스메기스토스 패널</td><td style="padding:5px 8px;border:1px solid var(--border);">Giovanni di Stefano (1488)</td><td style="padding:5px 8px;border:1px solid var(--border);">퍼블릭 도메인 (PD-Art)</td></tr>
               <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">니콜라 피사노 설교단</td><td style="padding:5px 8px;border:1px solid var(--border);">Sailko</td><td style="padding:5px 8px;border:1px solid var(--border);">CC BY-SA 3.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 서브페이지 3: 세례당 · 크립타 · 파차토네 전망대 -->
+      <div id="siena-complex" class="sub-page">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🔭 파차토네 전망대 · 세례당 · 지하 크립타</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">시에나 3편 · OPA SI PASS 한 장으로 즐기는 시에나 두오모 복합 단지</p>
+
+        <!-- 코스 요약 -->
+        <div class="route-summary" style="margin-bottom:14px;">
+          <div class="route-summary-title">🗺️ 복합 단지 관람 동선 한눈에 보기</div>
+          <div class="route-summary-text" style="line-height:1.6;">
+            1. 성 요한 세례당 → 2. 대성당 지하 크립타 → 3. 시에나 대성당 본당 → 4. 오페라 박물관 → 파차토네 전망대
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 14px;">시에나 대성당 복합 단지에서 <b style="color:var(--text);">파차토네 전망대, 성 요한 세례당, 대성당 지하 크립타</b>를 둘러보는 코스입니다. 세 곳은 입구가 서로 다르니 아래 안내를 먼저 확인하세요.</p>
+
+        <!-- 추천 관람 동선 -->
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--gold);">
+          <div class="booking-card-header">🧭 추천 관람 동선 · 입구 안내</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            관람객이 몰리는 대성당 본당 전에 <b style="color:var(--text);">가장 아래쪽인 크립타나 세례당부터</b> 입장해 위로 올라가면 덜 붐빕니다. 시간이 부족하면 대성당부터 보세요. 세 곳 모두 <b style="color:var(--gold);">OPA SI PASS</b>가 필요합니다.<br>
+            ▪ <b style="color:var(--text);">세례당:</b> 대성당 뒤편 외부 계단(Piazza San Giovanni)을 내려가면 입구<br>
+            ▪ <b style="color:var(--text);">크립타:</b> 대성당 오른편 뒤쪽 via dei Fusari 골목 방향의 전용 입구 (본당에서는 못 들어감)<br>
+            ▪ <b style="color:var(--text);">파차토네:</b> 두오모 오페라 박물관 내부 (본당 입구와 다름)
+          </div>
+        </div>
+
+        <!-- 1. 한눈에 보는 코스 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:6px;">🗓️ 한눈에 보는 코스 (순서 1~4)</h3>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 8px;">🎟️ 표시는 OPA SI PASS가 필요한 장소입니다.</p>
+        <div style="overflow-x:auto;margin-bottom:16px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:8px;border-bottom:1px solid var(--border);width:36px;text-align:center;">순서</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:140px;">장소 · 지도</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:155px;">주요 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">1</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('성 요한 세례당 (Battistero di San Giovanni)')" style="cursor:pointer;text-decoration:underline;"><b>성 요한 세례당 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Battistero+di+San+Giovanni+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 세례당</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">도나텔로·기베르티 청동 세례반, 베키에타 프레스코</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('시에나 대성당 크립타 (Cripta del Duomo)')" style="cursor:pointer;text-decoration:underline;"><b>대성당 지하 크립타 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Cripta+del+Duomo+di+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 크립타</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">700년 봉인됐다 재발견된 13세기 프레스코</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--gold);font-weight:700;">3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('시에나 대성당 (Duomo di Siena)')" style="cursor:pointer;text-decoration:underline;"><b>시에나 대성당 본당 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Duomo+di+Siena+Piazza+del+Duomo+8" target="_blank" style="color:var(--blue);font-size:10px;">📍 대성당</a> · <span onclick="switchSienaSubTab('duomo')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 1~24 상세 보기</span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">본당은 '⛪ 시에나 대성당' 서브탭 참고</td></tr>
+              <tr><td style="padding:8px;text-align:center;color:var(--blue);font-weight:700;">4</td><td style="padding:8px;color:var(--text);"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;"><b>오페라 박물관 → 파차토네 전망대 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 Facciatone</a></td><td style="padding:8px;color:var(--muted);">131개 계단 끝의 360도 파노라마</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. 상세 가이드 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">📍 장소별 상세 가이드</h3>
+
+        <!-- ⛲ 1. 성 요한 세례당 -->
+        <div style="font-size:13px;font-weight:800;color:var(--accent);margin:14px 0 8px;">⛲ 1. 성 요한 세례당 (Battistero di San Giovanni)</div>
+        <div class="booking-card" style="margin-bottom:10px;border-left:4px solid var(--accent);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            대성당 뒤편 외부 계단을 따라 내려가면 만나는, 이탈리아에서도 특히 아름다운 세례당 중 하나입니다.<br><br>
+            <b style="color:var(--accent);">▪ 역사 · 지형의 한계를 극복한 건축</b><br>
+            • <b style="color:var(--text);">1316~1325년:</b> 시에나는 국력을 과시하려고 대성당 제단과 성가대석을 확장하려 했지만, 가파른 언덕 때문에 뒤쪽으로 늘릴 공간이 없었습니다.<br>
+            • <b style="color:var(--text);">기발한 해결책:</b> 건축가 카마이노 디 크레센티노가 언덕 아래에 튼튼한 하부 건물을 먼저 짓고 이를 세례당으로 쓰면서 그 지붕 위로 성가대석을 확장했습니다. 세례당은 대성당 동쪽 끝을 받치는 <b style="color:var(--text);">거대한 받침대</b>인 셈입니다.<br>
+            • <b style="color:var(--text);">미완성 파사드:</b> 14세기 후반 재정 악화와 흑사병으로 고딕 정면 외벽 상단부는 지금도 미완성입니다.
+            <div style="text-align:center;margin:10px 0 4px;">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battistero_siena_00.jpg?width=480" alt="성 요한 세례당" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+              <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">성 요한 세례당 · <a href="https://commons.wikimedia.org/wiki/File:Battistero_siena_00.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (gaspa)</a></div>
+            </div>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Battistero+di+San+Giovanni+Siena" target="_blank" style="color:var(--blue);">📍 성 요한 세례당 (Piazza San Giovanni)</a>
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:12px;">
+          <div style="text-align:center;margin-bottom:8px;">
+            <img src="https://operaduomo.siena.it/wp-content/uploads/2022/04/planimetria-battistero.png" alt="세례당 평면도" style="max-width:100%;width:100%;border-radius:8px;border:1px solid var(--border);background:#fff;">
+            <div style="font-size:11px;color:var(--text);margin-top:6px;font-weight:700;">세례당 평면도 (공식 안내도)</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">출처: 두오모 오페라 공식 홈페이지 (operaduomo.siena.it)</div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">
+            <b style="color:var(--text);">공식 안내도 번호:</b> ① 세례반(도나텔로·야코포 델라 퀘르차·기베르티 외) · ② 사도신경 연작(베키에타) · ③ 성 안토니오의 기적(벤베누토 디 조반니) · ④ 그리스도의 채찍질(베키에타) · ⑤ 골고타 가는 길(베키에타)
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">① 세례반 (Fonte Battesimale) — 르네상스 조각의 정수</b><br>
+              오랜 습기로 부식되던 세례반은 <b style="color:var(--text);">3년간의 정밀 복원</b>을 마치고 본래의 황금빛 청동으로 다시 공개되었습니다. 시에나 출신 거장 <b style="color:var(--text);">야코포 델라 퀘르차</b>가 전체 설계를 맡고 당대 최고의 조각가들이 참여해 <b style="color:var(--text);">1417~1431년</b>에 완성했습니다. 중앙에서 솟은 대리석 성막(Tabernacle)과 맨 꼭대기 성 요한 대리석상은 야코포가 직접 조각했습니다.
+              <div style="text-align:center;margin:8px 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battistero_siena_07.jpg?width=480" alt="세례반과 꼭대기의 성 요한상" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">세례반과 꼭대기의 성 요한상 · <a href="https://commons.wikimedia.org/wiki/File:Battistero_siena_07.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (gaspa, CC BY-SA 2.0)</a></div>
+              </div>
+              <b style="color:var(--text);">▪ 도나텔로 〈헤로데의 연회〉</b><br>
+              세례반을 둘러싼 6개의 청동 부조 중 가장 유명합니다. 수학적 원근법과 아주 얕은 깊이로 새기는 <b style="color:var(--text);">스키아차토(Stiacciato)</b> 기법으로 좁은 청동 판 안에 깊이감 있는 공간을 만들었습니다. 세례 요한의 잘린 머리가 쟁반에 담겨 들어오는 순간 등장인물들의 공포와 충격이 생생합니다. 도나텔로의 청동 미덕상 '신덕'과 '망덕'도 볼 수 있습니다.
+              <div style="text-align:center;margin:8px 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baptismal_font_of_the_Siena_Baptistry_la-test_battista_presenta.jpg?width=480" alt="도나텔로 〈헤로데의 연회〉 (1427)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">도나텔로 〈헤로데의 연회〉 (1427) · <a href="https://commons.wikimedia.org/wiki/File:Baptismal_font_of_the_Siena_Baptistry_la-test_battista_presenta.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (CC BY-SA 3.0)</a></div>
+              </div>
+              <b style="color:var(--text);">▪ 기베르티 〈그리스도의 세례〉 · 〈세례 요한의 체포〉</b><br>
+              피렌체 세례당 '천국의 문'을 만든 기베르티의 청동 부조 두 점이 나란히 있습니다. 도나텔로의 극적인 연출과 대비되는 <b style="color:var(--text);">우아하고 회화적인 양식</b>을 비교해 보세요. 〈세례 요한의 체포〉는 아치 건물 앞에서 갑옷 입은 병사들이 낙타털 옷의 요한을 붙잡고, 왼쪽에 왕과 왕비가 앉아 지시하는 장면입니다.
+              <div style="text-align:center;margin:8px 0 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lorenzo_ghiberti%2C_battesimo_di_cristo%2C_1427%2C_11.JPG?width=480" alt="기베르티 〈그리스도의 세례〉 (1427)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">기베르티 〈그리스도의 세례〉 (1427) · <a href="https://commons.wikimedia.org/wiki/File:Lorenzo_ghiberti%2C_battesimo_di_cristo%2C_1427%2C_11.JPG" target="_blank" style="color:var(--blue);">Wikimedia Commons</a></div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">② 천장과 벽의 프레스코 · 베키에타 〈사도신경〉 연작</b><br>
+              세례당에 들어서면 사방 벽과 천장을 빈틈없이 메운 15세기 벽화의 선명한 색채에 압도됩니다. 시에나 학파 거장 <b style="color:var(--text);">로렌초 디 피에트로(베키에타)</b>가 <b style="color:var(--text);">1447~1450년</b>에 천장 구획마다 사도신경 12개 조항을 시각화했습니다. 글을 모르는 중세 신도에게 교리를 가르치려는 목적이라 각 조항을 상징하는 성경 장면과 예언자·사도가 정교하게 그려져 있습니다.
+              <div style="text-align:center;margin:8px 0 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battistero_di_siena%2C_interno_01.JPG?width=480" alt="세례당 내부 (볼트 천장)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">세례당 내부 (볼트 천장) · <a href="https://commons.wikimedia.org/wiki/File:Battistero_di_siena%2C_interno_01.JPG" target="_blank" style="color:var(--blue);">Wikimedia Commons (Sailko)</a></div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">③ 성 안토니오의 기적 (벤베누토 디 조반니)</b><br>
+              성체의 신성함을 의심한 이단자가 <b style="color:var(--text);">"굶주린 내 나귀가 성체 앞에 무릎을 꿇으면 믿겠다"</b>고 도전하자 성 안토니오가 받아들입니다. 사흘 굶긴 나귀 앞 한쪽에는 곡식 사료를, 반대편에는 안토니오가 든 성체를 두었는데, 나귀는 먹이를 외면하고 안토니오 앞에 앞다리를 꿇고 경배했고 이단자는 개종했습니다.<br>
+              <b style="color:var(--gold);">눈여겨볼 점</b><br>
+              • 기적의 무대는 툴루즈나 리미니로 전해지지만 배경에 <b style="color:var(--text);">시에나 대성당의 흑백 줄무늬 파사드</b>를 그려 넣은 현지화 재치<br>
+              • 분홍 옷의 남자가 곡식을 코앞에 들이밀어도 눈길조차 주지 않는 나귀 — <b style="color:var(--text);">먹이 대 성체</b>의 대비<br>
+              • 후광을 두르고 프란치스코회 수도복 차림으로 성체를 든 안토니오와, 놀라 손을 내밀거나 수군거리는 시민·이단자들의 표정
+              <div style="text-align:center;margin:8px 0 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battistero_di_siena%2C_parete_05_con_miracoli_di_s._antonio_di_benvenuto_di_giovanni.JPG?width=480" alt="벤베누토 디 조반니 〈성 안토니오의 기적〉" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">벤베누토 디 조반니 〈성 안토니오의 기적〉 · <a href="https://commons.wikimedia.org/wiki/File:Battistero_di_siena%2C_parete_05_con_miracoli_di_s._antonio_di_benvenuto_di_giovanni.JPG" target="_blank" style="color:var(--blue);">Wikimedia Commons (Sailko)</a></div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">④ 그리스도의 채찍질 (베키에타)</b><br>
+              제단(아프스) 하단 벽면을 장식한 <b style="color:var(--text);">예수 수난 연작</b> 중 하나로, 시에나의 전통적 장식미와 피렌체 르네상스의 공간 과학이 결합된 대표작입니다.<br>
+              ▪ <b style="color:var(--text);">선원근법:</b> 소실점을 향해 좁아지는 격자무늬 바닥, 뒤로 갈수록 작아지는 코린트식 기둥과 아치<br>
+              ▪ <b style="color:var(--text);">중앙:</b> 대리석 기둥에 묶인 그리스도는 고통 속에서도 고요하고 초연하며, 다리를 살짝 교차한 모습이 고대 조각을 닮았습니다. 양옆 집행관들은 비틀린 자세와 근육 표현이 격렬합니다.<br>
+              ▪ <b style="color:var(--text);">오른쪽 위:</b> 높은 대리석 재판석에서 형 집행을 지켜보는 총독 빌라도와 발치의 제사장·군인·목격자들
+              <div style="text-align:center;margin:8px 0 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battistero_di_siena%2C_abside%2C_flagellazione_del_vecchietta.JPG?width=480" alt="베키에타 〈그리스도의 채찍질〉" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">베키에타 〈그리스도의 채찍질〉 (아프스 벽화) · <a href="https://commons.wikimedia.org/wiki/File:Battistero_di_siena%2C_abside%2C_flagellazione_del_vecchietta.JPG" target="_blank" style="color:var(--blue);">Wikimedia Commons</a></div>
+              </div>
+            </div>
+
+            <div style="padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">⑤ 골고타 가는 길 (베키에타)</b><br>
+              십자가를 지고 골고타 언덕으로 향하는 수난의 길을 인물을 밀집시켜 긴박하게 그렸습니다.<br>
+              ▪ <b style="color:var(--text);">중앙:</b> 가시관을 쓰고 핑크색 로브를 입은 그리스도가 십자가를 메고, 뒤에서 구레네 시몬이 함께 멥니다.<br>
+              ▪ <b style="color:var(--text);">오른쪽:</b> 청색·붉은색 로브의 성모 마리아가 무릎 꿇고 기도하고, 다른 여인들이 애도합니다.<br>
+              ▪ <b style="color:var(--text);">왼쪽·중경:</b> 창과 깃발을 든 로마 기병대(SPQR 모티프), 성직자들, 나무에 올라가 지켜보는 남자(자캐오 연상)<br>
+              ▪ <b style="color:var(--text);">배경:</b> 붉은 성벽 안 돔과 탑이 빽빽한 예루살렘 — 시에나 대성당을 닮은 두오모와 종탑이 보입니다. 후광의 유무로 성스러움과 세속성을 구분했습니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 🕯️ 2. 크립타 -->
+        <div style="font-size:13px;font-weight:800;color:var(--teal);margin:14px 0 8px;">🕯️ 2. 시에나 대성당 크립타 (Cripta del Duomo di Siena)</div>
+        <div class="booking-card" style="margin-bottom:10px;border-left:4px solid var(--teal);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            "최근 개방된 지하 예배당"으로 불리는 곳으로, 어둡고 무서운 석관이 가득한 곳이 아니라 <b style="color:var(--text);">'색채의 지하 세계'</b>입니다.<br><br>
+            <b style="color:var(--teal);">▪ 역사와 입장</b><br>
+            14세기 대성당 확장 공사 때 흙과 잔해로 채워져 폐쇄된 뒤 <b style="color:var(--text);">700년</b> 동안 잊혔다가, <b style="color:var(--text);">1999년</b> 개보수 중 우연히 발견되어 3년간 발굴을 거쳐 <b style="color:var(--text);">2003년</b> 처음 개방되었습니다. 본당 안이 아니라 성당 뒤편 <b style="color:var(--gold);">via dei Fusari</b> 방향의 전용 입구로 들어가며, OPA SI PASS로 입장합니다.
+            <div style="text-align:center;margin:10px 0 4px;">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cripta_del_duomo_di_siena%2C_affreschi_04_deposizione.JPG?width=480" alt="크립타 프레스코 (십자가에서 내리심 부분)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+              <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">크립타 프레스코 (십자가에서 내리심 부분) · <a href="https://commons.wikimedia.org/wiki/File:Cripta_del_duomo_di_siena%2C_affreschi_04_deposizione.JPG" target="_blank" style="color:var(--blue);">Wikimedia Commons (Sailko)</a></div>
+            </div>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Cripta+del+Duomo+di+Siena" target="_blank" style="color:var(--blue);">📍 크립타 (via dei Fusari 입구)</a>
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:10px;border-left:4px solid var(--teal);">
+          <div class="booking-card-header">⭐ 핵심 관람 포인트 4가지</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;padding-top:4px;">
+            ① <b style="color:var(--text);">700년간 보존된 강렬한 색채:</b> 잔해 속에서 빛·먼지·공기와 차단된 덕분에 1270~1280년대의 빨강·파랑·황금빛이 어제 그린 듯 선명합니다.<br>
+            ② <b style="color:var(--text);">시에나 회화의 새벽:</b> 귀도 다 시에나, 디에티살비 디 스페메, 리날도 다 시에나 등 초기 시에나 학파가 비잔틴 양식에서 벗어나 감정과 입체감을 표현하기 시작한 전환기를 보여줍니다.<br>
+            ③ <b style="color:var(--text);">예수의 생애와 수난 연작:</b> 약 180㎡ 벽면에 위쪽은 구약, 아래쪽은 신약(일부 구약 벽화는 소실)이 이어지며, 수태고지·예수 탄생·유다의 입맞춤과 십자가 처형·하강·매장의 '수난 3대 걸작'이 있습니다.<br>
+            ④ <b style="color:var(--text);">채색된 건축과 유리 바닥:</b> 돌기둥·기둥머리·아치에도 문양과 색이 입혀져 있고, 관람로 일부는 투명 유리라 12~13세기 성당의 기초를 발밑으로 볼 수 있습니다.
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:12px;">
+          <div style="text-align:center;margin-bottom:8px;">
+            <img src="https://operaduomo.siena.it/wp-content/uploads/2022/04/planimetria-cripta.png" alt="크립타 평면도" style="max-width:100%;width:100%;border-radius:8px;border:1px solid var(--border);background:#fff;">
+            <div style="font-size:11px;color:var(--text);margin-top:6px;font-weight:700;">크립타 평면도 (공식 안내도)</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">출처: 두오모 오페라 공식 홈페이지 (operaduomo.siena.it)</div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">
+            <b style="color:var(--text);">공식 안내도 번호:</b> ① 수태고지 · ② 예수 탄생 · ③ 이집트 피난 중의 휴식 · ④ 십자가에서 내리심
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div class="booking-card-header">🎨 주요 프레스코 4점 (13세기 후반 무명의 시에나 화가들)</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;padding-top:4px;">
+            <p style="margin:0 0 10px;">안내판에는 작가 대신 "13세기 마지막 분기에 활동한 시에나 화가"라고 적혀 있습니다. 당시 예술가들이 이름보다 신을 위한 공동 작업에 집중했기 때문입니다.</p>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">1. 수태고지</b><br>
+              천사의 출현에 놀라 몸을 살짝 움츠리며 뒤로 물러서는 마리아의 인간적인 심리가 미묘한 신체 곡선과 손짓으로 표현되기 시작했습니다.
+              <div style="text-align:center;margin:8px 0 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cripta_del_duomo_di_siena%2C_affreschi_12_annunciazione_e_visitazione.JPG?width=480" alt="크립타 〈수태고지와 방문〉" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">크립타 〈수태고지〉 (오른쪽은 방문 장면) · <a href="https://commons.wikimedia.org/wiki/File:Cripta_del_duomo_di_siena%2C_affreschi_12_annunciazione_e_visitazione.JPG" target="_blank" style="color:var(--blue);">Wikimedia Commons (Sailko)</a></div>
+              </div>
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">2. 예수 탄생</b><br>
+              말구유의 아기 예수와 성모, 경배하러 온 목자·천사. <b style="color:var(--text);">아주라이트 원석</b>을 갈아 만든 귀한 청색이 성모의 옷을 채우고, 붉은빛·황금빛 장식이 선명합니다.
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">3. 이집트 피난 중의 휴식</b><br>
+              헤로데의 영아 학살을 피해 떠난 성가족이 광야에서 잠시 쉬는 따뜻한 장면으로, 비현실적으로 우아한 핑크·보라색 바위산이 배경입니다.
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">4. 십자가에서 내리심</b><br>
+              아리마태아 요셉과 니고데모가 예수의 시신을 조심스레 내립니다. 설교단을 조각한 <b style="color:var(--text);">니콜라 피사노</b>의 인체 표현에 영향을 받아 조각 같은 입체감과 축 늘어진 시신의 무게감, 절규하는 마리아와 여인들의 고통이 전해지며, 훗날 두초의 탄생을 예견하는 가장 현대적인 명작으로 꼽힙니다.
+              <div style="text-align:center;margin:8px 0 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Deposition_of_the_Cross_-_Crypt_-_Duomo_-_Siena_2016.jpg?width=480" alt="크립타 〈십자가에서 내리심〉 (13세기 말)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">크립타 〈십자가에서 내리심〉 (13세기 말) · <a href="https://commons.wikimedia.org/wiki/File:Deposition_of_the_Cross_-_Crypt_-_Duomo_-_Siena_2016.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons</a></div>
+              </div>
+            </div>
+            <div style="padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">그 밖의 프레스코</b><br>
+              ▪ <b style="color:var(--text);">유다의 입맞춤:</b> 벽돌 아치 아래 일부만 남은 벽화에서 주황·파란 옷의 무리가 그리스도에게 다가갑니다.<br>
+              ▪ <b style="color:var(--text);">애도:</b> 금빛 후광의 마리아가 파란 베일로 죽은 그리스도의 얼굴을 감싸 안고, 요한이 고개를 기대며 슬퍼하는 장면입니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- ⛪ 3. 대성당 본당 -->
+        <div style="font-size:13px;font-weight:800;color:var(--gold);margin:14px 0 8px;">⛪ 3. 시에나 대성당 본당</div>
+        <div class="booking-card" style="margin-bottom:14px;border-left:4px solid var(--gold);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            본당의 바닥 모자이크·제단·조각·피콜로미니 도서관은 '⛪ 시에나 대성당' 서브탭의 1~24번 가이드를 따라 보세요.
+            <div style="margin-top:8px;">
+              <button onclick="switchSienaSubTab('duomo')" style="background:rgba(74,158,255,.15);border:1px solid rgba(74,158,255,.35);color:var(--blue);padding:6px 12px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;">⛪ 시에나 대성당 1~24번 상세 가이드 열기 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🔭 4. 파차토네 전망대 -->
+        <div style="font-size:13px;font-weight:800;color:var(--blue);margin:14px 0 8px;">🔭 4. 파차토네 전망대 (Facciatone)</div>
+        <div class="booking-card" style="margin-bottom:10px;border-left:4px solid var(--blue);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            박물관 내부에서 <b style="color:var(--text);">131개의 좁은 계단</b>을 올라 닿는 미완성 대성당 전면 외벽 꼭대기입니다. 줄무늬 대성당, 캄포 광장의 만자의 탑, 토스카나 구릉이 한눈에 들어오는 <b style="color:var(--gold);">360도 파노라마</b>가 펼쳐집니다.<br><br>
+            <b style="color:var(--blue);">▪ "미완성으로 남은 시에나의 거대한 야망"</b><br>
+            • <b style="color:var(--text);">1339년:</b> 전성기의 시에나 공화국은 라이벌 피렌체를 이기려고 기존 대성당을 확장해 기독교 세계 최대 규모의 <b style="color:var(--text);">신축 대성당(Duomo Nuovo)</b>을 짓기로 합니다.<br>
+            • <b style="color:var(--text);">상상을 초월한 규모:</b> 지금의 대성당은 새 성당의 일부(교차랑)일 뿐이고, 파차토네는 그 새 성당의 정면 벽(파사드)에 해당합니다.<br>
+            • <b style="color:var(--text);">1348년:</b> 지반 문제와 설계 오류로 지연되던 중 흑사병이 덮쳐 인구의 절반 이상이 사망, 노동력이 사라지고 경제가 파탄 납니다.<br>
+            • <b style="color:var(--text);">공사 영구 중단:</b> 덩그러니 남은 외벽이 이탈리아어로 '큰 얼굴'이라는 뜻의 <b style="color:var(--text);">파차토네</b>가 되었고, 지금은 시내를 내려다보는 전망대로 쓰입니다.
+            <div style="text-align:center;margin:10px 0 4px;">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Siena_Duomo_JBU03.jpg?width=480" alt="시에나 전경과 대성당" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+              <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">시에나 전경과 대성당 · <a href="https://commons.wikimedia.org/wiki/File:Siena_Duomo_JBU03.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (JBU)</a></div>
+            </div>
+            <div style="text-align:center;margin:10px 0 4px;">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Siena_Palazzo-Pubblico-Duomo-JBU01.jpg?width=480" alt="멀리서 본 시에나 전경 (줄무늬 종탑·돔)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+              <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">멀리서 본 시에나 전경 (줄무늬 종탑·돔) · <a href="https://commons.wikimedia.org/wiki/File:Siena_Palazzo-Pubblico-Duomo-JBU01.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (JBU)</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:10px;border-left:4px solid var(--blue);">
+          <div class="booking-card-header">🪜 파차토네 오르는 법 3단계</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;padding-top:4px;">
+            ① <b style="color:var(--text);">통합권 구매:</b> 파차토네 단독 티켓은 없습니다. 대성당 내부, 피콜로미니 도서관, 세례당, 지하 크립타, 전망대로 이어지는 박물관까지 입장되는 <b style="color:var(--gold);">OPA SI PASS</b>를 구매하세요.<br>
+            ② <b style="color:var(--text);">오페라 박물관으로 입장:</b> 입구는 두오모 오페라 박물관(Museo dell'Opera del Duomo) 안에 숨어 있습니다. 두초의 〈마에스타〉 등 중세 예술품을 보며 전시 동선 거의 맨 마지막 구역까지 가면 계단 입구가 나타납니다.<br>
+            ③ <b style="color:var(--text);">좁은 나선형 계단:</b> 중세에 만든 가파르고 좁은 돌 나선 계단을 걸어 올라야 하고(엘리베이터 없음), 교행이 어려워 직원 안내에 따라 일정 인원씩 <b style="color:var(--text);">일방통행으로 교대</b>합니다. <b style="color:var(--accent);">여기서 많이 기다립니다.</b><br>
+            👉 <a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);">📍 Facciatone 전망대</a>
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--blue);">
+          <div class="booking-card-header">💡 방문 전 꿀팁</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;padding-top:4px;">
+            ① 테라스가 매우 좁아 수용 인원이 제한됩니다. 성수기·낮 시간에는 대기가 길어지니 <b style="color:var(--gold);">오전 오픈 직후나 점심 직후</b>를 노리세요.<br>
+            ② 계단이 좁아 부피 큰 배낭은 오르기 힘듭니다. <b style="color:var(--text);">큰 짐은 박물관 무료 물품 보관소</b>에 맡기세요.<br>
+            ③ 정상에서 보는 <b style="color:var(--text);">파도처럼 펼쳐진 붉은 지붕, 부채꼴 캄포 광장, 우뚝 솟은 만자의 탑(Torre del Mangia)</b>은 오래 기억에 남습니다.
+            <div style="text-align:center;margin:10px 0 0;">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Publico_and_Torre_del_Mangia_from_Facciatone_-_Siena_2016_%282%29.jpg?width=480" alt="파차토네에서 보는 팔라초 푸블리코와 만자의 탑" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+              <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">파차토네에서 보는 팔라초 푸블리코와 만자의 탑 · <a href="https://commons.wikimedia.org/wiki/File:Palazzo_Publico_and_Torre_del_Mangia_from_Facciatone_-_Siena_2016_%282%29.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons</a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 핵심 팁 -->
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div class="booking-card-header">💡 시에나 두오모 복합 단지 핵심 팁</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            • 🎟️ <b style="color:var(--text);">OPA SI PASS 하나로</b> 대성당·피콜로미니 도서관·세례당·크립타·오페라 박물관·파차토네까지 입장합니다.<br>
+            • 🚪 <b style="color:var(--text);">입구가 제각각:</b> 세례당은 뒤편 외부 계단, 크립타는 via dei Fusari 전용 입구, 파차토네는 오페라 박물관 안입니다.<br>
+            • ⏰ <b style="color:var(--text);">파차토네는 오픈 직후나 점심 직후</b>, 큰 짐은 박물관 무료 보관소에 맡기세요.<br>
+            • 🧭 <b style="color:var(--text);">아래에서 위로:</b> 크립타·세례당 → 대성당 → 박물관·파차토네 순서가 덜 붐빕니다.<br>
+            • 🏔️ 대성당 지붕 투어 <b style="color:var(--gold);">'천국의 문(Porta del Cielo)'</b>은 별도 티켓입니다.
+          </div>
+        </div>
+
+        <!-- 4. 이미지 출처 -->
+        <div class="booking-card">
+          <div class="booking-card-header">🖼️ 이미지 출처 · 라이선스</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;">
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">세례당·크립타 평면도</td><td style="padding:5px 8px;border:1px solid var(--border);">두오모 오페라 공식 홈페이지</td><td style="padding:5px 8px;border:1px solid var(--border);">공식 안내도</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">세례반</td><td style="padding:5px 8px;border:1px solid var(--border);">gaspa</td><td style="padding:5px 8px;border:1px solid var(--border);">CC BY-SA 2.0</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">도나텔로 〈헤로데의 연회〉</td><td style="padding:5px 8px;border:1px solid var(--border);">Wikimedia Commons</td><td style="padding:5px 8px;border:1px solid var(--border);">CC BY-SA 3.0</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">성 안토니오의 기적</td><td style="padding:5px 8px;border:1px solid var(--border);">Sailko</td><td style="padding:5px 8px;border:1px solid var(--border);">CC BY-SA 3.0 (확인 필요)</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">기베르티·채찍질·세례당 내부·크립타 사진</td><td style="padding:5px 8px;border:1px solid var(--border);">Wikimedia Commons (각 이미지 아래 링크)</td><td style="padding:5px 8px;border:1px solid var(--border);">CC BY-SA 계열 추정 (파일 페이지 확인 필요)</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">시에나 전경 · 파차토네 풍경</td><td style="padding:5px 8px;border:1px solid var(--border);">JBU 외, Wikimedia Commons</td><td style="padding:5px 8px;border:1px solid var(--border);">CC 라이선스 (확인 필요)</td></tr>
             </tbody>
           </table>
         </div>
