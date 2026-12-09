@@ -559,6 +559,7 @@
       <div class="sub-tabs" id="sienaSubTabs">
         <div class="sub-tab active" data-subtab="overview" onclick="switchSienaSubTab('overview')">🗺️ 전체 코스</div>
         <div class="sub-tab" data-subtab="duomo" onclick="switchSienaSubTab('duomo')">⛪ 시에나 대성당</div>
+        <div class="sub-tab" data-subtab="museum" onclick="switchSienaSubTab('museum')">🏛️ 오페라 박물관</div>
         <div class="sub-tab" data-subtab="complex" onclick="switchSienaSubTab('complex')">🔭 세례당·크립타·전망대</div>
       </div>
 
@@ -616,7 +617,7 @@
                 <td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td>
                 <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);">
                   <span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;"><b>대성당 오페라 박물관 &amp; 파노라마 전망대 🎟️</b></span><br>
-                  <a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 Facciatone 전망대</a> · <span onclick="switchSienaSubTab('complex')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 상세 보기</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 Facciatone 전망대</a> · <span onclick="switchSienaSubTab('museum')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 박물관 1~16</span> · <span onclick="switchSienaSubTab('complex')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 전망대</span>
                 </td>
                 <td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">두치오 〈마에스타〉 원본 · Facciatone 전망대는 필수!</td>
               </tr>
@@ -711,6 +712,9 @@
             <b style="color:var(--gold);">▪ ⭐ 필수 명소 · 파노라마 테라스 (Facciatone 전망대):</b> 과거 시에나가 계획했던 거대 신대성당(La Grande Basilica)의 미완성 파사드 벽면 위를 걷는 전망대. <b style="color:var(--text);">캄포 광장·만자의 탑·토스카나 구릉지대</b>까지 시에나 전경이 한눈에 들어옵니다.<br>
             <b style="color:var(--teal);">▪ 추천 관람 동선:</b> ① 시에나 대성당 → ② 피콜로미니 도서관 → ③ 오페라 박물관 → ④ 파노라마 전망대(Facciatone)<br>
             👉 <a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);">📍 Facciatone 전망대</a>
+            <div style="margin-top:8px;">
+              <button onclick="switchSienaSubTab('museum')" style="background:rgba(74,158,255,.15);border:1px solid rgba(74,158,255,.35);color:var(--blue);padding:6px 12px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;">🏛️ 오페라 박물관 1~16번 상세 가이드 열기 →</button>
+            </div>
           </div>
         </div>
 
@@ -1140,7 +1144,227 @@
         </div>
       </div>
 
-      <!-- 서브페이지 3: 세례당 · 크립타 · 파차토네 전망대 -->
+      <!-- 서브페이지 3: 두오모 오페라 박물관 -->
+      <div id="siena-museum" class="sub-page">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏛️ 시에나 대성당 오페라 박물관 · 미술 감상 가이드</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">시에나 · 대성당 2편 · 조각 갤러리 → 두초의 장미창 → 마에스타 → 보물방 → 3층 시에나 회화</p>
+
+        <!-- 코스 요약 -->
+        <div class="route-summary" style="margin-bottom:14px;">
+          <div class="route-summary-title">🗺️ 오페라 박물관 관람 동선 한눈에 보기</div>
+          <div class="route-summary-text" style="line-height:1.6;">
+            지상층 조각 갤러리(1~3) → 1층 두초의 방·조각 전시실(4~7) → 보물방(8~10) → 3층 큰 눈의 성모 방·알피에리 방(11~16) → 파차토네 전망대
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 14px;">대성당의 <b style="color:var(--text);">진품 예술품</b>을 보호하려고 세운 박물관입니다. 14세기 시에나는 피렌체에 맞서 기존 대성당을 세계 최대 규모로 넓히는 '신축 대성당' 공사를 벌였지만, 1348년 흑사병으로 인구와 재정을 잃고 중단했습니다. 미완성 신축 성당의 <b style="color:var(--text);">오른쪽 측면 복도를 막아 개조</b>한 곳이 지금의 박물관이며, 이탈리아에서 가장 오래된 사립 박물관 중 하나입니다. 3개 층에 중세 고딕부터 르네상스까지의 회화·조각·성물·필사본이 전시되어 있습니다.</p>
+
+        <!-- 방문 전 확인 -->
+        <div class="booking-card" style="margin-bottom:16px;border-left:4px solid var(--gold);">
+          <div class="booking-card-header">💡 방문 전 확인하세요</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            ① 대성당 패스 <b style="color:var(--gold);">OPA SI PASS(€14)</b>에 오페라 박물관이 포함됩니다. 패스·운영 시간은 '⛪ 시에나 대성당' 서브탭을 참고하세요.<br>
+            ② 박물관 건물 자체가 미완성 신축 성당의 외벽 구조물이라 중세 시에나의 번영과 몰락을 보여 줍니다.<br>
+            ③ 원문 작성자가 입장하지 못한 채 자료를 정리한 후기라, <b style="color:var(--text);">현장 배치와 전시 여부는 방문 전에 공식 안내로 확인</b>하세요.
+          </div>
+        </div>
+
+        <!-- 1. 한눈에 보는 관람 순서 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:6px;">🗓️ 한눈에 보는 관람 순서 (1~16)</h3>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 8px;line-height:1.5;">
+          번호는 아래 상세 가이드와 같습니다. <b style="color:var(--accent);">주황</b>은 조각·성물, <b style="color:var(--blue);">파랑</b>은 두초·로렌체티, <b style="color:var(--teal);">초록</b>은 3층 시에나 회화입니다.
+        </p>
+        <div style="overflow-x:auto;margin-bottom:16px;border-radius:6px;border:1px solid var(--border);">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;">
+            <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+              <tr>
+                <th style="padding:8px;border-bottom:1px solid var(--border);width:36px;text-align:center;">순서</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:150px;">작품</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border);min-width:140px;">주요 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="3" style="background:rgba(232,168,74,.15);color:var(--accent);padding:6px 8px;font-weight:700;">🗿 지상층 · 조각 갤러리</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">1</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;"><b>도나텔로의 〈용서의 성모〉</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena+Piazza+del+Duomo+8" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">원형 대리석 부조, 스치아치아토 기법</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>대성당 파사드 원본 조각상들</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">예언자 하박국, 미리암 등 진품</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>두초의 스테인드글라스 장미창</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">복도 끝 정면, 지름 6m 이상</td></tr>
+
+              <tr><td colspan="3" style="background:rgba(74,158,255,.15);color:var(--blue);padding:6px 8px;font-weight:700;">🎨 1층 · 두초의 방과 조각 전시실</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>두초의 마에스타 (전면)</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">1308~1311, 성모와 천사·성인</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">5</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>두초의 마에스타 (후면) — 예수의 수난</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">26개 장면 연작</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">6</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>피에트로 로렌체티의 〈성모 마리아의 탄생〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">1342, 삼연작 제단화</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">7</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>야코포 델라 퀘르차의 방</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">시에나 출신 르네상스 조각가</td></tr>
+
+              <tr><td colspan="3" style="background:rgba(232,168,74,.15);color:var(--accent);padding:6px 8px;font-weight:700;">💎 보물방 (Sala del Tesoro)</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">8</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>주교의 지팡이</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">15세기 상아 조각</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">9</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>세례 요한의 팔 성해함</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">프란체스코 단토니오</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">10</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>베르니니가 디자인한 황금 장미</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">Golden Rose</td></tr>
+
+              <tr><td colspan="3" style="background:rgba(46,196,160,.15);color:var(--teal);padding:6px 8px;font-weight:700;">🖼️ 3층 · 큰 눈의 성모 방과 알피에리 방</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">11</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>마에스트로 디 트레사의 〈큰 눈의 성모〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">방 이름의 유래, 1260년 몬타페르티 전투</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">12</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>그레고리오 디 체코의 〈겸손의 성모와 성인들〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">입구 왼쪽 모서리 벽면</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">13</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>사노 디 피에트로의 〈캄포 광장에서 설교하는 성 베르나르디노〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">방 위쪽 긴 벽면</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">14</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>사노 디 피에트로의 〈산 프란체스코 광장에서 설교하는 성 베르나르디노〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">13번 옆에 나란히</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">15</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>마테오 디 조반니의 〈왕좌에 앉은 성모자와 성 안토니오, 성 베르나르디노〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">알피에리 방</td></tr>
+              <tr><td style="padding:8px;text-align:center;color:var(--teal);font-weight:700;">16</td><td style="padding:8px;color:var(--text);"><b>도메니코 베카푸미의 〈왕좌에 앉은 성 바오로〉</b></td><td style="padding:8px;color:var(--muted);">알피에리 방, 시에나 매너리즘</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. 순서별 상세 가이드 -->
+        <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">📍 순서별 상세 가이드</h3>
+
+        <!-- 지상층 (1~3) -->
+        <div style="font-size:13px;font-weight:800;color:var(--accent);margin:14px 0 8px;">🗿 지상층 · 조각 갤러리 (1~3)</div>
+        <div class="booking-card" style="margin-bottom:12px;">
+          <div style="text-align:center;margin-bottom:8px;">
+            <img src="https://operaduomo.siena.it/wp-content/uploads/2022/04/planimetria-museo-piano-1.png" alt="지상층 조각 갤러리 평면도" style="max-width:100%;width:100%;border-radius:8px;border:1px solid var(--border);background:#fff;">
+            <div style="font-size:11px;color:var(--text);margin-top:6px;font-weight:700;">지상층 조각 갤러리 (Galleria delle statue)</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">출처: 두오모 오페라 박물관 공식 홈페이지 (operaduomo.siena.it)</div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">
+            ① 입구 쪽 — 도나텔로의 〈용서의 성모〉 · ② 긴 복도 양쪽 벽 — 대성당 파사드 원본 조각상들 · ③ 복도 맨 안쪽 — 두초의 스테인드글라스 장미창
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">1. 도나텔로의 〈용서의 성모〉</b><br>
+              르네상스 조각의 거장 도나텔로가 만든 원형 부조로 소개됩니다. 얕은 돋을새김(<b style="color:var(--text);">스치아치아토</b>) 기법을 써서 대리석인데도 그림을 그린 듯한 깊이감과 성모자의 애틋한 감정을 표현했습니다. 원래는 대성당 남쪽 <b style="color:var(--text);">'용서의 문'</b> 위에 있던 작품입니다. 도나텔로 작품으로 보는 데는 이견도 있습니다.
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">2. 대성당 파사드 원본 조각상들</b><br>
+              갤러리 양쪽 긴 벽면을 따라 조각상이 줄지어 서 있습니다. 예언자 하박국과 미리암을 비롯해, 대성당 정면 외벽을 장식하던 예언자·철학자·시빌라의 대리석 진품들입니다. 지금 외벽에 있는 것은 복제품이라 <b style="color:var(--text);">얼굴 표정과 옷 주름을 가까이서 볼 수 있는 곳</b>이 여기입니다.
+            </div>
+            <div style="padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">3. 두초의 스테인드글라스 장미창</b>
+              <div style="text-align:center;margin:8px 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Original_rose_window_of_the_Duomo_by_Duccio_-_Museo_dell%27Opera_del_Duomo_-_Siena_2016_%282%29.jpg?width=480" alt="두초 디 부오닌세냐, 원본 스테인드글라스 장미창" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">두초 디 부오닌세냐, 원본 스테인드글라스 장미창 · <a href="https://commons.wikimedia.org/wiki/File:Original_rose_window_of_the_Duomo_by_Duccio_-_Museo_dell%27Opera_del_Duomo_-_Siena_2016_%282%29.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (CC BY-SA 4.0)</a></div>
+              </div>
+              긴 복도의 가장 안쪽 정면 벽에 걸린 <b style="color:var(--text);">지름 6m가 넘는 원본 장미창</b>입니다. 이탈리아 미술사에서 연대가 확인된 가장 오래된 스테인드글라스 중 하나이며, 원래 대성당 후진 높은 곳에서 빛을 내던 것을 보존을 위해 눈높이로 옮겼습니다.<br>
+              ▪ <b style="color:var(--text);">세로축 중심선:</b> 아래에서 위로 성모의 임종 → 승천(아몬드형 빛 '만도를라'에 싸여 천사의 호위를 받음) → 천상 대관식<br>
+              ▪ <b style="color:var(--text);">좌우 날개:</b> 시에나 4대 수호성인 안사노·사비노·크레센시오·빅토르<br>
+              ▪ <b style="color:var(--text);">네 모서리:</b> 복음서 저자 — 좌상 요한(독수리), 우상 마태오(천사), 좌하 루카(황소), 우하 마르코(사자)<br>
+              ▪ <b style="color:var(--gold);">감상 포인트:</b> 붉은색·푸른색·금색 유리의 대비, 원과 사각형·십자 격자가 만드는 '천상의 예루살렘' 같은 기하학적 균형, 유리에 안료로 그려 구운 섬세한 옷 주름
+            </div>
+          </div>
+        </div>
+
+        <!-- 1층 (4~7) + 보물방 (8~10) -->
+        <div style="font-size:13px;font-weight:800;color:var(--blue);margin:14px 0 8px;">🎨 1층 · 두초의 방과 조각 전시실 (4~7)</div>
+        <div class="booking-card" style="margin-bottom:12px;">
+          <div style="text-align:center;margin-bottom:8px;">
+            <img src="https://operaduomo.siena.it/wp-content/uploads/2022/04/planimetria-museo-piano-2.png" alt="1층 전시실 평면도" style="max-width:100%;width:100%;border-radius:8px;border:1px solid var(--border);background:#fff;">
+            <div style="font-size:11px;color:var(--text);margin-top:6px;font-weight:700;">1층 전시실 평면도</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">출처: 두오모 오페라 박물관 공식 홈페이지 (operaduomo.siena.it)</div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">
+            ④ 두초의 마에스타(전면) · ⑤ 마에스타 후면(수난) · ⑥ 로렌체티의 성모 탄생 · ⑦ 야코포 델라 퀘르차의 방 · ⑧⑨⑩ 보물방(주교의 지팡이·성해함·황금 장미)
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">4. 두초의 마에스타 (전면, 1308~1311)</b>
+              <div style="text-align:center;margin:8px 0;">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Duccio_maesta1021.jpg?width=480" alt="두초 디 부오닌세냐, 〈마에스타〉 (1308~1311)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">두초 디 부오닌세냐, 〈마에스타〉 (1308~1311) · <a href="https://commons.wikimedia.org/wiki/File:Duccio_maesta1021.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (PD-Art)</a></div>
+              </div>
+              14세기 이탈리아 회화 최고 거장 두초의 대표작으로, 본래 대성당 중앙 제단을 장식하던 <b style="color:var(--text);">양면 제단화</b>입니다. 전면에는 성인과 천사에 둘러싸인 성모가 있습니다.<br>
+              ▪ <b style="color:var(--text);">중앙 주 패널:</b> 대리석 왕좌에 앉은 성모의 짙은 청색 망토, 아기 예수를 부드럽게 감싼 자연스러운 자세. 좌우와 뒤로 천사 20명, 앞줄에 사도 요한·세례 요한·베드로·바오로, 맨 앞줄에 무릎 꿇은 4대 수호성인<br>
+              ▪ <b style="color:var(--text);">하단 프레델라:</b> 수태고지, 탄생, 동방박사 경배, 성전 봉헌, 이집트 피신, 영아 학살 등 예수 유년기가 예언자들과 번갈아 배치<br>
+              ▪ <b style="color:var(--text);">상단 피나클:</b> 성모의 임종·장례·승천·대관과 천사 흉상<br>
+              ▪ <b style="color:var(--gold);">감상 포인트:</b> 왕좌의 원근으로 만든 공간감, 부드러운 명암의 옷 주름, 금박 바탕과 청·적·연두 색채의 조화
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">5. 두초의 마에스타 (후면) — 예수의 수난</b><br>
+              제단화 뒷면은 성직자들이 보던 쪽으로, 예루살렘 입성부터 유다의 배신, 십자가 수난, 부활까지를 <b style="color:var(--text);">26개 장면</b>으로 나누어 한 편의 영화처럼 그렸습니다. 비잔틴 미술의 경직성을 깬 두초의 서사 전개 능력을 볼 수 있습니다. 현재는 보존을 위해 <b style="color:var(--text);">앞뒷면을 분리해 같은 방에 나란히</b> 전시합니다.
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);">
+              <b style="color:var(--blue);">6. 피에트로 로렌체티의 〈성모 마리아의 탄생〉 (1342)</b><br>
+              두초의 제단화와 함께 이 방을 지키는 기념비적 작품입니다. 성모가 태어나는 순간의 중세 이탈리아 가정집 내부를 정교한 3차원 공간(원근법의 선구적 형태)과 화려한 색채로 그려, 당시 시에나 화파의 공간 구성 능력을 보여 줍니다.
+            </div>
+            <div style="padding-left:10px;border-left:3px solid var(--accent);">
+              <b style="color:var(--accent);">7. 야코포 델라 퀘르차의 방</b><br>
+              시에나 출신 르네상스 조각가 야코포 델라 퀘르차의 우아하고 볼륨감 있는 조각과 성상을 만나는 방입니다. (세례당 세례반을 설계한 바로 그 조각가입니다.)
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:13px;font-weight:800;color:var(--accent);margin:14px 0 8px;">💎 보물방 · Sala del Tesoro (8~10)</div>
+        <div class="booking-card" style="margin-bottom:14px;border-left:4px solid var(--accent);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            대성당이 소장해 온 귀한 성물이 모인 방입니다.<br>
+            <b style="color:var(--accent);">8. 주교의 지팡이:</b> 15세기 상아로 정교하게 조각한 주교의 지팡이<br>
+            <b style="color:var(--accent);">9. 세례 요한의 팔 성해함:</b> 세례 요한의 팔뼈를 보관하려고 만든 화려한 성해함으로, 프란체스코 단토니오의 작품으로 소개됩니다.<br>
+            <b style="color:var(--accent);">10. 베르니니가 디자인한 황금 장미 (Golden Rose):</b> 베르니니가 디자인했다고 소개되는 황금 장미입니다.
+          </div>
+        </div>
+
+        <!-- 3층 (11~16) -->
+        <div style="font-size:13px;font-weight:800;color:var(--teal);margin:14px 0 8px;">🖼️ 3층 · 큰 눈의 성모 방과 알피에리 방 (11~16)</div>
+        <div class="booking-card" style="margin-bottom:12px;">
+          <div style="text-align:center;">
+            <img src="https://operaduomo.siena.it/wp-content/uploads/2022/04/planimetria-museo-piano-3.png" alt="박물관 평면도 (3층)" style="max-width:100%;width:100%;border-radius:8px;border:1px solid var(--border);background:#fff;">
+            <div style="font-size:11px;color:var(--text);margin-top:6px;font-weight:700;">박물관 평면도 (3층)</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">출처: 두오모 오페라 박물관 공식 홈페이지 (operaduomo.siena.it)</div>
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">11. 마에스트로 디 트레사의 〈큰 눈의 성모〉</b><br>
+              왼쪽 상단 다각형 방은 두초의 제단화 이전에 시에나 사람들이 사랑한 초기 중세 성화가 모인 곳입니다. 이 작품은 방 이름의 유래로, <b style="color:var(--text);">1260년 몬타페르티 전투</b>에서 시에나가 피렌체를 이기기 전 시민들이 승리를 열렬히 기도했던 성모화입니다. 큼직하고 강렬한 눈빛이 로마네스크 양식의 특징입니다.
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">12. 그레고리오 디 체코의 〈겸손의 성모와 성인들〉</b><br>
+              입구를 지나 왼쪽 모서리 벽면에 있습니다. 우아하고 장식적인 시에나 화파 고유의 화풍을 보여 줍니다.
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">13. 사노 디 피에트로의 〈캄포 광장에서 설교하는 성 베르나르디노〉</b><br>
+              15세기 프란치스코회 선교사 성 베르나르디노가 시에나 캄포 광장에서 설교하는 모습입니다. 오늘날의 <b style="color:var(--text);">캄포 광장과 푸블리코 궁전의 15세기 모습</b>을 생생하게 묘사해 역사적 가치가 높습니다.
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">14. 사노 디 피에트로의 〈산 프란체스코 광장에서 설교하는 성 베르나르디노〉</b><br>
+              13번과 나란히 걸려 있는 연작으로, 성 베르나르디노의 실제 설교 장면을 담았습니다.
+            </div>
+            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">15. 마테오 디 조반니의 〈왕좌에 앉은 성모자와 성 안토니오, 성 베르나르디노〉</b><br>
+              중앙 계단을 지나 오른쪽으로 길게 이어지는 <b style="color:var(--text);">알피에리 방</b>의 작품입니다. 이 방은 시에나 화파가 후기 고딕을 지나 르네상스와 매너리즘으로 나아가던 시기의 걸작을 전시합니다. 15세기 후반 거장 마테오 디 조반니의 섬세한 인체 표현과 화려한 르네상스풍 왕좌가 특징입니다.
+            </div>
+            <div style="padding-left:10px;border-left:3px solid var(--teal);">
+              <b style="color:var(--teal);">16. 도메니코 베카푸미의 〈왕좌에 앉은 성 바오로〉</b><br>
+              시에나 매너리즘의 대가 베카푸미의 작품입니다. 강한 명암 대조와 왜곡된 신체 비율로 성 바오로의 영적이고 역동적인 기운을 대담하게 표현했습니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 이어서 -->
+        <div class="booking-card" style="margin-bottom:14px;border-left:4px solid var(--blue);">
+          <div class="booking-card-header">➡️ 이어서 · 파차토네 전망대</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;padding-top:4px;">
+            박물관 안의 <b style="color:var(--text);">파차토네 전망대</b>(미완성 외벽 위에서 보는 시에나 전경), 시에나 세례당, 대성당 지하 크립타는 다음 서브탭에서 이어집니다.
+            <div style="margin-top:8px;">
+              <button onclick="switchSienaSubTab('complex')" style="background:rgba(74,158,255,.15);border:1px solid rgba(74,158,255,.35);color:var(--blue);padding:6px 12px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;">🔭 세례당·크립타·전망대 가이드 열기 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 이미지 출처 -->
+        <div class="booking-card">
+          <div class="booking-card-header">🖼️ 이미지 출처 · 라이선스</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;">
+            <tbody style="color:var(--muted);">
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">두초 원본 장미창</td><td style="padding:5px 8px;border:1px solid var(--border);">Duccio di Buoninsegna (작품), 사진 작가는 Commons 페이지 참조</td><td style="padding:5px 8px;border:1px solid var(--border);">CC BY-SA 4.0</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">두초 〈마에스타〉</td><td style="padding:5px 8px;border:1px solid var(--border);">Duccio di Buoninsegna (1308~1311)</td><td style="padding:5px 8px;border:1px solid var(--border);">퍼블릭 도메인 (PD-Art)</td></tr>
+              <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--text);font-weight:700;">박물관 층별 평면도</td><td style="padding:5px 8px;border:1px solid var(--border);">두오모 오페라 박물관 공식 홈페이지</td><td style="padding:5px 8px;border:1px solid var(--border);">공식 홈페이지 이미지 (공유 허용 확인 필요)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 서브페이지 4: 세례당 · 크립타 · 파차토네 전망대 -->
       <div id="siena-complex" class="sub-page">
         <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🔭 파차토네 전망대 · 세례당 · 지하 크립타</h2>
         <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">시에나 3편 · OPA SI PASS 한 장으로 즐기는 시에나 두오모 복합 단지</p>
@@ -1182,7 +1406,7 @@
               <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">1</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('성 요한 세례당 (Battistero di San Giovanni)')" style="cursor:pointer;text-decoration:underline;"><b>성 요한 세례당 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Battistero+di+San+Giovanni+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 세례당</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">도나텔로·기베르티 청동 세례반, 베키에타 프레스코</td></tr>
               <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('시에나 대성당 크립타 (Cripta del Duomo)')" style="cursor:pointer;text-decoration:underline;"><b>대성당 지하 크립타 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Cripta+del+Duomo+di+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 크립타</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">700년 봉인됐다 재발견된 13세기 프레스코</td></tr>
               <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--gold);font-weight:700;">3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('시에나 대성당 (Duomo di Siena)')" style="cursor:pointer;text-decoration:underline;"><b>시에나 대성당 본당 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Duomo+di+Siena+Piazza+del+Duomo+8" target="_blank" style="color:var(--blue);font-size:10px;">📍 대성당</a> · <span onclick="switchSienaSubTab('duomo')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 1~24 상세 보기</span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">본당은 '⛪ 시에나 대성당' 서브탭 참고</td></tr>
-              <tr><td style="padding:8px;text-align:center;color:var(--blue);font-weight:700;">4</td><td style="padding:8px;color:var(--text);"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;"><b>오페라 박물관 → 파차토네 전망대 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 Facciatone</a></td><td style="padding:8px;color:var(--muted);">131개 계단 끝의 360도 파노라마</td></tr>
+              <tr><td style="padding:8px;text-align:center;color:var(--blue);font-weight:700;">4</td><td style="padding:8px;color:var(--text);"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;"><b>오페라 박물관 → 파차토네 전망대 🎟️</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a> · <a href="https://www.google.com/maps/search/?api=1&query=Panorama+dal+Facciatone+Siena" target="_blank" style="color:var(--blue);font-size:10px;">📍 Facciatone</a> · <span onclick="switchSienaSubTab('museum')" style="cursor:pointer;color:var(--accent);font-size:10px;font-weight:700;">👉 박물관 1~16</span></td><td style="padding:8px;color:var(--muted);">131개 계단 끝의 360도 파노라마</td></tr>
             </tbody>
           </table>
         </div>
