@@ -56,11 +56,6 @@ const Store = {
   },
 
   // AI 설정 변경
-  setAIState(key, value) {
-    this.state.ai[key] = value;
-    this.publish('aiChange', { key, value });
-  },
-
   // UI 상태 변경 (팝업 등)
   setUIState(key, value) {
     this.state.ui[key] = value;

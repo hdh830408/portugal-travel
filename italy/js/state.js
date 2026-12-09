@@ -10,11 +10,5 @@ window.AppState = {
   tab: 'food',
   route: { day: 'DAY 1' },
   saved: new Set(JSON.parse(localStorage.getItem('it_saved') || '[]')),
-  ai: {
-    provider: 'google',
-    model: localStorage.getItem('it_model') || 'gemini-1.5-flash',
-    open: false,
-    loading: false
-  },
   ui: { tagPopupLandmark: null }
 };

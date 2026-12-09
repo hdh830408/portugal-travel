@@ -32,8 +32,6 @@ function init() {
     UI.renderSchedule();
   }, 10);
 
-  if (typeof AIController !== 'undefined') AIController.init();
-
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
     navigator.serviceWorker.getRegistrations().then(regs => {
       regs.forEach(reg => reg.update().catch(() => {}));
@@ -245,8 +243,7 @@ function setupSubscriptions() {
 }
 
 function setupEventListeners() {
-  document.getElementById('btnToggleAI')?.addEventListener('click', () => AIController.toggleAI());
-  document.getElementById('settingsBtn')?.addEventListener('click', () => AIController.toggleSettings());
+  document.getElementById('settingsBtn')?.addEventListener('click', toggleSettings);
 
   document.querySelectorAll('.tab').forEach(el => {
     el.addEventListener('click', () => switchTab(el.dataset.tab));
@@ -260,28 +257,10 @@ function setupEventListeners() {
   document.getElementById('btnFindLocationLandmark')?.addEventListener('click', findMyLocation);
 
   document.getElementById('settingsPanel')?.addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) AIController.toggleSettings();
+    if (e.target === e.currentTarget) toggleSettings();
   });
-  document.getElementById('btnSettingsClose')?.addEventListener('click', () => AIController.toggleSettings());
+  document.getElementById('btnSettingsClose')?.addEventListener('click', toggleSettings);
   document.getElementById('btnResetApp')?.addEventListener('click', resetApp);
-  document.getElementById('btnSaveApiKey')?.addEventListener('click', () => AIController.saveApiKey());
-
-  document.querySelectorAll('.provider-tab').forEach(el => {
-    el.addEventListener('click', () => AIController.switchProvider(el.dataset.provider));
-  });
-
-  document.querySelectorAll('.model-option').forEach(el => {
-    el.addEventListener('click', () => AIController.selectModel(el.dataset.model, el));
-  });
-
-  document.getElementById('btnAIClose')?.addEventListener('click', () => AIController.toggleAI());
-  document.getElementById('aiSend')?.addEventListener('click', () => AIController.sendAI());
-  document.getElementById('aiInput')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') AIController.sendAI();
-  });
-  document.querySelectorAll('.ai-sug').forEach(el => {
-    el.addEventListener('click', () => AIController.askSuggestion(el.dataset.sug));
-  });
 
   document.getElementById('placeModal')?.addEventListener('click', (e) => {
     if (e.target === e.currentTarget) closeModal();
@@ -301,9 +280,20 @@ function setupEventListeners() {
   document.getElementById('btnOpenLandmarkGuide')?.addEventListener('click', openLandmarkGuide);
 }
 
+// ── 설정 패널 열기/닫기 ──
+function toggleSettings() {
+  const panel = document.getElementById('settingsPanel');
+  const btn = document.getElementById('settingsBtn');
+  if (!panel) return;
+
+  const isOpen = panel.classList.contains('open');
+  panel.classList.toggle('open', !isOpen);
+  btn?.classList.toggle('active', !isOpen);
+}
+
 async function resetApp() {
   if (confirm('앱을 초기화하고 최신 데이터를 받아오시겠습니까?\n(저장된 설정과 캐시가 모두 삭제됩니다)')) {
-    ['it_model', 'it_api_key', 'it_gemini_key', 'it_ai_provider', 'it_tuscany_subtab', 'it_siena_subtab'].forEach(k => localStorage.removeItem(k));
+    ['it_tuscany_subtab', 'it_siena_subtab'].forEach(k => localStorage.removeItem(k));
     try {
       if ('serviceWorker' in navigator) {
         const registrations = await navigator.serviceWorker.getRegistrations();

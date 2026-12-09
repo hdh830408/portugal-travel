@@ -36,7 +36,6 @@ function init() {
   }, 10);
 
   // [AI] 컨트롤러 초기화 (UI 및 이벤트 연결)
-  if (typeof AIController !== 'undefined') AIController.init();
 
   // [Store] 상태 구독 설정
   setupSubscriptions();
@@ -260,8 +259,7 @@ function setupSubscriptions() {
 // ── EVENT LISTENERS (정적 요소) ──
 function setupEventListeners() {
   // Header
-  document.getElementById('btnToggleAI')?.addEventListener('click', () => AIController.toggleAI());
-  document.getElementById('settingsBtn')?.addEventListener('click', () => AIController.toggleSettings());
+  document.getElementById('settingsBtn')?.addEventListener('click', toggleSettings);
 
   // Tabs
   document.querySelectorAll('.tab').forEach(el => {
@@ -284,29 +282,10 @@ function setupEventListeners() {
 
   // Settings Panel
   document.getElementById('settingsPanel')?.addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) AIController.toggleSettings();
+    if (e.target === e.currentTarget) toggleSettings();
   });
-  document.getElementById('btnSettingsClose')?.addEventListener('click', () => AIController.toggleSettings());
+  document.getElementById('btnSettingsClose')?.addEventListener('click', toggleSettings);
   document.getElementById('btnResetApp')?.addEventListener('click', resetApp);
-  document.getElementById('btnSaveApiKey')?.addEventListener('click', () => AIController.saveApiKey());
-
-  document.querySelectorAll('.provider-tab').forEach(el => {
-    el.addEventListener('click', () => AIController.switchProvider(el.dataset.provider));
-  });
-
-  document.querySelectorAll('.model-option').forEach(el => {
-    el.addEventListener('click', () => AIController.selectModel(el.dataset.model, el));
-  });
-
-  // AI Panel
-  document.getElementById('btnAIClose')?.addEventListener('click', () => AIController.toggleAI());
-  document.getElementById('aiSend')?.addEventListener('click', () => AIController.sendAI());
-  document.getElementById('aiInput')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') AIController.sendAI();
-  });
-  document.querySelectorAll('.ai-sug').forEach(el => {
-    el.addEventListener('click', () => AIController.askSuggestion(el.dataset.sug));
-  });
 
   // Modals
   document.getElementById('placeModal')?.addEventListener('click', (e) => {
@@ -328,9 +307,19 @@ function setupEventListeners() {
   document.getElementById('btnOpenLandmarkGuide')?.addEventListener('click', openLandmarkGuide);
 }
 
+// ── 설정 패널 열기/닫기 ──
+function toggleSettings() {
+  const panel = document.getElementById('settingsPanel');
+  const btn = document.getElementById('settingsBtn');
+  if (!panel) return;
+
+  const isOpen = panel.classList.contains('open');
+  panel.classList.toggle('open', !isOpen);
+  btn?.classList.toggle('active', !isOpen);
+}
+
 async function resetApp() {
   if (confirm('앱을 초기화하고 최신 데이터를 받아오시겠습니까?\n(저장된 설정과 캐시가 모두 삭제됩니다)')) {
-    ['pt_model'].forEach(k => localStorage.removeItem(k));
     try {
       if ('serviceWorker' in navigator) {
         const registrations = await navigator.serviceWorker.getRegistrations();

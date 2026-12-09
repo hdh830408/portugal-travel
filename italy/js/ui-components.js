@@ -733,16 +733,6 @@ function renderSkeleton(containerId, count = 5) {
   Skeleton.render(containerId, count);
 }
 
-function addAIMessage(text, type) {
-  const container = document.getElementById('aiMessages');
-  if (!container) return null;
-  const el = document.createElement('div');
-  el.className = `msg msg-${type.includes('ai') ? 'ai' : 'user'}${type.includes('loading') ? ' loading' : ''}`;
-  el.textContent = text;
-  container.appendChild(el);
-  return el;
-}
-
 // ── 체크리스트 렌더링 (일정별 자동 그룹화) ──
 function renderChecklist() {
   const container = document.getElementById('checklistContainer');
@@ -867,7 +857,6 @@ const UI = {
   closeTagPopup,
   setupEventDelegation,
   renderSkeleton,
-  addAIMessage,
   editDaySchedule,
   saveDaySchedule,
   editRoute,

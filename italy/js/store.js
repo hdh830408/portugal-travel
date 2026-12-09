@@ -46,11 +46,6 @@ const Store = {
     this.publish('routeChange', day);
   },
 
-  setAIState(key, value) {
-    this.state.ai[key] = value;
-    this.publish('aiChange', { key, value });
-  },
-
   setUIState(key, value) {
     this.state.ui[key] = value;
   }

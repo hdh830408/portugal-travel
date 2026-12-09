@@ -24,7 +24,6 @@
     </div>
     <div class="header-right">
       <a href="index.html" class="settings-btn" style="text-decoration:none;width:auto;padding:0 10px;border-radius:20px;font-size:11px;color:var(--text);" title="메인 홈으로">🏠 홈</a>
-      <button class="ai-badge" id="btnToggleAI">✨ AI Agent</button>
       <button class="settings-btn" id="settingsBtn">⚙️</button>
     </div>
   </div>
@@ -1250,134 +1249,20 @@
       <div id="checklistContainer"></div>
     </div>
   </div>
+</div>
 
 <!-- SETTINGS PANEL -->
 <div class="settings-panel" id="settingsPanel">
   <div class="settings-card" style="max-height:85vh;overflow-y:auto">
-    <div class="settings-title">⚙️ AI 설정</div>
-    
-    <div id="apiStatus"></div>
-
-    <!-- Provider 탭 -->
-    <div class="api-section-title">AI 제공자 선택</div>
-    <div class="provider-tabs">
-      <button class="provider-tab" id="tab-openrouter" data-provider="openrouter">
-        🔀 OpenRouter<br><span style="font-size:9px;font-weight:400">크레딧필요</span>
-      </button>
-      <button class="provider-tab active" id="tab-google" data-provider="google">
-        🆓 Google<br><span style="font-size:9px;font-weight:400">완전무료</span>
-      </button>
-      <button class="provider-tab" id="tab-anthropic" data-provider="anthropic">
-        🤖 Claude<br><span style="font-size:9px;font-weight:400">유료</span>
-      </button>
-    </div>
-
-    <!-- OpenRouter 섹션 -->
-    <div id="section-openrouter" style="display:none">
-      <div class="api-section-title">무료 모델 선택</div>
-      <div class="model-list" id="modelList">
-        <div class="model-option selected" data-model="google/gemini-2.0-flash-lite-preview-02-05:free">
-          <span class="model-option-badge badge-free">🆓 무료</span>
-          <div class="model-option-name">Gemini 2.0 Flash Lite ⭐ 추천</div>
-          <div class="model-option-desc">Google 최신 모델 · 빠르고 똑똑함</div>
-        </div>
-        <div class="model-option" data-model="meta-llama/llama-3.3-70b-instruct:free">
-          <span class="model-option-badge badge-free">🆓 무료</span>
-          <div class="model-option-name">Llama 3.3 70B</div>
-          <div class="model-option-desc">Meta 최신 고성능 모델</div>
-        </div>
-        <div class="model-option" data-model="qwen/qwen-2.5-72b-instruct:free">
-          <span class="model-option-badge badge-free">🆓 무료</span>
-          <div class="model-option-name">Qwen 2.5 72B</div>
-          <div class="model-option-desc">알리바바 최신 · 한국어 잘함</div>
-        </div>
-        <div class="model-option" data-model="openrouter/free">
-          <span class="model-option-badge badge-free" style="background:rgba(167,139,250,.15);color:#a78bfa">🔀 자동</span>
-          <div class="model-option-name">Free Router (자동)</div>
-          <div class="model-option-desc">가용한 무료 모델 자동 선택</div>
-        </div>
-      </div>
-
-      <div class="api-section-title">OPENROUTER API KEY</div>
-      <input class="settings-input" id="apiKeyInput" type="password"
-        placeholder="sk-or-v1-..."
-        autocomplete="off" autocorrect="off" autocapitalize="none">
-      <a class="settings-link" href="https://openrouter.ai/keys" target="_blank">
-        🔗 openrouter.ai/keys 에서 무료 발급 (신용카드 불필요)
-      </a>
-    </div>
-
-    <!-- Google AI Studio 섹션 -->
-    <div id="section-google">
-      <div class="model-list">
-        <div class="model-option selected" data-model="gemini-1.5-flash">
-          <span class="model-option-badge badge-free">🆓 완전무료</span>
-          <div class="model-option-name">Gemini 1.5 Flash ⭐ 추천</div>
-          <div class="model-option-desc">무료 제공량 넉넉함 · 빠르고 안정적</div>
-        </div>
-        <div class="model-option" data-model="gemini-2.0-flash">
-          <span class="model-option-badge" style="background:rgba(234,179,8,.15);color:#eab308">최신형</span>
-          <div class="model-option-name">Gemini 2.0 Flash</div>
-          <div class="model-option-desc">최신 모델 (※계정에 따라 할당량 0 에러 발생할 수 있음)</div>
-        </div>
-      </div>
-      <div class="api-section-title">GOOGLE AI STUDIO API KEY</div>
-      <input class="settings-input" id="apiKeyInputGoogle" type="password"
-        placeholder="AIzaSy..."
-        autocomplete="off" autocorrect="off" autocapitalize="none">
-      <a class="settings-link" href="https://aistudio.google.com/apikey" target="_blank">
-        🔗 aistudio.google.com/apikey 에서 무료 발급 (카드 불필요)
-      </a>
-    </div>
-
-    <!-- Anthropic 섹션 -->
-    <div id="section-anthropic" style="display:none">
-      <div class="model-list">
-        <div class="model-option selected" data-model="claude-sonnet-4-20250514">
-          <span class="model-option-badge badge-paid">💳 유료</span>
-          <div class="model-option-name">Claude Sonnet 4</div>
-          <div class="model-option-desc">가장 균형잡힌 성능 · 한국어 최고 품질</div>
-        </div>
-        <div class="model-option" data-model="claude-haiku-4-5-20251001">
-          <span class="model-option-badge badge-paid">💳 유료 (저렴)</span>
-          <div class="model-option-name">Claude Haiku 4.5</div>
-          <div class="model-option-desc">빠르고 저렴 · 간단한 추천에 적합</div>
-        </div>
-      </div>
-      <div class="api-section-title">ANTHROPIC API KEY</div>
-      <input class="settings-input" id="apiKeyInputAnthropic" type="password"
-        placeholder="sk-ant-api03-..."
-        autocomplete="off" autocorrect="off" autocapitalize="none">
-      <a class="settings-link" href="https://console.anthropic.com" target="_blank">
-        🔗 console.anthropic.com 에서 발급
-      </a>
+    <div class="settings-title">⚙️ 설정</div>
+    <div style="font-size:12px;color:var(--muted);line-height:1.7;margin:4px 0 14px;">
+      <b style="color:var(--text);">전체 초기화</b>를 누르면 저장한 장소, 내가 추가한 장소, 수정한 동선, 방문 체크가 모두 지워지고 최신 데이터를 다시 받아옵니다.
     </div>
 
     <div class="settings-actions">
       <button class="btn-cancel" id="btnSettingsClose">닫기</button>
       <button class="btn-clear" id="btnResetApp">전체 초기화</button>
-      <button class="btn-save" id="btnSaveApiKey">저장</button>
     </div>
-  </div>
-</div>
-
-<!-- AI PANEL -->
-<div class="ai-panel" id="aiPanel">
-  <div class="ai-panel-header">
-    <span class="ai-panel-title">✨ 포르투갈 여행 AI</span>
-    <button class="ai-close" id="btnAIClose">×</button>
-  </div>
-  <div class="ai-suggestions">
-    <div class="ai-sug" data-sug="오늘 저녁 해산물 추천해줘">🦐 해산물 추천</div>
-    <div class="ai-sug" data-sug="가성비 좋은 맛집 알려줘">💰 가성비 맛집</div>
-    <div class="ai-sug" data-sug="리스본 브런치 어디가 좋아?">☕ 브런치 추천</div>
-  </div>
-  <div class="ai-messages" id="aiMessages">
-    <div class="msg msg-ai">안녕하세요! 포르투갈 여행 도우미예요 🇵🇹<br>맛집, 일정, 꿀팁 뭐든 물어보세요!</div>
-  </div>
-  <div class="ai-input-row">
-    <input class="ai-input" id="aiInput" placeholder="여행에 대해 뭐든 물어보세요...">
-    <button class="ai-send" id="aiSend">전송</button>
   </div>
 </div>
 
@@ -1507,8 +1392,6 @@
     <script src="js/place-card.js"></script>
     <script src="js/modal.js"></script>
     <script src="js/ui-components.js?v=37"></script>
-    <script src="js/ai-service.js"></script>
-    <script src="js/ai-controller.js"></script>
     <script src="js/app.js?v=37"></script>
 </body>
 </html>

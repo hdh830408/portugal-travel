@@ -10,11 +10,5 @@ window.AppState = {
   tab: 'food',
   route: { day: 'DAY 2' },
   saved: new Set(JSON.parse(localStorage.getItem('pt_saved') || '[]')),
-  ai: { 
-    provider: 'openrouter', 
-    model: localStorage.getItem('pt_model') || 'google/gemini-2.0-flash-lite-preview-02-05:free', 
-    open: false, 
-    loading: false 
-  },
   ui: { tagPopupLandmark: null }
 };
