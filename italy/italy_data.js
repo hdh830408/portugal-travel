@@ -1274,6 +1274,7 @@ const ROUTES = {
   "DAY 1": {
     title: "🇮🇹 밀라노 1일차 완전 정복 (위→아래 종단 코스)",
     subtitle: "중앙역·포르타 누오바(신도심) → 가리발디 → 스포르체스코 성 → 최후의 만찬 → 두오모 → 4대 명품거리 · 야경",
+    image: "images/milano_day1.jpg",
     sections: [
       {
         icon: "🌅",
