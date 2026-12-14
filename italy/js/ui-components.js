@@ -164,7 +164,13 @@ function getScheduleDataForDay(d) {
 
 function renderScheduleBodyHtml(d) {
   const scheduleData = getScheduleDataForDay(d);
+  const dayImages = [].concat((typeof ROUTES !== 'undefined' && ROUTES[d.day]?.image) || []);
+  const imagesHtml = dayImages.map(src => `
+    <a href="${src}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:block;margin-bottom:12px;">
+      <img src="${src}" alt="${esc(d.day)} 일러스트" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--border);display:block;">
+    </a>`).join('');
   return `
+    ${imagesHtml}
     <div class="schedule-list-container">
       ${scheduleData.map(s => `
         <div class="schedule-item">
