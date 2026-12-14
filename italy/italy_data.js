@@ -8,17 +8,17 @@ const APP_CONFIG = {
   countryKo: "이탈리아",
   flag: "🇮🇹",
   title: "Italy 2027",
-  dates: "May 23–27, 2027 ~",
-  duration: "일정 구축 중 (DAY 1~5 밀라노·돌로미티·베네치아)",
+  dates: "May 23–28, 2027 ~",
+  duration: "일정 구축 중 (DAY 1~6 밀라노·돌로미티·베네치아·토스카나)",
   year: 2027,
   tripStart: "2027-05-23",
-  tripEnd: "2027-05-27",
-  totalDays: 5,
+  tripEnd: "2027-05-28",
+  totalDays: 6,
   currency: "€",
   currencyName: "EUR",
   themeColor: "#1a0a00",
   accentColor: "#e8a84a",
-  aiContext: "2027년 5월 23일부터 시작하는 이탈리아 여행 (DAY 1 밀라노, DAY 2~4 돌로미티, DAY 4 저녁~DAY 5 오전 베네치아 반영)"
+  aiContext: "2027년 5월 23일부터 시작하는 이탈리아 여행 (DAY 1 밀라노, DAY 2~4 돌로미티, DAY 4 저녁~DAY 5 오전 베네치아, DAY 5 오후 산지미냐노, DAY 6 시에나 반영)"
 };
 
 const TYPE_LABELS = {
@@ -837,193 +837,270 @@ const PLACES = [
 
   // ── 토스카나 (산지미냐노 당일 코스) ──
   {
+    name: "베네치아 메스트레 렌터카 픽업",
+    searchName: "Venezia Mestre",
+    rating: "렌터카 남하 출발",
+    price: "렌터카",
+    hours: "12:00 픽업 (블로그 기준)",
+    type: "transport",
+    address: "Mestre, Venezia",
+    description: "A13 → A1 고속도로로 볼로냐·피렌체 방면 → 피렌체–시에나 고속화도로로 산지미냐노까지 약 3시간 40분(추정). 픽업 장소(공항·메스트레·로마 광장)에 따라 출발 시각 조정",
+    days: ["DAY 5"]
+  },
+  {
+    name: "고속도로 휴게소 점심",
+    searchName: "Autogrill A1",
+    rating: "20분 간단 식사",
+    price: "€",
+    hours: "13:30 (20분)",
+    type: "budget",
+    address: "A1 고속도로 휴게소",
+    description: "산지미냐노 도착이 16시로 늦고 17:30 마감 장소부터 봐야 해서 점심은 이동 중 휴게소에서 20분 안에 해결",
+    days: ["DAY 5"]
+  },
+  {
+    name: "산조반니문 (Porta San Giovanni)",
+    searchName: "Porta San Giovanni San Gimignano",
+    rating: "13세기 성문",
+    price: "무료",
+    hours: "16:10 입성",
+    type: "landmark",
+    address: "Via San Giovanni, San Gimignano",
+    description: "13세기 후반 구시가 성벽의 대표 출입구. 성문을 지나면 14세기 중세 골목과 탑들이 바로 펼쳐짐",
+    days: ["DAY 5"]
+  },
+  {
+    name: "SanGimignano1300 (미니어처)",
+    searchName: "SanGimignano1300",
+    rating: "중세 미니어처",
+    price: "현장 확인",
+    hours: "16:55 (17:30 마감 · 17:15 전 입장)",
+    type: "landmark",
+    address: "San Gimignano 구시가",
+    description: "1300년대 산지미냐노 전체 풍경을 미니어처로 재현. 막 걸어 본 골목과 탑들을 한눈에 정리",
+    days: ["DAY 5"]
+  },
+  {
     name: "돈돌리 젤라토 (Gelateria Dondoli)",
     searchName: "Gelateria Dondoli San Gimignano",
     rating: "월드컵 우승",
     price: "€",
-    hours: "오후 방문 추천",
+    hours: "16:25 방문 (17:30 마감)",
     type: "dessert",
     address: "Piazza della Cisterna, San Gimignano",
-    description: "세르조 돈돌리의 세계 유명 젤라토. 크레마 디 산타 피나(사프란·바닐라), 베르나차(화이트와인), 샴펠모 추천",
-    days: ["토스카나"]
+    description: "월드 젤라토 챔피언십(2006~2009) 우승 가게. 크레마 디 산타 피나(사프란·견과류), 참펠모(자몽·스파클링 와인), 피스타치오·초콜릿 추천. 17:30 마감이라 도착하자마자 먼저",
+    days: ["DAY 5"]
   },
   {
     name: "Coop 슈퍼 (산지미냐노)",
     searchName: "Coop Via Baccanella 37 San Gimignano",
     rating: "장보기",
     price: "€",
-    hours: "시에나 출발 전",
+    hours: "19:00 장보기 → 19:15 시에나 출발",
     type: "budget",
     address: "Via Baccanella 37, San Gimignano",
-    description: "마을 가까이에 위치해 자동차 여행자가 시에나 방면 출발 전 물과 과일을 사기 좋은 슈퍼마켓",
-    days: ["토스카나"]
+    description: "주차장 가는 길에 물·과일·간식과 화이트 와인 베르나차(Vernaccia)를 챙겨 숙소 아침·다음 날 간식 해결. 마트 마감 시간은 사전 확인",
+    days: ["DAY 5"]
   },
   {
     name: "P2 주차장 (Parcheggio 2 Montemaggio)",
     searchName: "Parcheggio 2 Montemaggio San Gimignano",
     rating: "성벽 앞 주차",
-    price: "1h €3 / 최대 €15",
-    hours: "오전 일찍 추천",
+    price: "2시간 €2.50 · 이후 1시간 €2",
+    hours: "16:00 주차 (약 3시간 반)",
     type: "transport",
     address: "Piazzale Martiri di Montemaggio, 53037 San Gimignano SI",
-    description: "성벽 바로 앞 유료 주차장. 야간(20:00~08:00) 최대 €5, 2일차 €13, 3일차 €10",
-    days: ["토스카나"]
+    description: "성벽 바로 앞(몬테마조 광장) 유료 주차장 · 예약 불필요. 캐리어가 보이지 않게 트렁크 커버를 닫고 귀중품은 휴대",
+    days: ["DAY 5"]
   },
   {
     name: "치스테르나 광장 (산지미냐노)",
     searchName: "Piazza della Cisterna San Gimignano",
     rating: "13세기 우물",
     price: "무료",
-    hours: "24시간 개방",
+    hours: "16:25 방문",
     type: "square",
     address: "Piazza della Cisterna, San Gimignano",
     description: "1287년 지하 수조·1346년 8각형 대리석 우물이 있는 삼각형 중심 광장. 젤라토 들고 우물 앞 휴식 추천",
-    days: ["토스카나"]
+    days: ["DAY 5"]
   },
   {
     name: "산지미냐노 두오모 성당",
     searchName: "Collegiata di Santa Maria Assunta San Gimignano",
     rating: "프레스코 명소",
     price: "€5 (현장 구입)",
-    hours: "평일 10:00~19:30 / 일 12:30~",
+    hours: "17:30 입장 (하절기 19:30 마감 · 일 12:30 개관)",
     type: "church",
     address: "Piazza del Duomo, San Gimignano",
     description: "14세기 시에나 화파 구약·신약 벽화 연작과 도메니코 기를란다요의 산타 피나 예배당이 있는 핵심 성당(약 1시간)",
-    days: ["토스카나"]
+    days: ["DAY 5"]
   },
   {
     name: "토레 그로사 (Torre Grossa)",
     searchName: "Torre Grossa San Gimignano",
-    rating: "54m 최고 탑",
+    rating: "선택 (일정 제외)",
     price: "유료(현장 확인)",
-    hours: "두오모 관람 후",
+    hours: "이번 일정 제외 · 시간 여유 시 선택",
     type: "viewpoint",
     address: "Piazza del Duomo 2, San Gimignano",
     description: "1311년 완공, 현존 14개 탑 중 가장 높은 54m이자 유일하게 꼭대기까지 오를 수 있는 탑",
-    days: ["토스카나"]
+    days: ["DAY 5"]
   },
   {
     name: "로카 요새 (Rocca di Montestaffoli)",
     searchName: "Rocca di Montestaffoli San Gimignano",
     rating: "숨은 하이라이트",
     price: "무료",
-    hours: "상시 개방",
+    hours: "18:30 해 질 녘 전망",
     type: "viewpoint",
     address: "Via della Rocca 6, San Gimignano",
     description: "등나무 꽃 돌벽 포토스팟과 올리브 숲 위로 솟은 탑들의 스카이라인을 무료로 감상하는 뷰포인트",
-    days: ["토스카나"]
+    days: ["DAY 5"]
   },
   {
     name: "산지미냐노 파노라마 뷰포인트",
-    searchName: "Panorama su San Gimignano",
+    searchName: "Punto Panoramico San Gimignano",
     rating: "전경 뷰",
     price: "무료",
-    hours: "출발 전 선택",
+    hours: "18:30 로카 요새와 함께",
     type: "viewpoint",
     address: "San Gimignano, Toscana",
-    description: "중세의 맨해튼 산지미냐노 마을 전체와 탑 스카이라인을 한 장에 담는 외곽 전망 포인트",
-    days: ["토스카나"]
+    description: "푼토 파노라미코. 로카 요새에 이어 탁 트인 전망에서 해 질 녘 탑 스카이라인 마지막 사진",
+    days: ["DAY 5"]
   },
 
   // ── 시에나 (전체 코스 & 대성당) ──
+  {
+    name: "아파트호텔 앙헬 (ApartHotel Anghel)",
+    searchName: "ApartHotel Anghel Siena",
+    rating: "1박 숙소",
+    price: "숙소 (예약 완료)",
+    hours: "20:10 체크인",
+    type: "square",
+    address: "Siena",
+    description: "시에나 1박 숙소(예약 완료). 도착이 20시 넘어 늦으니 예상 체크인 시각을 미리 알리고, 짐만 두고 바로 야경 산책",
+    days: ["DAY 5"]
+  },
+  {
+    name: "시에나 야경 저녁식사 (캄포 광장 주변)",
+    searchName: "Piazza del Campo restaurants Siena",
+    rating: "야경 & 저녁",
+    price: "€€",
+    hours: "21:00 저녁",
+    type: "restaurant",
+    address: "Piazza del Campo 주변, Siena",
+    description: "Santa Caterina 주차장 → 에스컬레이터로 구시가 진입 후 조명 켜진 대성당·캄포 광장을 걷고 광장 주변에서 늦은 저녁. 주방 마감 시간 미리 확인",
+    days: ["DAY 5"]
+  },
+  {
+    name: "캄포 광장 주변 늦은 점심",
+    searchName: "Piazza del Campo lunch Siena",
+    rating: "늦은 점심",
+    price: "€€",
+    hours: "14:00 점심",
+    type: "restaurant",
+    address: "Piazza del Campo 주변, Siena",
+    description: "푸블리코 궁전 관람 후 캄포 광장 주변에서 늦은 점심 → Santa Caterina 주차장 복귀 후 다음 목적지로 출발. 11시대 간식 챙기기 추천",
+    days: ["DAY 6"]
+  },
   {
     name: "캄포 광장 (Piazza del Campo)",
     searchName: "Piazza del Campo Siena",
     rating: "시에나의 중심",
     price: "무료",
-    hours: "24시간 개방",
+    hours: "DAY 5 21:00 야경 / DAY 6 11:45",
     type: "square",
     address: "Piazza del Campo, Siena",
     description: "시에나 여행 코스의 상징이자 중심지. 가이아 분수, 푸블리코 궁전, 만자의 탑이 모여 있는 부채꼴 광장",
-    days: ["시에나"]
+    days: ["DAY 5", "DAY 6"]
   },
   {
     name: "푸블리코 궁전 & 만자의 탑 (Torre del Mangia)",
     searchName: "Torre del Mangia Palazzo Pubblico Siena",
-    rating: "10:00 입장 추천",
+    rating: "시간 지정 입장",
     price: "박물관 €6 / 탑 €10 / 통합 €15",
-    hours: "10:00~18:00 (11~2월 마지막 15:15)",
+    hours: "12:15 탑 회차 → 13:00 박물관",
     type: "viewpoint",
     address: "Piazza del Campo 1, Siena",
     description: "13세기 고딕 시청사(로렌체티 〈선정과 악정의 우의〉·마르티니 〈마에스타〉)와 이탈리아에서 두 번째로 높은 전망 탑",
-    days: ["시에나"]
+    days: ["DAY 6"]
   },
   {
     name: "산 도메니코 성당 (Basilica di San Domenico)",
     searchName: "Basilica di San Domenico Siena",
     rating: "입장 무료",
     price: "무료",
-    hours: "주간 개방",
+    hours: "08:30 (약 40분)",
     type: "church",
     address: "Piazza San Domenico 1, Siena",
     description: "성녀 카테리나의 일생이 그려진 작품과 스테인드글라스가 볼거리이며, 언덕 위에서 시에나 마을 전경을 조망 가능",
-    days: ["시에나"]
+    days: ["DAY 6"]
   },
   {
     name: "Parking Santa Caterina (시에나)",
     searchName: "Parking Santa Caterina Siena",
     rating: "ZTL 밖 주차",
-    price: "유료",
-    hours: "에스컬레이터 도보 연계",
+    price: "유료 · 예약 불필요",
+    hours: "DAY 5 21:00 / DAY 6 08:00 주차",
     type: "transport",
     address: "Via Esterna di Fontebranda, 53100 Siena SI",
     description: "ZTL 구역 진입 전 외곽 주차장. 엘리베이터로 지상 이동 후 Via Fontebranda 95 에스컬레이터로 시에나 대성당까지 올라감",
-    days: ["시에나"]
+    days: ["DAY 5", "DAY 6"]
   },
   {
     name: "시에나 대성당 (Duomo di Siena)",
     searchName: "Duomo di Siena Piazza del Duomo 8",
     rating: "OPA SI PASS",
     price: "€14 (패스)",
-    hours: "4~10월 10:00~18:00 / 11~3월 10:30~17:30",
+    hours: "09:15 입장 (약 1시간)",
     type: "church",
     address: "Piazza del Duomo 7-8, Siena",
     description: "흑백 대리석 줄무늬 기둥, 56개 바닥 모자이크(지혜의 산·시빌라 10인), 피사노 설교단, 미켈란젤로·베르니니·도나텔로 걸작이 모인 대성당",
-    days: ["시에나"]
+    days: ["DAY 6"]
   },
   {
     name: "피콜로미니 도서관 (Libreria Piccolomini)",
     searchName: "Libreria Piccolomini Duomo di Siena",
     rating: "핀투리키오 10화",
     price: "OPA SI PASS 포함",
-    hours: "대성당 운영시간과 동일",
+    hours: "09:15 대성당과 함께",
     type: "landmark",
     address: "Piazza del Duomo 8, Siena",
     description: "핀투리키오의 피우스 2세 일대기 10화 프레스코, 그로테스크 천장, 고대 삼미신 조각과 채색 필사본 성가집이 보존된 공간",
-    days: ["시에나"]
+    days: ["DAY 6"]
   },
   {
     name: "두오모 오페라 박물관 · 파차토네 전망대",
     searchName: "Museo dell Opera del Duomo Siena",
     rating: "두초 마에스타·전망",
     price: "OPA SI PASS 포함",
-    hours: "대성당 운영시간 참고 (마감 30분 전 입장)",
+    hours: "10:45 (약 1시간)",
     type: "viewpoint",
     address: "Piazza del Duomo 8, Siena",
-    description: "두치오 〈마에스타〉(1308-1311), 도나텔로 〈헤롯의 잔치〉, 조반니 피사노 원본 조각상 소장 및 Facciatone 파노라마 전망대",
-    days: ["시에나"]
+    description: "두치오 〈마에스타〉(1308-1311) 원본, 조반니 피사노 파사드 원본 조각상, 원본 스테인드글라스 장미창 소장 및 미완성 신대성당 벽 위 Facciatone 파노라마 전망대",
+    days: ["DAY 6"]
   },
   {
     name: "성 요한 세례당 (Battistero di San Giovanni)",
     searchName: "Battistero di San Giovanni Siena",
     rating: "청동 세례반·프레스코",
     price: "OPA SI PASS 포함",
-    hours: "대성당 운영시간 참고 (마감 30분 전 입장)",
+    hours: "선택 · 시간 여유 시 (OPA SI PASS)",
     type: "church",
     address: "Piazza San Giovanni, Siena",
     description: "대성당 뒤편 외부 계단 아래 세례당. 야코포 델라 퀘르차 설계·도나텔로·기베르티 청동 부조의 세례반(1417~1431)과 베키에타의 〈사도신경〉 천장 프레스코",
-    days: ["시에나"]
+    days: ["DAY 6"]
   },
   {
     name: "시에나 대성당 크립타 (Cripta del Duomo)",
     searchName: "Cripta del Duomo di Siena",
     rating: "13세기 지하 벽화",
     price: "OPA SI PASS 포함",
-    hours: "대성당 운영시간 참고 (마감 30분 전 입장)",
+    hours: "10:15 (약 30분)",
     type: "church",
     address: "Via dei Fusari, Siena",
     description: "약 700년 봉인됐다 1999년 재발견·2003년 공개된 지하 공간. 1270~1280년대 시에나 화가들의 수태고지·예수 탄생·십자가에서 내리심 프레스코가 선명한 색으로 남아 있음",
-    days: ["시에나"]
+    days: ["DAY 6"]
   }
 ];
 
@@ -1140,14 +1217,52 @@ const ITINERARY = [
       { time: "10:20", activity: "🎟️ 산마르코 광장 · 종탑(리프트 360도 전망) · 대성당(황금 모자이크) & 11시 정각 시계탑 타종" },
       { time: "11:30", activity: "🏛️ 두칼레 궁전(내부 생략, 분홍 대리석 외관) & 해안 산책로 따라 📸 탄식의 다리" },
       { time: "12:00", activity: "🚤 1번 바포레토 대운하 횡단 → ⛪ 살루테 성당(무료) → 도보 5~7분 🌅 아카데미아 다리 엽서 뷰" },
-      { time: "13:00", activity: "🍽️ 아카데미아 인근 점심식사 → 🚤 아카데미아 선착장에서 2번 바포레토 탑승 → 산타루치아역(Ferrovia) 복귀" }
+      { time: "13:00", activity: "🍽️ 아카데미아 인근 점심식사 → 🚤 아카데미아 선착장에서 2번 바포레토 탑승 → 산타루치아역(Ferrovia) 복귀" },
+      { time: "12:00", activity: "🚗 베네치아 메스트레 렌터카 픽업 & 남하 출발 (A13→A1, 약 3시간 40분) ⚠️ 블로그 기준 시각 — 오전 베네치아 일정(13:00 점심)과 겹치므로 출발 시각 조정 필요" },
+      { time: "13:30", activity: "🥪 고속도로 휴게소 점심 (20분 간단히)" },
+      { time: "16:00", activity: "🅿️ 산지미냐노 P2 주차장 → 몬테마조 광장 (2시간 €2.50, 이후 시간당 €2)" },
+      { time: "16:10", activity: "🏰 산조반니문 입성 & 중세 골목 산책" },
+      { time: "16:25", activity: "⛲ 치스테르나 광장 · 🍨 돈돌리 젤라또 (17:30 마감 → 가장 먼저!)" },
+      { time: "16:55", activity: "🏘️ SanGimignano1300 미니어처 (17:30 마감 · 17:15 전 입장)" },
+      { time: "17:30", activity: "🎟️ 산지미냐노 두오모(Collegiata) — 14세기 프레스코 · €5 · 약 1시간" },
+      { time: "18:30", activity: "🌇 로카 요새 & 푼토 파노라미코 (무료 · 해 질 녘 스카이라인)" },
+      { time: "19:00", activity: "🛒 Coop 장보기 (물·간식·베르나차 와인) → 19:15 시에나 출발" },
+      { time: "20:10", activity: "🏨 시에나 아파트호텔 앙헬 체크인 (차로 45~50분 · 늦은 체크인 사전 연락)" },
+      { time: "21:00", activity: "🌙 Santa Caterina 주차 → 에스컬레이터 → 캄포 광장·대성당 야경 & 저녁식사" }
     ],
     tips: [
       "🎟️ 예약 필수 3곳: 산마르코 대성당 · 산마르코 종탑 · 콘타리니 델 보볼로 궁전은 반드시 시간대별 사전 예매 필요!",
       "⏱️ 선택과 집중: 오전 반나절 압축 일정이므로 아르세날레, 산 조르조 마조레 성당, 페기 구겐하임, 아카데미아 미술관 내부 관람은 과감히 생략하세요.",
-      "🚤 바포레토 24시간권: 전날 밤(20:30) 개시했다면 13시 복귀까지 추가 비용 없이 무제한 탑승 가능합니다."
+      "🚤 바포레토 24시간권: 전날 밤(20:30) 개시했다면 13시 복귀까지 추가 비용 없이 무제한 탑승 가능합니다.",
+      "⚠️ 오후 토스카나 출발 시각: 블로그는 12:00 메스트레 출발 기준입니다. 13:00 점심 후 출발하면 산지미냐노 도착이 17:30 전후라 돈돌리·SanGimignano1300(17:30 마감)을 놓칠 수 있어요.",
+      "🍨 산지미냐노: 17:30에 닫는 돈돌리 젤라또·SanGimignano1300부터. 두오모는 하절기 19:30, 11~3월 17:00 마감 · 일요일 12:30 개관. 토레 그로사는 시간상 제외.",
+      "🚫 시에나 ZTL: 내비 목적지는 항상 Parcheggio Santa Caterina — 구시가 안쪽 진입 시 카메라 단속 과태료."
     ],
-    transport: "🚶 본섬 도보 압축 투어 + 🚤 바포레토 (1번 살루테 횡단 · 2번 아카데미아→산타루치아 복귀)"
+    transport: "🚶 베네치아 도보 + 🚤 바포레토 → 🚗 렌터카 (메스트레 → A13·A1 → 산지미냐노 → 시에나 45~50분)"
+  },
+  {
+    day: "DAY 6",
+    date: "5/28 (금)",
+    title: "🏰 시에나 — 산 도메니코 · 대성당 구역 · 캄포 광장 · 만자의 탑 · 푸블리코 궁전",
+    schedule: [
+      { time: "08:00", activity: "🧳 체크아웃 → Parcheggio Santa Caterina 주차 (ZTL 외곽 · 짐은 트렁크에)" },
+      { time: "08:30", activity: "⛪ 산 도메니코 성당 (무료 · 카테리나 성유물·스테인드글라스 · 언덕 위 전망)" },
+      { time: "09:15", activity: "🎫 시에나 대성당 + 피콜로미니 도서관 (OPA SI PASS 바우처 교환 후 입장 · 약 1시간)" },
+      { time: "10:15", activity: "🎫 두오모 지하묘지 Cripta (700년 봉인됐던 13세기 프레스코 · 약 30분)" },
+      { time: "10:45", activity: "🎫 오페라 박물관 (두치오 〈마에스타〉) & Facciatone 전망대 (약 1시간)" },
+      { time: "11:45", activity: "⛲ 캄포 광장 & 가이아 분수 — 도착 즉시 만자의 탑 12:15 회차 확보" },
+      { time: "12:15", activity: "🎟️ 만자의 탑 (€10 · 계단 약 400개 · 시간 지정 입장)" },
+      { time: "13:00", activity: "🎟️ 푸블리코 궁전 박물관 (€6 · 탑 통합 €15 · 로렌체티·마르티니 벽화)" },
+      { time: "14:00", activity: "🍝 캄포 광장 주변 늦은 점심 → Santa Caterina 주차장 복귀 & 다음 목적지 출발" }
+    ],
+    tips: [
+      "🎫 OPA SI PASS(연속 3일): 대성당·피콜로미니 도서관·지하묘지·오페라 박물관·Facciatone·세례당·산 베르나르디노 오라토리오. 온라인 바우처는 Piazza del Duomo 7 매표소에서 실물 교환.",
+      "🎟️ 만자의 탑은 회차별 인원 제한(약 45분 간격) — 탑 €10 · 박물관 €6 · 통합 €15. 시간을 미리 잡아 두세요.",
+      "🧭 내리막 동선: 가장 높은 산 도메니코 → 대성당 구역 → 캄포 광장 → 만자의 탑 순서로 오르막 부담 최소화.",
+      "👗 대성당은 어깨·무릎 가리는 복장 필수, 일요일 오전은 미사로 입장 제한 가능 · 폐장 30분 전 입장 마감.",
+      "🧳 짐은 트렁크 커버를 닫고 귀중품은 휴대. 점심이 늦으니 11시대 간식 챙기기."
+    ],
+    transport: "🚶 시에나 구시가 도보 (Santa Caterina 주차장 ↔ 에스컬레이터) → 🚗 다음 목적지"
   }
 ];
 
@@ -1319,9 +1434,9 @@ const ROUTES = {
     ]
   },
   "DAY 5": {
-    title: "🛶 베네치아 본섬 오전 압축 투어 (08:30~13:00)",
-    subtitle: "산타루치아역 → 리알토 → 콘타리니 델 보볼로 → 산마르코 → 살루테 · 아카데미아 다리 → 복귀",
-    image: "images/venice_day4-5.jpg",
+    title: "🛶 베네치아 오전 압축 투어 → 🏰 산지미냐노 → 시에나 1박",
+    subtitle: "산타루치아역 → 리알토 → 보볼로 → 산마르코 → 살루테 · 아카데미아 → 렌터카 남하 → 산지미냐노 → 시에나 야경",
+    image: ["images/venice_day4-5.jpg", "images/tuscany_day5-6.jpg"],
     sections: [
       {
         icon: "🌅",
@@ -1343,12 +1458,70 @@ const ROUTES = {
         time: "12:00~13:30+",
         places: ["산타 마리아 델라 살루테 성당", "아카데미아 다리", "아카데미아 인근 점심", "아카데미아 선착장", "베네치아 산타루치아역"],
         highlights: ["산타 마리아 델라 살루테 성당", "아카데미아 다리"]
+      },
+      {
+        icon: "🚗",
+        title: "렌터카 남하: 메스트레 → 산지미냐노 (⚠️ 블로그 기준 12:00 출발)",
+        time: "12:00~16:00",
+        places: ["베네치아 메스트레 렌터카 픽업", "고속도로 휴게소 점심", "P2 주차장 (Parcheggio 2 Montemaggio)"],
+        highlights: ["P2 주차장 (Parcheggio 2 Montemaggio)"]
+      },
+      {
+        icon: "🏰",
+        title: "산지미냐노: 17:30 마감 장소부터 → 두오모 → 해 질 녘 전망",
+        time: "16:10~19:15",
+        places: ["산조반니문 (Porta San Giovanni)", "치스테르나 광장 (산지미냐노)", "돈돌리 젤라토 (Gelateria Dondoli)", "SanGimignano1300 (미니어처)", "산지미냐노 두오모 성당", "로카 요새 (Rocca di Montestaffoli)", "산지미냐노 파노라마 뷰포인트", "Coop 슈퍼 (산지미냐노)"],
+        highlights: ["돈돌리 젤라토 (Gelateria Dondoli)", "산지미냐노 두오모 성당", "로카 요새 (Rocca di Montestaffoli)"]
+      },
+      {
+        icon: "🌙",
+        title: "시에나 도착: 체크인 & 캄포 광장 야경",
+        time: "20:10~",
+        places: ["아파트호텔 앙헬 (ApartHotel Anghel)", "Parking Santa Caterina (시에나)", "캄포 광장 (Piazza del Campo)", "시에나 야경 저녁식사 (캄포 광장 주변)"],
+        highlights: ["캄포 광장 (Piazza del Campo)"]
       }
     ],
     tips: [
       "🎟️ 사전예약 필수 3곳: 산마르코 대성당 · 산마르코 종탑 · 콘타리니 델 보볼로 궁전",
       "두칼레 궁전은 외관만 관람하고, 아르세날레·구겐하임·아카데미아 미술관 내부 등은 생략해야 13시까지 여유 있게 완료",
-      "ACTV 24시간권으로 전날 밤 + 다음 날 낮 바포레토(1번·2번) 무제한 이용"
+      "ACTV 24시간권으로 전날 밤 + 다음 날 낮 바포레토(1번·2번) 무제한 이용",
+      "⚠️ 토스카나 블로그는 12:00 메스트레 출발 기준 — 베네치아 13:00 점심과 겹치므로 둘 중 하나를 조정하세요 (늦게 출발하면 17:30 마감 장소를 놓칠 수 있음)",
+      "산지미냐노는 돈돌리·SanGimignano1300(17:30 마감)부터, 토레 그로사는 시간상 제외",
+      "시에나 ZTL 주의: 내비 목적지는 Parcheggio Santa Caterina, 숙소 오갈 때도 구시가 안쪽 진입 금지"
+    ]
+  },
+  "DAY 6": {
+    title: "🏰 시에나 오전 핵심 투어 — 산 도메니코 → 대성당 구역 → 캄포 광장 → 만자의 탑",
+    subtitle: "가장 높은 산 도메니코에서 시작해 캄포 광장으로 내려오는 내리막 동선 (08:00~14:00)",
+    image: "images/tuscany_day5-6.jpg",
+    sections: [
+      {
+        icon: "⛪",
+        title: "주차 & 언덕 위 산 도메니코",
+        time: "08:00~09:15",
+        places: ["Parking Santa Caterina (시에나)", "산 도메니코 성당 (Basilica di San Domenico)"],
+        highlights: ["산 도메니코 성당 (Basilica di San Domenico)"]
+      },
+      {
+        icon: "🎫",
+        title: "대성당 구역 (OPA SI PASS)",
+        time: "09:15~11:45",
+        places: ["시에나 대성당 (Duomo di Siena)", "피콜로미니 도서관 (Libreria Piccolomini)", "시에나 대성당 크립타 (Cripta del Duomo)", "두오모 오페라 박물관 · 파차토네 전망대"],
+        highlights: ["시에나 대성당 (Duomo di Siena)", "두오모 오페라 박물관 · 파차토네 전망대"]
+      },
+      {
+        icon: "🗼",
+        title: "캄포 광장 · 만자의 탑 · 푸블리코 궁전 → 점심 & 출발",
+        time: "11:45~14:00+",
+        places: ["캄포 광장 (Piazza del Campo)", "푸블리코 궁전 & 만자의 탑 (Torre del Mangia)", "캄포 광장 주변 늦은 점심", "Parking Santa Caterina (시에나)"],
+        highlights: ["캄포 광장 (Piazza del Campo)", "푸블리코 궁전 & 만자의 탑 (Torre del Mangia)"]
+      }
+    ],
+    tips: [
+      "OPA SI PASS 바우처는 Piazza del Duomo 7 매표소에서 실물 교환 후 대성당 입장",
+      "캄포 광장 도착 즉시 만자의 탑 12:15 회차 확보 (회차별 인원 제한)",
+      "시간이 남으면 성 요한 세례당(OPA SI PASS 포함)도 추가 방문",
+      "대성당 지붕 투어 '천국의 문(Porta del Cielo)'은 통합권과 별도인 경우가 많음"
     ]
   }
 };
@@ -1369,8 +1542,11 @@ const NEARBY_LANDMARKS = {
   "Pizzeria Edelweiss (미주리나 호수)": ["미주리나 호수", "트레치메 디 라바레도 (아우론조 산장)", "코르티나 담페초"],
   "산마르코 광장 인근 해산물 저녁": ["산마르코 광장 (베네치아)", "리알토 다리", "산마르코 대성당", "두칼레 궁전 (외관) & 탄식의 다리"],
   "아카데미아 인근 점심": ["아카데미아 다리", "산타 마리아 델라 살루테 성당", "아카데미아 선착장"],
-  "돈돌리 젤라토 (Gelateria Dondoli)": ["치스테르나 광장 (산지미냐노)", "산지미냐노 두오모 성당", "토레 그로사 (Torre Grossa)", "로카 요새 (Rocca di Montestaffoli)"],
-  "Coop 슈퍼 (산지미냐노)": ["P2 주차장 (Parcheggio 2 Montemaggio)", "산지미냐노 파노라마 뷰포인트"]
+  "돈돌리 젤라토 (Gelateria Dondoli)": ["치스테르나 광장 (산지미냐노)", "산조반니문 (Porta San Giovanni)", "SanGimignano1300 (미니어처)", "산지미냐노 두오모 성당", "토레 그로사 (Torre Grossa)"],
+  "Coop 슈퍼 (산지미냐노)": ["P2 주차장 (Parcheggio 2 Montemaggio)", "산지미냐노 파노라마 뷰포인트", "로카 요새 (Rocca di Montestaffoli)"],
+  "고속도로 휴게소 점심": ["베네치아 메스트레 렌터카 픽업", "P2 주차장 (Parcheggio 2 Montemaggio)"],
+  "시에나 야경 저녁식사 (캄포 광장 주변)": ["캄포 광장 (Piazza del Campo)", "Parking Santa Caterina (시에나)", "아파트호텔 앙헬 (ApartHotel Anghel)"],
+  "캄포 광장 주변 늦은 점심": ["캄포 광장 (Piazza del Campo)", "푸블리코 궁전 & 만자의 탑 (Torre del Mangia)", "Parking Santa Caterina (시에나)"]
 };
 
 // ─────────────────────────────────────────────
