@@ -12,7 +12,7 @@
     <title>🇮🇹 Italy 2027</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261214h">
+    <link rel="stylesheet" href="css/styles.css?v=20261214i">
 </head>
 <body>
 <div id="app">
@@ -47,6 +47,9 @@
     </div>
     <div class="tab" data-tab="carhotel">
       <span class="tab-icon">🎟️</span>예약
+    </div>
+    <div class="tab" data-tab="hotel">
+      <span class="tab-icon">🏨</span>숙소
     </div>
     <div class="tab" data-tab="shopping">
       <span class="tab-icon">🛒</span>쇼핑
@@ -172,11 +175,153 @@
 
         <div class="booking-card">
           <div class="booking-card-header">
-            🏨 숙소 · 열차 예약 <span class="booking-badge" style="background:rgba(148,163,184,.15);color:var(--muted)">📝 진행 중</span>
+            🏨 숙소 예약 <span class="booking-badge confirmed">✅ 8박 예약 완료</span>
           </div>
           <div class="booking-rows">
-            <div class="booking-row"><span class="booking-label">돌로미티 2박</span><span class="booking-value">산타 크리스티나(Santa Cristina Val Gardena) 거점 · 5/24(월)~5/26(수)</span></div>
-            <div class="booking-row"><span class="booking-label">안내</span><span class="booking-value">상세 숙소명·바우처·기차 예매 내역을 전달해 주시면 차례로 채워드립니다.</span></div>
+            <div class="booking-row"><span class="booking-label">밀라노 2박</span><span class="booking-value">Central Station Design Suites - B Home · 5/22~5/24</span></div>
+            <div class="booking-row"><span class="booking-label">돌로미티 2박</span><span class="booking-value">호텔 가르니 모레네 (셀바 디 발 가르데나) · 5/24~5/26</span></div>
+            <div class="booking-row"><span class="booking-label">베네치아 1박</span><span class="booking-value">햄튼 바이 힐튼 베네치아 이솔라 누오바 (트론케토) · 5/26~5/27 · 주차 €29/박</span></div>
+            <div class="booking-row"><span class="booking-label">시에나 1박</span><span class="booking-value">ApartHotel Anghel · 5/27~5/28 · 무료 주차</span></div>
+            <div class="booking-row"><span class="booking-label">로마 2박</span><span class="booking-value">A due passi da Trastevere · 5/28~5/30</span></div>
+            <div class="booking-row"><span class="booking-label">상세</span><span class="booking-value">체크인·무료 취소·예약 사이트 링크는 <b style="color:var(--accent);cursor:pointer;" onclick="switchTab('hotel')">🏨 숙소 탭</b>에서 확인</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOTEL PAGE -->
+    <div id="page-hotel" class="page">
+      <div style="padding:4px 4px 16px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏨 숙소 예약내역</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">2027.05.22 (토) – 05.30 (일) · 총 8박 · 5개 도시 · 예약 사이트를 누르면 해당 사이트의 예약 확인 페이지로 이동합니다.</p>
+
+        <div class="booking-card" style="margin-bottom:16px;">
+          <div class="booking-card-header">⏳ 무료 취소 마감 (빠른 순)</div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">⛰️ 돌로미티</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">4/23까지</span> · Booking.com</span></div>
+            <div class="booking-row"><span class="booking-label">🏛️ 로마</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">5/13까지</span> · Booking.com</span></div>
+            <div class="booking-row"><span class="booking-label">🇮🇹 밀라노</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">5/16까지</span> · Booking.com</span></div>
+            <div class="booking-row"><span class="booking-label">🛶 베네치아</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">5/25까지</span> · Hilton Honors</span></div>
+            <div class="booking-row"><span class="booking-label">🏰 시에나</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">5/25까지</span> · Agoda</span></div>
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:14px;border-top:4px solid #2E7D6B;">
+          <div class="booking-card-header" style="flex-direction:column;align-items:flex-start;gap:2px;">
+            <span style="font-size:12px;color:var(--muted);font-weight:600;">5/22(토) → 5/24(월) · 2박</span>
+            <span>🇮🇹 밀라노 · 중앙역 인근</span>
+          </div>
+          <div class="booking-rows">
+            <div style="padding:12px 18px 4px;"><div style="font-size:16px;font-weight:800;color:var(--text);line-height:1.35;">Central Station Design Suites - B Home</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Via Giovanni Schiaparelli, 1, 20125 Milano</div></div>
+            <div class="booking-row"><span class="booking-label">객실</span><span class="booking-value">1베드룸 디럭스 아파트 · 성인 2명 · 조식 불포함</span></div>
+            <div class="booking-row"><span class="booking-label">체크인</span><span class="booking-value">14:00~22:00</span></div>
+            <div class="booking-row"><span class="booking-label">체크아웃</span><span class="booking-value">~10:00</span></div>
+            <div class="booking-row"><span class="booking-label">금액</span><span class="booking-value">€228.10 (객실 €208.90 + 도시세 €19.20)</span></div>
+            <div class="booking-row"><span class="booking-label">무료 취소</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">5/16까지</span></span></div>
+            <div class="booking-row"><span class="booking-label">예약 사이트</span><span class="booking-value"><a href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Booking.com ↗</a></span></div>
+            <div class="booking-row"><span class="booking-label">메모</span><span class="booking-value">💡 5/22 밤 11시경 셀프 체크인 예정 (열쇠 보관함) · 호스트에게 늦은 도착 문의 완료</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Central%20Station%20Design%20Suites%20-%20B%20Home%20Via%20Giovanni%20Schiaparelli%2C%201%2C%2020125%20Milano" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">📍 지도 열기</a>
+            <a href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">🔗 Booking.com 예약 확인</a>
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;border-top:4px solid #3F6FB5;">
+          <div class="booking-card-header" style="flex-direction:column;align-items:flex-start;gap:2px;">
+            <span style="font-size:12px;color:var(--muted);font-weight:600;">5/24(월) → 5/26(수) · 2박</span>
+            <span>⛰️ 돌로미티 · 셀바 디 발 가르데나</span>
+          </div>
+          <div class="booking-rows">
+            <div style="padding:12px 18px 4px;"><div style="font-size:16px;font-weight:800;color:var(--text);line-height:1.35;">호텔 가르니 모레네 (Hotel Garni Morene)</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Via Puez 49, 39048 Selva di Val Gardena</div></div>
+            <div class="booking-row"><span class="booking-label">객실</span><span class="booking-value">컴포트 더블룸 · 성인 2명 · 조식 포함</span></div>
+            <div class="booking-row"><span class="booking-label">체크인</span><span class="booking-value">14:00~24:00</span></div>
+            <div class="booking-row"><span class="booking-label">체크아웃</span><span class="booking-value">07:30~10:00</span></div>
+            <div class="booking-row"><span class="booking-label">금액</span><span class="booking-value">€354.60 (객실 €340.20 + 도시세 €14.40)</span></div>
+            <div class="booking-row"><span class="booking-label">무료 취소</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">4/23까지</span></span></div>
+            <div class="booking-row"><span class="booking-label">예약 사이트</span><span class="booking-value"><a href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Booking.com ↗</a></span></div>
+            <div class="booking-row"><span class="booking-label">메모</span><span class="booking-value">💡 체크아웃 10:00까지, 조식은 07:30부터</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=%ED%98%B8%ED%85%94%20%EA%B0%80%EB%A5%B4%EB%8B%88%20%EB%AA%A8%EB%A0%88%EB%84%A4%20%28Hotel%20Garni%20Morene%29%20Via%20Puez%2049%2C%2039048%20Selva%20di%20Val%20Gardena" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">📍 지도 열기</a>
+            <a href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">🔗 Booking.com 예약 확인</a>
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;border-top:4px solid #5B4B8A;">
+          <div class="booking-card-header" style="flex-direction:column;align-items:flex-start;gap:2px;">
+            <span style="font-size:12px;color:var(--muted);font-weight:600;">5/26(수) → 5/27(목) · 1박</span>
+            <span>🛶 베네치아 · 트론케토</span>
+          </div>
+          <div class="booking-rows">
+            <div style="padding:12px 18px 4px;"><div style="font-size:16px;font-weight:800;color:var(--text);line-height:1.35;">햄튼 바이 힐튼 베네치아 이솔라 누오바</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Isola Nova del Tronchetto 17, 30135 Venezia</div></div>
+            <div class="booking-row"><span class="booking-label">객실</span><span class="booking-value">트윈룸 · 성인 2명 · 조식 포함</span></div>
+            <div class="booking-row"><span class="booking-label">체크인</span><span class="booking-value">15:00</span></div>
+            <div class="booking-row"><span class="booking-label">체크아웃</span><span class="booking-value">12:00</span></div>
+            <div class="booking-row"><span class="booking-label">금액</span><span class="booking-value">60,000 포인트 (셀프 주차 €29/박 별도)</span></div>
+            <div class="booking-row"><span class="booking-label">무료 취소</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">5/25까지</span></span></div>
+            <div class="booking-row"><span class="booking-label">예약 사이트</span><span class="booking-value"><a href="https://www.hilton.com/en/hilton-honors/guest/my-account/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Hilton Honors ↗</a></span></div>
+            <div class="booking-row"><span class="booking-label">메모</span><span class="booking-value">💡 렌터카 주차는 €29/박 별도</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=%ED%96%84%ED%8A%BC%20%EB%B0%94%EC%9D%B4%20%ED%9E%90%ED%8A%BC%20%EB%B2%A0%EB%84%A4%EC%B9%98%EC%95%84%20%EC%9D%B4%EC%86%94%EB%9D%BC%20%EB%88%84%EC%98%A4%EB%B0%94%20Isola%20Nova%20del%20Tronchetto%2017%2C%2030135%20Venezia" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">📍 지도 열기</a>
+            <a href="https://www.hilton.com/en/hilton-honors/guest/my-account/" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">🔗 Hilton Honors 예약 확인</a>
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;border-top:4px solid #C2703D;">
+          <div class="booking-card-header" style="flex-direction:column;align-items:flex-start;gap:2px;">
+            <span style="font-size:12px;color:var(--muted);font-weight:600;">5/27(목) → 5/28(금) · 1박</span>
+            <span>🏰 시에나</span>
+          </div>
+          <div class="booking-rows">
+            <div style="padding:12px 18px 4px;"><div style="font-size:16px;font-weight:800;color:var(--text);line-height:1.35;">ApartHotel Anghel</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Via Paolo Frajese 73, 53100 Siena</div></div>
+            <div class="booking-row"><span class="booking-label">객실</span><span class="booking-value">수페리어 아파트 · 성인 2명 · 무료 주차 포함</span></div>
+            <div class="booking-row"><span class="booking-label">체크인</span><span class="booking-value">14:00</span></div>
+            <div class="booking-row"><span class="booking-label">체크아웃</span><span class="booking-value">11:00</span></div>
+            <div class="booking-row"><span class="booking-label">금액</span><span class="booking-value">USD 113.22 (5/24 자동 결제) + 현장 세금 약 5,744원</span></div>
+            <div class="booking-row"><span class="booking-label">무료 취소</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">5/25까지</span></span></div>
+            <div class="booking-row"><span class="booking-label">예약 사이트</span><span class="booking-value"><a href="https://www.agoda.com/account/bookings.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Agoda ↗</a></span></div>
+            <div class="booking-row"><span class="booking-label">메모</span><span class="booking-value">💡 무료 주차 포함 · 5/24 자동 결제</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=ApartHotel%20Anghel%20Via%20Paolo%20Frajese%2073%2C%2053100%20Siena" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">📍 지도 열기</a>
+            <a href="https://www.agoda.com/account/bookings.html" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">🔗 Agoda 예약 확인</a>
+          </div>
+        </div>
+        <div class="booking-card" style="margin-bottom:14px;border-top:4px solid #B5546B;">
+          <div class="booking-card-header" style="flex-direction:column;align-items:flex-start;gap:2px;">
+            <span style="font-size:12px;color:var(--muted);font-weight:600;">5/28(금) → 5/30(일) · 2박</span>
+            <span>🏛️ 로마 · 트라스테베레 인근</span>
+          </div>
+          <div class="booking-rows">
+            <div style="padding:12px 18px 4px;"><div style="font-size:16px;font-weight:800;color:var(--text);line-height:1.35;">A due passi da Trastevere</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">45 Via Gregorio Ricci Curbastro, 00149 Roma</div></div>
+            <div class="booking-row"><span class="booking-label">객실</span><span class="booking-value">1베드룸 아파트 · 성인 2명 · 조식 불포함</span></div>
+            <div class="booking-row"><span class="booking-label">체크인</span><span class="booking-value">15:00~</span></div>
+            <div class="booking-row"><span class="booking-label">체크아웃</span><span class="booking-value">~11:00</span></div>
+            <div class="booking-row"><span class="booking-label">금액</span><span class="booking-value">€398.86 (객실 €374.86 + 도시세 €24.00)</span></div>
+            <div class="booking-row"><span class="booking-label">무료 취소</span><span class="booking-value"><span style="color:#ff7b6b;font-weight:700;">5/13까지</span></span></div>
+            <div class="booking-row"><span class="booking-label">예약 사이트</span><span class="booking-value"><a href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Booking.com ↗</a></span></div>
+            <div class="booking-row"><span class="booking-label">메모</span><span class="booking-value">💡 무료 취소 마감이 가장 빠른 편 (5/13)</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=A%20due%20passi%20da%20Trastevere%2045%20Via%20Gregorio%20Ricci%20Curbastro%2C%2000149%20Roma" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">📍 지도 열기</a>
+            <a href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener" style="flex:1 1 44%;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;">🔗 Booking.com 예약 확인</a>
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-bottom:14px;border-left:4px solid var(--gold);">
+          <div class="booking-card-header">📌 꼭 확인하세요</div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">🌙 밀라노</span><span class="booking-value">5/22(토) 저녁 8시 이후 밀라노 도착(KE 927) → 숙소는 밤 11시경 도착 예정 · 호스트에게 문의 완료 · 열쇠 보관함 셀프 체크인 · 일정 DAY 1은 다음 날(5/23)부터</span></div>
+            <div class="booking-row"><span class="booking-label">💶 도시세</span><span class="booking-value">현장 결제 — 밀라노 €19.20 · 돌로미티 €14.40 · 로마 €24.00 · 시에나 약 5,744원</span></div>
+            <div class="booking-row"><span class="booking-label">🔁 시에나</span><span class="booking-value">2027/5/24 자동 결제 · 무료 취소는 5/25까지</span></div>
+            <div class="booking-row"><span class="booking-label">✅ 밀라노</span><span class="booking-value">기존 밀라노 예약은 무료 취소 처리 완료</span></div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <div class="booking-card-header">💰 결제 합계</div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="booking-label">합계</span><span class="booking-value">€981.56 (Booking.com 3건) + USD 113.22 (Agoda) + 60,000포인트</span></div>
+            <div class="booking-row"><span class="booking-label">원화</span><span class="booking-value">약 <b>156만 원</b> <span style="color:var(--muted);">(12/4 환율 기준 추정, 베네치아 주차 €29 별도)</span></span></div>
           </div>
         </div>
       </div>
@@ -1848,18 +1993,18 @@
   </div>
 </div>
 
-    <script src="coords_data.js?v=20261214h"></script>
-    <script src="italy_guides.js?v=20261214h"></script>
-    <script src="italy_data.js?v=20261214h"></script>
-    <script src="js/state.js?v=20261214h"></script>
-    <script src="js/store.js?v=20261214h"></script>
-    <script src="js/utils.js?v=20261214h"></script>
-    <script src="js/data-service.js?v=20261214h"></script>
-    <script src="js/toast.js?v=20261214h"></script>
-    <script src="js/skeleton.js?v=20261214h"></script>
-    <script src="js/place-card.js?v=20261214h"></script>
-    <script src="js/modal.js?v=20261214h"></script>
-    <script src="js/ui-components.js?v=20261214h"></script>
-    <script src="js/app.js?v=20261214h"></script>
+    <script src="coords_data.js?v=20261214i"></script>
+    <script src="italy_guides.js?v=20261214i"></script>
+    <script src="italy_data.js?v=20261214i"></script>
+    <script src="js/state.js?v=20261214i"></script>
+    <script src="js/store.js?v=20261214i"></script>
+    <script src="js/utils.js?v=20261214i"></script>
+    <script src="js/data-service.js?v=20261214i"></script>
+    <script src="js/toast.js?v=20261214i"></script>
+    <script src="js/skeleton.js?v=20261214i"></script>
+    <script src="js/place-card.js?v=20261214i"></script>
+    <script src="js/modal.js?v=20261214i"></script>
+    <script src="js/ui-components.js?v=20261214i"></script>
+    <script src="js/app.js?v=20261214i"></script>
 </body>
 </html>

@@ -972,13 +972,13 @@ const PLACES = [
   // ── 시에나 (전체 코스 & 대성당) ──
   {
     name: "아파트호텔 앙헬 (ApartHotel Anghel)",
-    searchName: "ApartHotel Anghel Siena",
+    searchName: "ApartHotel Anghel Via Paolo Frajese 73 Siena",
     rating: "1박 숙소",
     price: "숙소 (예약 완료)",
-    hours: "20:10 체크인",
+    hours: "20:10 체크인 (체크인 14:00~ · 체크아웃 11:00)",
     type: "square",
-    address: "Siena",
-    description: "시에나 1박 숙소(예약 완료). 도착이 20시 넘어 늦으니 예상 체크인 시각을 미리 알리고, 짐만 두고 바로 야경 산책",
+    address: "Via Paolo Frajese 73, 53100 Siena",
+    description: "시에나 1박 숙소(예약 완료 · 수페리어 아파트 · 무료 주차 포함). 도착이 20시 넘어 늦으니 예상 체크인 시각을 미리 알리고, 짐만 두고 바로 야경 산책",
     days: ["DAY 5"]
   },
   {
