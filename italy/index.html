@@ -12,7 +12,7 @@
     <title>🇮🇹 Italy 2027</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261214i">
+    <link rel="stylesheet" href="css/styles.css?v=20261215a">
 </head>
 <body>
 <div id="app">
@@ -1858,10 +1858,20 @@
     <div id="page-checklist" class="page">
       <div style="padding:4px 4px 16px;">
         <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">📋 관광지 체크리스트</h2>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">다녀온 장소를 체크해보세요! (일정별 자동 정리)</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">다녀온 장소를 체크하고, 🎧 배지가 있는 관광지는 눌러 오디오 가이드를 들어보세요!</p>
         <div id="checklistContainer"></div>
       </div>
     </div>
+  </div>
+
+  <!-- BACKGROUND AUDIO MINI PLAYER -->
+  <div class="audio-mini-player" id="audioMiniPlayer">
+    <div class="audio-mini-info" onclick="AudioGuideController.openActiveInChecklist()">
+      <div class="audio-mini-title" id="audioMiniTitle">🎧 오디오 가이드</div>
+      <div class="audio-mini-sub" id="audioMiniSub">재생 준비</div>
+    </div>
+    <button class="audio-mini-btn primary" id="audioMiniToggle" onclick="AudioGuideController.togglePlayPause()">▶</button>
+    <button class="audio-mini-btn" id="audioMiniStop" onclick="AudioGuideController.stop()" aria-label="정지">⏹</button>
   </div>
 </div>
 
@@ -1993,18 +2003,20 @@
   </div>
 </div>
 
-    <script src="coords_data.js?v=20261214i"></script>
-    <script src="italy_guides.js?v=20261214i"></script>
-    <script src="italy_data.js?v=20261214i"></script>
-    <script src="js/state.js?v=20261214i"></script>
-    <script src="js/store.js?v=20261214i"></script>
-    <script src="js/utils.js?v=20261214i"></script>
-    <script src="js/data-service.js?v=20261214i"></script>
-    <script src="js/toast.js?v=20261214i"></script>
-    <script src="js/skeleton.js?v=20261214i"></script>
-    <script src="js/place-card.js?v=20261214i"></script>
-    <script src="js/modal.js?v=20261214i"></script>
-    <script src="js/ui-components.js?v=20261214i"></script>
-    <script src="js/app.js?v=20261214i"></script>
+    <script src="coords_data.js?v=20261215a"></script>
+    <script src="italy_guides.js?v=20261215a"></script>
+    <script src="audio_guides.js?v=20261215a"></script>
+    <script src="italy_data.js?v=20261215a"></script>
+    <script src="js/state.js?v=20261215a"></script>
+    <script src="js/store.js?v=20261215a"></script>
+    <script src="js/utils.js?v=20261215a"></script>
+    <script src="js/data-service.js?v=20261215a"></script>
+    <script src="js/toast.js?v=20261215a"></script>
+    <script src="js/skeleton.js?v=20261215a"></script>
+    <script src="js/place-card.js?v=20261215a"></script>
+    <script src="js/modal.js?v=20261215a"></script>
+    <script src="js/audio-guide.js?v=20261215a"></script>
+    <script src="js/ui-components.js?v=20261215a"></script>
+    <script src="js/app.js?v=20261215a"></script>
 </body>
 </html>

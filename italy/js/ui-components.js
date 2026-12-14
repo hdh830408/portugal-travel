@@ -747,6 +747,8 @@ function renderSkeleton(containerId, count = 5) {
 }
 
 // ── 체크리스트 렌더링 (일정별 자동 그룹화) ──
+let openChecklistGuideName = null;
+
 function renderChecklist() {
   const container = document.getElementById('checklistContainer');
   if (!container) return;
@@ -758,6 +760,9 @@ function renderChecklist() {
     visitedPlaces = [];
   }
 
+  const guidesMap = typeof AUDIO_GUIDES !== 'undefined' ? AUDIO_GUIDES : {};
+  const rates = [0.9, 1.0, 1.2, 1.5];
+
   const buildSection = (title, places) => {
     if (places.length === 0) return '';
     let sectionHtml = `<div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">`;
@@ -768,15 +773,54 @@ function renderChecklist() {
       const isChecked = visitedPlaces.includes(p.name);
       const searchName = p.searchName || p.name;
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchName)}`;
+      const guide = guidesMap[p.name] || null;
+      const hasGuide = Boolean(guide && Array.isArray(guide.paragraphs) && guide.paragraphs.length > 0);
+      const isExpanded = hasGuide && openChecklistGuideName === p.name;
+      const displayLabel = guide?.displayTitle || p.name;
+
       sectionHtml += `
-        <div style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.03); border-radius:8px; border:1px solid ${isChecked ? 'var(--teal)' : 'var(--border)'}; transition:all 0.2s; padding:8px;">
-          <label style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="UI.toggleChecklist('${p.name.replace(/'/g, "\\'")}')" style="accent-color:var(--teal); width:18px; height:18px; cursor:pointer;">
-            <span style="font-size:13px; color:${isChecked ? 'var(--muted)' : 'var(--text)'}; text-decoration:${isChecked ? 'line-through' : 'none'}; font-weight:${isChecked ? '400' : '600'};">${esc(p.name)}</span>
-          </label>
-          <button onclick="window.open('${mapUrl}', '_blank')" style="background:var(--card2); border:1px solid var(--border); color:var(--text); border-radius:6px; padding:4px 8px; font-size:11px; cursor:pointer; display:flex; align-items:center; gap:4px; flex-shrink:0;">
-            📍 지도
-          </button>
+        <div class="checklist-card ${isChecked ? 'checked' : ''} ${isExpanded ? 'expanded' : ''}" data-place="${esc(p.name)}">
+          <div class="checklist-row">
+            <label class="checklist-check-wrap" onclick="event.stopPropagation()">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="UI.toggleChecklist(this.closest('.checklist-card').dataset.place)" style="accent-color:var(--teal); width:18px; height:18px; cursor:pointer;">
+            </label>
+            <div class="checklist-title-btn ${hasGuide ? 'has-guide' : ''}" onclick="${hasGuide ? "UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)" : "UI.toggleChecklist(this.closest('.checklist-card').dataset.place)"}">
+              <div class="checklist-title-main">
+                <span class="checklist-place-name">${esc(displayLabel)}</span>
+                ${hasGuide ? '<span class="checklist-audio-badge">🎧 오디오</span>' : ''}
+              </div>
+              ${hasGuide && guide.subtitle ? `<div class="checklist-place-sub">${esc(guide.subtitle)}</div>` : ''}
+            </div>
+            ${hasGuide ? `<span class="checklist-chevron" onclick="UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)">▼</span>` : ''}
+            <button onclick="event.stopPropagation(); window.open('${mapUrl}', '_blank')" class="checklist-map-btn">
+              📍 지도
+            </button>
+          </div>
+          ${hasGuide ? `
+            <div class="checklist-guide-panel ${isExpanded ? 'open' : ''}">
+              <div class="checklist-audio-bar">
+                <div class="checklist-audio-actions">
+                  <button class="checklist-play-btn" onclick="AudioGuideController.togglePlayPause(this.closest('.checklist-card').dataset.place)">▶ 오디오 재생</button>
+                  <button class="checklist-stop-btn" onclick="AudioGuideController.stop()" disabled>⏹ 정지</button>
+                  <span class="checklist-audio-progress">총 ${guide.paragraphs.length}문단</span>
+                </div>
+                <div class="checklist-rate-group">
+                  ${rates.map(r => `<button class="checklist-rate-btn" data-rate="${r}" onclick="AudioGuideController.setRate(${r})">${r}x</button>`).join('')}
+                </div>
+              </div>
+              <div class="checklist-guide-body">
+                <div class="checklist-guide-header">
+                  <div class="checklist-guide-title">${esc(guide.title || p.name)}</div>
+                  ${guide.subtitle ? `<div class="checklist-guide-subtitle">${esc(guide.subtitle)}</div>` : ''}
+                </div>
+                <div class="checklist-guide-paragraphs">
+                  ${guide.paragraphs.map((para, idx) => `
+                    <p class="audio-para" data-idx="${idx}" onclick="AudioGuideController.play(this.closest('.checklist-card').dataset.place, ${idx})">${esc(para)}</p>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
         </div>
       `;
     });
@@ -795,6 +839,49 @@ function renderChecklist() {
     html = '<div class="empty-state"><div class="icon">📋</div>등록된 관광지 체크리스트가 없어요</div>';
   }
   container.innerHTML = html;
+
+  if (typeof AudioGuideController !== 'undefined' && typeof AudioGuideController.syncUI === 'function') {
+    AudioGuideController.syncUI();
+  }
+}
+
+function toggleChecklistGuide(name) {
+  if (!name) return;
+  const nextOpen = openChecklistGuideName === name ? null : name;
+  openChecklistGuideName = nextOpen;
+
+  document.querySelectorAll('.checklist-card[data-place]').forEach(card => {
+    const isTarget = card.dataset.place === nextOpen;
+    card.classList.toggle('expanded', isTarget);
+    const panel = card.querySelector('.checklist-guide-panel');
+    if (panel) panel.classList.toggle('open', isTarget);
+  });
+
+  if (typeof AudioGuideController !== 'undefined' && typeof AudioGuideController.syncUI === 'function') {
+    AudioGuideController.syncUI();
+  }
+}
+
+function openChecklistGuideByName(name) {
+  if (!name) return;
+  openChecklistGuideName = name;
+  if (typeof AppState !== 'undefined' && AppState.tab !== 'checklist' && typeof switchTab === 'function') {
+    switchTab('checklist');
+  } else {
+    document.querySelectorAll('.checklist-card[data-place]').forEach(card => {
+      const isTarget = card.dataset.place === name;
+      card.classList.toggle('expanded', isTarget);
+      const panel = card.querySelector('.checklist-guide-panel');
+      if (panel) panel.classList.toggle('open', isTarget);
+    });
+    if (typeof AudioGuideController !== 'undefined' && typeof AudioGuideController.syncUI === 'function') {
+      AudioGuideController.syncUI();
+    }
+  }
+  setTimeout(() => {
+    const targetCard = Array.from(document.querySelectorAll('.checklist-card[data-place]')).find(el => el.dataset.place === name);
+    if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
 }
 
 function toggleChecklist(name) {
@@ -806,16 +893,26 @@ function toggleChecklist(name) {
   }
 
   const index = visitedPlaces.indexOf(name);
+  let isChecked = false;
   if (index > -1) {
     visitedPlaces.splice(index, 1);
     showToast(`➖ ${name} 방문 취소`);
   } else {
     visitedPlaces.push(name);
+    isChecked = true;
     showToast(`✅ ${name} 방문 완료!`);
   }
 
   localStorage.setItem('it_visited_places', JSON.stringify(visitedPlaces));
-  renderChecklist();
+
+  const card = Array.from(document.querySelectorAll('.checklist-card[data-place]')).find(el => el.dataset.place === name);
+  if (card) {
+    card.classList.toggle('checked', isChecked);
+    const checkbox = card.querySelector('input[type="checkbox"]');
+    if (checkbox) checkbox.checked = isChecked;
+  } else {
+    renderChecklist();
+  }
 }
 
 // ── 지역 폴더 서브탭 전환 공통 헬퍼 ──
@@ -880,6 +977,8 @@ const UI = {
   saveCustomPlace,
   renderChecklist,
   toggleChecklist,
+  toggleChecklistGuide,
+  openChecklistGuideByName,
   switchTuscanySubTab,
   switchSienaSubTab
 };
