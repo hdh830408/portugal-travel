@@ -1219,6 +1219,7 @@ const ROUTES = {
   "DAY 2": {
     title: "🏔️ 돌로미티 ① — 밀라노 → 벨슈노펜 → 카레짜 → 포르도이 → 셀라 → 가르데나 → 산타 크리스티나",
     subtitle: "되돌아감 없는 8자 서부 진입 동선 (렌터카 북상 + 고산 패스·케이블카)",
+    image: "images/dolomiti_day2.jpg",
     sections: [
       {
         icon: "🚗",
@@ -1246,6 +1247,7 @@ const ROUTES = {
   "DAY 3": {
     title: "🏔️ 돌로미티 ② — 알페 디 시우시 → 세체다 → 브라이에스 호수",
     subtitle: "오전 고원 & 칼날 능선 정복 후 오후 청록빛 브라이에스 호수로 이동",
+    image: "images/dolomiti_day3.jpg",
     sections: [
       {
         icon: "🌿",
@@ -1278,6 +1280,7 @@ const ROUTES = {
   "DAY 4": {
     title: "🏔️ 돌로미티 ③ → 🎭 베네치아 — 오르티세이 → 트레치메 → 미주리나 → 메스트레",
     subtitle: "동부 핵심 트레킹 후 코르티나·A27 고속도로를 따라 베네치아로 남하",
+    image: "images/dolomiti_day4.jpg",
     sections: [
       {
         icon: "🥐",

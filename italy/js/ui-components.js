@@ -282,6 +282,13 @@ function renderRoute(routesData) {
     <button class="schedule-edit-btn" onclick="UI.editRoute()" style="position:absolute; top: 12px; right: 12px; background: rgba(46,196,160,.15); border: 1px solid rgba(46,196,160,.3); color: var(--teal);">✏️ 수정</button>
   </div>`;
 
+  const routeImage = data.image || routesData[currentDay].image;
+  if (routeImage) {
+    html += `<a href="${routeImage}" target="_blank" rel="noopener" style="display:block;margin-bottom:14px;">
+      <img src="${routeImage}" alt="${esc(currentDay)} 동선 일러스트" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--border);display:block;">
+    </a>`;
+  }
+
   data.sections.forEach((section, idx) => {
     html += `
       <div class="route-section">
