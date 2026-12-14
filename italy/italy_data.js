@@ -1280,7 +1280,7 @@ const ROUTES = {
   "DAY 4": {
     title: "🏔️ 돌로미티 ③ → 🎭 베네치아 — 오르티세이 → 트레치메 → 미주리나 → 메스트레",
     subtitle: "동부 핵심 트레킹 후 코르티나·A27 고속도로를 따라 베네치아로 남하",
-    image: "images/dolomiti_day4.jpg",
+    image: ["images/dolomiti_day4.jpg", "images/venice_day4-5.jpg"],
     sections: [
       {
         icon: "🥐",
@@ -1321,6 +1321,7 @@ const ROUTES = {
   "DAY 5": {
     title: "🛶 베네치아 본섬 오전 압축 투어 (08:30~13:00)",
     subtitle: "산타루치아역 → 리알토 → 콘타리니 델 보볼로 → 산마르코 → 살루테 · 아카데미아 다리 → 복귀",
+    image: "images/venice_day4-5.jpg",
     sections: [
       {
         icon: "🌅",

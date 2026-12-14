@@ -283,11 +283,11 @@ function renderRoute(routesData) {
   </div>`;
 
   const routeImage = data.image || routesData[currentDay].image;
-  if (routeImage) {
-    html += `<a href="${routeImage}" target="_blank" rel="noopener" style="display:block;margin-bottom:14px;">
-      <img src="${routeImage}" alt="${esc(currentDay)} 동선 일러스트" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--border);display:block;">
+  [].concat(routeImage || []).forEach(src => {
+    html += `<a href="${src}" target="_blank" rel="noopener" style="display:block;margin-bottom:14px;">
+      <img src="${src}" alt="${esc(currentDay)} 동선 일러스트" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--border);display:block;">
     </a>`;
-  }
+  });
 
   data.sections.forEach((section, idx) => {
     html += `
