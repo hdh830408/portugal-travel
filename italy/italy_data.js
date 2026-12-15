@@ -336,6 +336,7 @@ const PLACES = [
     price: "€~€€",
     hours: "12:40~13:15 (약 35분)",
     type: "budget",
+    checklist: true,
     address: "Frommer Alm, Nova Levante (Welschnofen), Dolomiti",
     description: "노바 레반테 곤돌라 정상(1,743m). 로젠가르텐·라테마르 산군 전망을 보며 점심을 해결하는 곳 (카레짜 이후 점심 시간 없음)",
     days: ["DAY 2"]

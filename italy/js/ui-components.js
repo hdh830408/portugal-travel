@@ -838,7 +838,7 @@ function renderChecklist() {
 
   let html = '';
   ITINERARY.forEach(d => {
-    const dayLandmarks = PLACES.filter(p => LANDMARK_TYPES.includes(p.type) && p.days && p.days.includes(d.day));
+    const dayLandmarks = PLACES.filter(p => (LANDMARK_TYPES.includes(p.type) || p.checklist) && p.days && p.days.includes(d.day));
     html += buildSection(`${d.day} (${d.date}) — ${d.title}`, dayLandmarks);
   });
 
