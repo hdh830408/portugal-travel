@@ -568,6 +568,17 @@ const PLACES = [
     days: ["DAY 4"]
   },
   {
+    name: "푸르네스 곤돌라",
+    searchName: "Funivia Ortisei - Furnes - Seceda",
+    rating: "세체다 환승",
+    price: "패스 불가 · 별도 티켓",
+    hours: "오르티세이 → 푸르네스(1,730m)",
+    type: "transport",
+    address: "Furnes, Ortisei, Dolomiti",
+    description: "오르티세이에서 세체다로 올라가는 1구간 곤돌라 및 중간 환승 관문 (푸르네스→세체다 2구간 연결)",
+    days: ["DAY 4"]
+  },
+  {
     name: "플로제 곤돌라",
     searchName: "Plose Kabinenbahn",
     rating: "🎫 패스 옵션",

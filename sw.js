@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travel-archive-v59';
+const CACHE_NAME = 'travel-archive-v60';
 const ASSETS = [
   './',
   './index.html',
