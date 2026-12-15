@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travel-archive-v55';
+const CACHE_NAME = 'travel-archive-v56';
 const ASSETS = [
   './',
   './index.html',
@@ -46,6 +46,7 @@ self.addEventListener('activate', (e) => {
 // 요청 (Network First 전략: HTTP 캐시 우회 재검증 우선, 오프라인 시 캐시 사용)
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (e.request.headers.get('range') || e.request.destination === 'audio' || e.request.url.endsWith('.mp3')) return;
   const url = new URL(e.request.url);
   const networkFetch = url.origin === self.location.origin
     ? fetch(e.request.url, { cache: 'no-cache' })

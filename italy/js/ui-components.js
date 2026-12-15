@@ -801,9 +801,16 @@ function renderChecklist() {
               <div class="checklist-audio-bar">
                 <div class="checklist-audio-actions">
                   <button class="checklist-play-btn" onclick="AudioGuideController.togglePlayPause(this.closest('.checklist-card').dataset.place)">▶ 오디오 재생</button>
-                  <button class="checklist-stop-btn" onclick="AudioGuideController.stop()" disabled>⏹ 정지</button>
+                  <button class="checklist-skip-btn" onclick="AudioGuideController.seekBy(-15, this.closest('.checklist-card').dataset.place)" title="15초 뒤로">↺15s</button>
+                  <button class="checklist-skip-btn" onclick="AudioGuideController.seekBy(15, this.closest('.checklist-card').dataset.place)" title="15초 앞으로">15s↻</button>
+                  <button class="checklist-stop-btn" onclick="AudioGuideController.stop(this.closest('.checklist-card').dataset.place)" disabled>⏹ 초기화</button>
                   <span class="checklist-audio-progress">총 ${guide.paragraphs.length}문단</span>
                 </div>
+                ${guide.audioSrc ? `
+                  <div class="checklist-seek-wrap">
+                    <input type="range" class="checklist-audio-seek" min="0" max="${Math.ceil(guide.duration || 100)}" value="0" step="1" aria-label="재생 위치 이동" oninput="this.style.setProperty('--seek-pct', (this.max > 0 ? (this.value / this.max * 100).toFixed(1) : 0) + '%')" onchange="AudioGuideController.seekTo(this.value, this.closest('.checklist-card').dataset.place)">
+                  </div>
+                ` : ''}
                 <div class="checklist-rate-group">
                   ${rates.map(r => `<button class="checklist-rate-btn" data-rate="${r}" onclick="AudioGuideController.setRate(${r})">${r}x</button>`).join('')}
                 </div>

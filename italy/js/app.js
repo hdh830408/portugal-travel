@@ -294,7 +294,7 @@ function toggleSettings() {
 async function resetApp() {
   if (confirm('앱을 초기화하고 최신 데이터를 받아오시겠습니까?\n(저장된 설정과 캐시가 모두 삭제됩니다)')) {
     if (typeof AudioGuideController !== 'undefined') AudioGuideController.stop();
-    ['it_tuscany_subtab', 'it_siena_subtab', 'it_audio_rate'].forEach(k => localStorage.removeItem(k));
+    ['it_tuscany_subtab', 'it_siena_subtab', 'it_audio_rate', 'it_audio_progress_v1'].forEach(k => localStorage.removeItem(k));
     try {
       if ('serviceWorker' in navigator) {
         const registrations = await navigator.serviceWorker.getRegistrations();

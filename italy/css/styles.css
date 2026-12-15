@@ -937,20 +937,60 @@ html,body{height:100%;height:100dvh;overflow:hidden;font-family:'Noto Sans KR',s
   background: linear-gradient(135deg, #219677, var(--teal));
   color: #061b15;
 }
-.checklist-stop-btn {
+.checklist-stop-btn,
+.checklist-skip-btn {
   background: var(--card2);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 7px 11px;
-  font-size: 12px;
+  padding: 6px 9px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
 }
-.checklist-stop-btn:disabled {
+.checklist-stop-btn:disabled,
+.checklist-skip-btn:disabled {
   opacity: 0.4;
   cursor: default;
+}
+.checklist-seek-wrap {
+  display: flex;
+  align-items: center;
+  padding: 2px 0;
+}
+.checklist-audio-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--seek-pct, 0%),
+    rgba(255, 255, 255, 0.14) var(--seek-pct, 0%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.checklist-audio-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #1a0a00;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.checklist-audio-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #1a0a00;
 }
 .checklist-audio-progress {
   margin-left: auto;
@@ -1020,14 +1060,29 @@ html,body{height:100%;height:100dvh;overflow:hidden;font-family:'Noto Sans KR',s
 
 /* ── BACKGROUND AUDIO MINI PLAYER ── */
 .audio-mini-player {
+  position: relative;
   display: none;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(135deg, #241202, #170b00);
   border-top: 1px solid var(--accent);
   flex-shrink: 0;
   z-index: 30;
+}
+.audio-mini-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.audio-mini-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width 0.25s linear;
 }
 .audio-mini-player.visible {
   display: flex;
