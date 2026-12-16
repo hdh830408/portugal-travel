@@ -158,7 +158,7 @@ function getScheduleDataForDay(d) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length > 0) scheduleData = parsed;
     }
-  } catch (e) {}
+  } catch (e) { }
   return scheduleData;
 }
 
@@ -222,7 +222,7 @@ function editDaySchedule(dayKey, btn) {
   let scheduleItems = [];
   const saved = localStorage.getItem(storageKey);
   if (saved) {
-    try { scheduleItems = JSON.parse(saved); } catch (e) {}
+    try { scheduleItems = JSON.parse(saved); } catch (e) { }
   } else {
     const defaultData = APP_DATA.itinerary.find(d => d.day === dayKey);
     if (defaultData) scheduleItems = defaultData.schedule;
@@ -278,7 +278,7 @@ function renderRoute(routesData) {
 
   const customRouteJson = localStorage.getItem('it_route_' + currentDay.replace(/\s+/g, ''));
   if (customRouteJson) {
-    try { data = JSON.parse(customRouteJson); } catch (e) {}
+    try { data = JSON.parse(customRouteJson); } catch (e) { }
   }
 
   let html = `<div class="route-container">`;
@@ -307,14 +307,14 @@ function renderRoute(routesData) {
         </div>
         <div class="route-places">
           ${(section.placeIds || section.places).map((item, i) => {
-            const isId = Boolean(section.placeIds);
-            const id = isId ? item : null;
-            const name = isId ? (MASTER_PLACES[id]?.name || id) : item;
-            const isHighlight = isId ? section.highlightIds?.includes(id) : section.highlights?.includes(name);
+      const isId = Boolean(section.placeIds);
+      const id = isId ? item : null;
+      const name = isId ? (MASTER_PLACES[id]?.name || id) : item;
+      const isHighlight = isId ? section.highlightIds?.includes(id) : section.highlights?.includes(name);
 
-            return `<span class="route-place ${isHighlight ? 'highlight' : ''}" onclick="showPlaceFromRoute('${(isId ? id : name).replace(/'/g, "\\'")}')">${esc(name)}</span>${typeof getLCBadgeHtml === 'function' ? getLCBadgeHtml(name) : ''}` +
-              (i < (section.placeIds || section.places).length - 1 ? '<span class="route-arrow">→</span>' : '');
-          }).join('')}
+      return `<span class="route-place ${isHighlight ? 'highlight' : ''}" onclick="showPlaceFromRoute('${(isId ? id : name).replace(/'/g, "\\'")}')">${esc(name)}</span>${typeof getLCBadgeHtml === 'function' ? getLCBadgeHtml(name) : ''}` +
+        (i < (section.placeIds || section.places).length - 1 ? '<span class="route-arrow">→</span>' : '');
+    }).join('')}
         </div>
       </div>
     `;
@@ -346,7 +346,7 @@ function editRoute() {
   let data = ROUTES[currentDay];
   const customRouteJson = localStorage.getItem('it_route_' + currentDay.replace(/\s+/g, ''));
   if (customRouteJson) {
-    try { data = JSON.parse(customRouteJson); } catch (e) {}
+    try { data = JSON.parse(customRouteJson); } catch (e) { }
   }
 
   if (!data) return;
@@ -473,7 +473,7 @@ async function fetchGoogleMapsData() {
     let extractedName = '';
     if (placeMatch) {
       extractedName = placeMatch[1].replace(/\+/g, ' ');
-      try { extractedName = decodeURIComponent(extractedName); } catch (e) {}
+      try { extractedName = decodeURIComponent(extractedName); } catch (e) { }
     }
 
     let success = false;
@@ -546,7 +546,7 @@ function saveCustomPlace() {
   try {
     const customPlacesJson = localStorage.getItem('it_custom_places');
     if (customPlacesJson) customPlaces = JSON.parse(customPlacesJson);
-  } catch (e) {}
+  } catch (e) { }
 
   customPlaces.push(place);
   localStorage.setItem('it_custom_places', JSON.stringify(customPlaces));
@@ -748,6 +748,21 @@ function renderSkeleton(containerId, count = 5) {
 
 // ── 체크리스트 렌더링 (일정별 자동 그룹화) ──
 let openChecklistGuideName = null;
+const CHECKLIST_DAY_STATE_KEY = 'it_checklist_open_days';
+
+function getChecklistDayState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CHECKLIST_DAY_STATE_KEY));
+    return saved && typeof saved === 'object' ? saved : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function isChecklistDayOpen(dayIndex) {
+  const state = getChecklistDayState();
+  return Object.prototype.hasOwnProperty.call(state, dayIndex) ? Boolean(state[dayIndex]) : dayIndex === 0;
+}
 
 function renderChecklist() {
   const container = document.getElementById('checklistContainer');
@@ -763,11 +778,15 @@ function renderChecklist() {
   const guidesMap = typeof AUDIO_GUIDES !== 'undefined' ? AUDIO_GUIDES : {};
   const rates = [0.9, 1.0, 1.2, 1.5];
 
-  const buildSection = (title, places) => {
+  const buildSection = (title, places, dayIndex) => {
     if (places.length === 0) return '';
-    let sectionHtml = `<div class="route-summary" style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">`;
-    sectionHtml += `<div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:12px;">📍 ${esc(title)}</div>`;
-    sectionHtml += `<div style="display:flex; flex-direction:column; gap:8px;">`;
+    const isOpen = isChecklistDayOpen(dayIndex);
+    let sectionHtml = `<section class="checklist-day-section ${isOpen ? 'open' : ''}" data-day-index="${dayIndex}">`;
+    sectionHtml += `<button type="button" class="checklist-day-header" onclick="UI.toggleChecklistDay(${dayIndex})" aria-expanded="${isOpen}">`;
+    sectionHtml += `<span class="checklist-day-title">📍 ${esc(title)}</span>`;
+    sectionHtml += `<span class="checklist-day-chevron" aria-hidden="true">▼</span>`;
+    sectionHtml += `</button>`;
+    sectionHtml += `<div class="checklist-day-body"><div class="checklist-day-places">`;
 
     places.forEach(p => {
       const isChecked = visitedPlaces.includes(p.name);
@@ -832,14 +851,14 @@ function renderChecklist() {
       `;
     });
 
-    sectionHtml += `</div></div>`;
+    sectionHtml += `</div></div></section>`;
     return sectionHtml;
   };
 
   let html = '';
-  ITINERARY.forEach(d => {
+  ITINERARY.forEach((d, dayIndex) => {
     const dayLandmarks = PLACES.filter(p => (LANDMARK_TYPES.includes(p.type) || p.checklist) && p.days && p.days.includes(d.day));
-    html += buildSection(`${d.day} (${d.date}) — ${d.title}`, dayLandmarks);
+    html += buildSection(`${d.day} (${d.date}) — ${d.title}`, dayLandmarks, dayIndex);
   });
 
   if (!html) {
@@ -849,6 +868,21 @@ function renderChecklist() {
 
   if (typeof AudioGuideController !== 'undefined' && typeof AudioGuideController.syncUI === 'function') {
     AudioGuideController.syncUI();
+  }
+}
+
+function toggleChecklistDay(dayIndex) {
+  const section = document.querySelector(`.checklist-day-section[data-day-index="${dayIndex}"]`);
+  const nextOpen = !isChecklistDayOpen(dayIndex);
+  const state = getChecklistDayState();
+  state[dayIndex] = nextOpen;
+
+  try { localStorage.setItem(CHECKLIST_DAY_STATE_KEY, JSON.stringify(state)); } catch (e) { }
+
+  if (section) {
+    section.classList.toggle('open', nextOpen);
+    const header = section.querySelector('.checklist-day-header');
+    if (header) header.setAttribute('aria-expanded', String(nextOpen));
   }
 }
 
@@ -939,7 +973,7 @@ function switchRegionSubTab(pageId, subTabsId, idPrefix, storageKey, subTabKey) 
   const contentEl = page.closest('.content');
   if (contentEl) contentEl.scrollTop = 0;
   page.scrollTop = 0;
-  try { localStorage.setItem(storageKey, subTabKey); } catch (e) {}
+  try { localStorage.setItem(storageKey, subTabKey); } catch (e) { }
 }
 
 // ── 토스카나 서브탭 전환 ──
@@ -984,6 +1018,7 @@ const UI = {
   saveCustomPlace,
   renderChecklist,
   toggleChecklist,
+  toggleChecklistDay,
   toggleChecklistGuide,
   openChecklistGuideByName,
   switchTuscanySubTab,

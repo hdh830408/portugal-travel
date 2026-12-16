@@ -797,6 +797,27 @@ html,body{height:100%;height:100dvh;overflow:hidden;font-family:'Noto Sans KR',s
   display: block;
 }
 
+/* ── CHECKLIST DAY ACCORDION ── */
+.checklist-day-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.checklist-day-header {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 16px; border: 0;
+  background: linear-gradient(135deg, rgba(201,115,32,.28), rgba(232,168,74,.12));
+  color: var(--accent); text-align: left; cursor: pointer; font: inherit;
+}
+.checklist-day-header:active { background: rgba(232,168,74,.22); }
+.checklist-day-title { flex: 1; font-size: 14px; font-weight: 800; line-height: 1.4; }
+.checklist-day-chevron { color: var(--accent); font-size: 14px; transition: transform .2s ease; }
+.checklist-day-section.open .checklist-day-chevron { transform: rotate(180deg); }
+.checklist-day-body { display: none; padding: 12px; border-top: 1px solid var(--border); }
+.checklist-day-section.open .checklist-day-body { display: block; }
+.checklist-day-places { display: flex; flex-direction: column; gap: 8px; }
 /* ── CHECKLIST AUDIO GUIDE ── */
 .checklist-card {
   background: rgba(255, 255, 255, 0.03);
