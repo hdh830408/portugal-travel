@@ -776,7 +776,17 @@ function renderChecklist() {
   }
 
   const guidesMap = typeof AUDIO_GUIDES !== 'undefined' ? AUDIO_GUIDES : {};
+  const fieldSequencesMap = typeof FIELD_SEQUENCES !== 'undefined' ? FIELD_SEQUENCES : {};
   const rates = [0.9, 1.0, 1.2, 1.5];
+  const fieldProgressKey = 'it_field_sequence_progress_v1';
+  const getFieldProgress = placeName => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(fieldProgressKey));
+      return saved && Array.isArray(saved[placeName]) ? saved[placeName] : [];
+    } catch (e) {
+      return [];
+    }
+  };
 
   const buildSection = (title, places, dayIndex) => {
     if (places.length === 0) return '';
@@ -793,8 +803,12 @@ function renderChecklist() {
       const searchName = p.searchName || p.name;
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchName)}`;
       const guide = guidesMap[p.name] || null;
+      const fieldSequence = fieldSequencesMap[p.name] || [];
+      const hasFieldSequence = fieldSequence.length > 0;
+      const fieldProgress = getFieldProgress(p.name);
       const hasGuide = Boolean(guide && Array.isArray(guide.paragraphs) && guide.paragraphs.length > 0);
-      const isExpanded = hasGuide && openChecklistGuideName === p.name;
+      const isExpandable = hasGuide || hasFieldSequence;
+      const isExpanded = isExpandable && openChecklistGuideName === p.name;
       const displayLabel = guide?.displayTitle || p.name;
 
       sectionHtml += `
@@ -803,20 +817,35 @@ function renderChecklist() {
             <label class="checklist-check-wrap" onclick="event.stopPropagation()">
               <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="UI.toggleChecklist(this.closest('.checklist-card').dataset.place)" style="accent-color:var(--teal); width:18px; height:18px; cursor:pointer;">
             </label>
-            <div class="checklist-title-btn ${hasGuide ? 'has-guide' : ''}" onclick="${hasGuide ? "UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)" : "UI.toggleChecklist(this.closest('.checklist-card').dataset.place)"}">
+            <div class="checklist-title-btn ${isExpandable ? 'has-guide' : ''}" onclick="${isExpandable ? "UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)" : "UI.toggleChecklist(this.closest('.checklist-card').dataset.place)"}">
               <div class="checklist-title-main">
                 <span class="checklist-place-name">${esc(displayLabel)}</span>
                 ${hasGuide ? '<span class="checklist-audio-badge">🎧 오디오</span>' : ''}
               </div>
               ${hasGuide && guide.subtitle ? `<div class="checklist-place-sub">${esc(guide.subtitle)}</div>` : ''}
             </div>
-            ${hasGuide ? `<span class="checklist-chevron" onclick="UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)">▼</span>` : ''}
+            ${isExpandable ? `<span class="checklist-chevron" onclick="UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)">▼</span>` : ''}
             <button onclick="event.stopPropagation(); window.open('${mapUrl}', '_blank')" class="checklist-map-btn">
               📍 지도
             </button>
           </div>
-          ${hasGuide ? `
+                    ${isExpandable ? `
             <div class="checklist-guide-panel ${isExpanded ? 'open' : ''}">
+              ${hasFieldSequence ? `
+                <div class="field-sequence-panel">
+                  <div class="field-sequence-heading"><span>👣 현장 관람 순서</span><span>${fieldProgress.length}/${fieldSequence.length}</span></div>
+                  <div class="field-sequence-list">
+                    ${fieldSequence.map((step, stepIndex) => `
+                      <label class="field-sequence-item ${fieldProgress.includes(stepIndex) ? 'completed' : ''}" data-field-step="${stepIndex}" onclick="event.stopPropagation()">
+                        <input type="checkbox" ${fieldProgress.includes(stepIndex) ? 'checked' : ''} onchange="UI.toggleFieldSequence('${p.name.replace(/'/g, "\\'")}', ${stepIndex})">
+                        <span class="field-sequence-number">${stepIndex + 1}</span>
+                        <span class="field-sequence-copy"><strong>${esc(step.title)}</strong><small>${esc(step.instruction)}</small></span>
+                        ${guide && typeof step.audioPara === 'number' ? `<button type="button" class="field-sequence-audio" onclick="event.stopPropagation(); AudioGuideController.play('${p.name.replace(/'/g, "\\'")}', ${step.audioPara})">▶</button>` : ''}
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
               <div class="checklist-audio-bar">
                 <div class="checklist-audio-actions">
                   <button class="checklist-play-btn" onclick="AudioGuideController.togglePlayPause(this.closest('.checklist-card').dataset.place)">▶ 오디오 재생</button>
@@ -884,6 +913,29 @@ function toggleChecklistDay(dayIndex) {
     const header = section.querySelector('.checklist-day-header');
     if (header) header.setAttribute('aria-expanded', String(nextOpen));
   }
+}
+
+function toggleFieldSequence(placeName, stepIndex) {
+  const fieldSequence = (typeof FIELD_SEQUENCES !== 'undefined' && FIELD_SEQUENCES[placeName]) || [];
+  if (!fieldSequence[stepIndex]) return;
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem('it_field_sequence_progress_v1')) || {}; } catch (e) { }
+  const current = Array.isArray(progress[placeName]) ? progress[placeName] : [];
+  progress[placeName] = current.includes(stepIndex)
+    ? current.filter(index => index !== stepIndex)
+    : [...current, stepIndex].sort((a, b) => a - b);
+  try { localStorage.setItem('it_field_sequence_progress_v1', JSON.stringify(progress)); } catch (e) { }
+  const card = Array.from(document.querySelectorAll('.checklist-card[data-place]')).find(el => el.dataset.place === placeName);
+  const item = card?.querySelector(`[data-field-step="${stepIndex}"]`);
+  if (item) {
+    const completed = progress[placeName].includes(stepIndex);
+    item.classList.toggle('completed', completed);
+    const checkbox = item.querySelector('input');
+    if (checkbox) checkbox.checked = completed;
+  }
+  const sequence = card?.querySelector('.field-sequence-panel');
+  const count = sequence?.querySelector('.field-sequence-heading span:last-child');
+  if (count) count.textContent = `${progress[placeName].length}/${fieldSequence.length}`;
 }
 
 function toggleChecklistGuide(name) {
@@ -1019,6 +1071,7 @@ const UI = {
   renderChecklist,
   toggleChecklist,
   toggleChecklistDay,
+  toggleFieldSequence,
   toggleChecklistGuide,
   openChecklistGuideByName,
   switchTuscanySubTab,

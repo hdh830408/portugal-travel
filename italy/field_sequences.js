@@ -1,0 +1,58 @@
+// ── DAY 1 현장 관람 순서 ──
+// 장소명은 italy_data.js / audio_guides.js의 기존 키를 그대로 사용합니다.
+const FIELD_SEQUENCES = {
+  "밀라노 중앙역": [
+    { title: "두카 다오스타 광장", instruction: "역 정면 전체와 좌우로 펼쳐진 건물 규모를 관찰합니다.", audioPara: 1 },
+    { title: "중앙 출입구와 외벽 조각", instruction: "아치, 날개 달린 말과 독수리, 사자 머리 등 장식을 확인합니다.", audioPara: 14 },
+    { title: "역 내부 중앙 홀", instruction: "대형 공간의 높이와 계단, 대리석처럼 보이는 장식 표면을 관찰합니다.", audioPara: 18 },
+    { title: "내부 대합 공간", instruction: "천장 장식과 긴 시야 축, 기념비적인 내부 구성을 확인합니다.", audioPara: 20 },
+    { title: "열차 승강장 방향", instruction: "철골과 유리로 이루어진 대형 열차 지붕 구조를 관찰합니다.", audioPara: 23 },
+    { title: "쇼아 기념관", instruction: "별도 방문을 계획했다면 일반 승강장과 구분되는 옛 우편·화물 적재 공간의 역사를 확인합니다.", audioPara: 28 }
+  ],
+  "롬바르디 빌딩 전망대": [
+    { title: "건물 외부 전경", instruction: "161미터 높이의 중심 타워와 주변 곡선형 건물군을 조망합니다.", audioPara: 0 },
+    { title: "건물 하부 보행 공간", instruction: "유리 외벽의 곡선과 빛의 반사를 관찰합니다.", audioPara: 1 },
+    { title: "중앙 광장과 아트리움", instruction: "건물 사이에 형성된 개방 공간과 건축물의 연결 구조를 확인합니다.", audioPara: 2 },
+    { title: "피렐리 타워 비교", instruction: "전후 산업화 시대의 수직형 건축과 현대 곡선형 건축을 비교합니다.", audioPara: 3 },
+    { title: "벨베데레 전망대", instruction: "특별 개방 일정과 입장 가능 여부를 확인한 뒤 39층 전망을 감상합니다.", audioPara: 4 }
+  ],
+  "보스코 베르티칼레": [
+    { title: "두 타워의 원경", instruction: "높이가 다른 두 건물의 전체 실루엣을 관찰합니다.", audioPara: 0 },
+    { title: "건물 가까이 접근", instruction: "층별로 돌출된 발코니와 식재 구조를 확인합니다.", audioPara: 1 },
+    { title: "발코니 식물 관찰", instruction: "나무의 크기와 가지가 건물 외벽 바깥으로 뻗는 모습을 비교합니다.", audioPara: 2 },
+    { title: "두 타워 사이와 주변 보행로", instruction: "건축물의 수직선과 식물의 불규칙한 형태를 비교합니다.", audioPara: 3 },
+    { title: "거리에서 원경 재확인", instruction: "계절에 따라 달라지는 녹지 밀도와 건물의 인상을 감상합니다.", audioPara: 4 }
+  ],
+  "가에 아울렌티 광장": [
+    { title: "광장 진입부", instruction: "주변 고층 건물과 원형 광장의 전체 구도를 확인합니다.", audioPara: 0 },
+    { title: "광장 중앙 수경 시설", instruction: "물의 움직임과 건물의 반영을 관찰합니다.", audioPara: 1 },
+    { title: "원형 광장 가장자리", instruction: "광장과 주변 건축물의 높이 차이, 개방 공간을 확인합니다.", audioPara: 2 },
+    { title: "유니크레디트 타워", instruction: "타워 본체와 첨탑을 구분해 수직적 형태를 감상합니다.", audioPara: 3 },
+    { title: "공공미술 작품 에그", instruction: "바닥의 금속 관과 공공 공간을 연결하는 설치미술을 관찰합니다.", audioPara: 4 },
+    { title: "비블리오테카 델리 알베리 공원 방향", instruction: "고층 건물과 녹지 공간이 연결되는 도시 구조를 확인합니다.", audioPara: 5 }
+  ],
+  "코르소 코모 거리": [
+    { title: "코르소 코모 거리 입구", instruction: "거리의 길이와 오래된 건물, 상점의 분위기를 관찰합니다.", audioPara: 0 },
+    { title: "전통 공동주택 외관", instruction: "카사 디 링기에라의 외부 복도와 난간, 중정 구조를 확인합니다.", audioPara: 1 },
+    { title: "10 코르소 코모 입구", instruction: "과거 차고였던 공간이 문화·상업 공간으로 바뀐 흔적을 확인합니다.", audioPara: 2 },
+    { title: "내부 중정", instruction: "식물과 건물 내부 공간이 만드는 정원 분위기를 감상합니다.", audioPara: 3 },
+    { title: "갤러리와 전시 공간", instruction: "사진·예술 전시를 관람합니다.", audioPara: 4 },
+    { title: "서점과 디자인 숍", instruction: "예술과 출판, 디자인 상품이 결합된 콘셉트 스토어를 경험합니다.", audioPara: 5 },
+    { title: "정원 카페", instruction: "중정에서 공간의 분위기를 마무리하며 감상합니다.", audioPara: 6 }
+  ],
+  "가리발디 문": [
+    { title: "개선문 정면", instruction: "중앙 아치와 양옆 통로, 신고전주의적 대칭 구조를 관찰합니다.", audioPara: 0 },
+    { title: "상부 조각상", instruction: "포강, 티치노강, 아다강, 올로나강을 상징하는 네 강의 의인상을 확인합니다.", audioPara: 1 },
+    { title: "측면 명문과 장식", instruction: "바레세와 산 페르모 전투 관련 역사적 흔적을 확인합니다.", audioPara: 2 },
+    { title: "중앙 통로와 양쪽 세관 건물", instruction: "과거 도시 출입과 통행세 징수 기능을 이해합니다.", audioPara: 3 },
+    { title: "주변 도로와 도시 풍경", instruction: "과거 성문과 현대 교통 공간의 변화를 비교합니다.", audioPara: 4 }
+  ],
+  "코르소 가리발디 거리": [
+    { title: "코르소 가리발디 거리", instruction: "오래된 상점과 주거 건물, 전통 거리 분위기를 관찰합니다.", audioPara: 0 },
+    { title: "성당 정면 전체", instruction: "나란히 붙어 있는 두 개의 정면과 출입구를 확인합니다.", audioPara: 1 },
+    { title: "좌우 파사드 비교", instruction: "두 교회의 건축 시기와 후원 배경이 다른 흔적을 관찰합니다.", audioPara: 2 },
+    { title: "내부 진입", instruction: "두 개의 신랑이 나란히 이어지는 독특한 공간 구조를 확인합니다.", audioPara: 3 },
+    { title: "내부 기둥과 아치", instruction: "두 교회가 결합된 구조와 연결 방식을 비교합니다.", audioPara: 4 },
+    { title: "예배당과 프레스코화", instruction: "종교 예술과 스포르차 가문의 후원 흔적을 감상합니다.", audioPara: 5 }
+  ]
+};

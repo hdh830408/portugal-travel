@@ -1,0 +1,113 @@
+/* Field sequence checklist styles */
+.field-sequence-panel {
+  margin: 0 10px 12px;
+  padding: 12px;
+  border: 1px solid rgba(46, 196, 160, .28);
+  border-radius: 10px;
+  background: rgba(46, 196, 160, .06);
+}
+.field-sequence-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+}
+.field-sequence-heading span:last-child {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.field-sequence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-sequence-item {
+  display: grid;
+  grid-template-columns: 18px 24px minmax(0, 1fr) 30px;
+  align-items: start;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.field-sequence-item:hover,
+.field-sequence-item:focus-within {
+  background: rgba(255, 255, 255, .05);
+  border-color: var(--border);
+}
+.field-sequence-item.completed {
+  background: rgba(46, 196, 160, .1);
+}
+.field-sequence-item > input {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--teal);
+}
+.field-sequence-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(232, 168, 74, .16);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+}
+.field-sequence-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.4;
+}
+.field-sequence-copy strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.field-sequence-copy small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.field-sequence-item.completed .field-sequence-copy strong {
+  color: var(--teal);
+}
+.field-sequence-audio {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(232, 168, 74, .4);
+  border-radius: 50%;
+  background: rgba(232, 168, 74, .14);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 12px;
+}
+.field-sequence-audio:active {
+  transform: scale(.94);
+}
+@media (max-width: 480px) {
+  .field-sequence-panel {
+    margin-left: 8px;
+    margin-right: 8px;
+    padding: 10px;
+  }
+  .field-sequence-item {
+    grid-template-columns: 18px 22px minmax(0, 1fr) 28px;
+    gap: 6px;
+    padding: 8px 4px;
+  }
+  .field-sequence-copy small {
+    font-size: 10px;
+  }
+}
