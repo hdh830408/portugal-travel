@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travel-archive-v68';
+const CACHE_NAME = 'travel-archive-v69';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,8 @@ const ASSETS = [
   './js/ui-components.js?v=37',
   './italy/index.html',
   './italy/css/styles.css',
+  './italy/css/field-sequence.css',
+  './italy/field_sequences.js',
   './italy/images/siena_duomo_plan.jpg',
   './italy/audio_guides.js',
   './italy/italy_data.js',
