@@ -25,12 +25,12 @@ const FIELD_SEQUENCES = {
     { title: "거리에서 원경 재확인", instruction: "계절에 따라 달라지는 녹지 밀도와 건물의 인상을 감상합니다.", audioPara: 4 }
   ],
   "가에 아울렌티 광장": [
-    { title: "광장 진입부", instruction: "주변 고층 건물과 원형 광장의 전체 구도를 확인합니다.", audioPara: 0 },
-    { title: "광장 중앙 수경 시설", instruction: "물의 움직임과 건물의 반영을 관찰합니다.", audioPara: 1 },
-    { title: "원형 광장 가장자리", instruction: "광장과 주변 건축물의 높이 차이, 개방 공간을 확인합니다.", audioPara: 2 },
-    { title: "유니크레디트 타워", instruction: "타워 본체와 첨탑을 구분해 수직적 형태를 감상합니다.", audioPara: 3 },
-    { title: "공공미술 작품 에그", instruction: "바닥의 금속 관과 공공 공간을 연결하는 설치미술을 관찰합니다.", audioPara: 4 },
-    { title: "비블리오테카 델리 알베리 공원 방향", instruction: "고층 건물과 녹지 공간이 연결되는 도시 구조를 확인합니다.", audioPara: 5 }
+    { title: "광장 진입부", instruction: "원형 광장 중앙에 서서 주변 건물과 광장 전체를 천천히 둘러봅니다.", audioPara: 1 },
+    { title: "광장 중앙 수경 시설", instruction: "광장 중앙의 원형 수경 시설과 얕은 수로를 살펴봅니다.", audioPara: 11 },
+    { title: "원형 광장 가장자리", instruction: "물의 움직임과 빛의 반사, 주변 고층 건물과 하늘이 수면에 비치는 모습을 관찰합니다.", audioPara: 12 },
+    { title: "유니크레디트 타워", instruction: "광장을 둘러싼 건물 중 가장 높은 유니크레디트 타워와 첨탑을 확인합니다.", audioPara: 13 },
+    { title: "공공미술 작품 에그", instruction: "유니크레디트 타워 아래쪽 광장 바닥에 설치된 금속관 형태의 공공예술 작품을 관찰합니다.", audioPara: 17 },
+    { title: "비블리오테카 델리 알베리 공원 방향", instruction: "광장의 수직적인 마천루와 공원의 수평적인 녹지가 연결되는 도시 풍경을 확인합니다.", audioPara: 20 }
   ],
   "코르소 코모 거리": [
     { title: "코르소 코모 거리 입구", instruction: "거리의 길이와 오래된 건물, 상점의 분위기를 관찰합니다.", audioPara: 0 },
