@@ -49,11 +49,11 @@ const FIELD_SEQUENCES = {
     { title: "주변 도로와 도시 풍경", instruction: "개선문과 세관 건물이 연결되는 구조를 살펴본 뒤, 현대의 분주한 교통 풍경과 고전 건축이 겹쳐지는 장면을 감상합니다.", audioPara: 20 }
   ],
   "코르소 가리발디 거리": [
-    { title: "코르소 가리발디 거리", instruction: "오래된 상점과 주거 건물, 전통 거리 분위기를 관찰합니다.", audioPara: 0 },
-    { title: "성당 정면 전체", instruction: "나란히 붙어 있는 두 개의 정면과 출입구를 확인합니다.", audioPara: 1 },
-    { title: "좌우 파사드 비교", instruction: "두 교회의 건축 시기와 후원 배경이 다른 흔적을 관찰합니다.", audioPara: 2 },
-    { title: "내부 진입", instruction: "두 개의 신랑이 나란히 이어지는 독특한 공간 구조를 확인합니다.", audioPara: 3 },
-    { title: "내부 기둥과 아치", instruction: "두 교회가 결합된 구조와 연결 방식을 비교합니다.", audioPara: 4 },
-    { title: "예배당과 프레스코화", instruction: "종교 예술과 스포르차 가문의 후원 흔적을 감상합니다.", audioPara: 5 }
+    { title: "코르소 가리발디 거리", instruction: "오래된 건물과 상점, 주거 공간을 천천히 살펴보며 밀라노 서민의 일상과 전통 연립주택의 분위기를 관찰합니다.", audioPara: 1 },
+    { title: "성당 정면 전체", instruction: "산타 마리아 인코로나타 성당 정면에서 일반적인 성당과 다른 외관과 두 개의 정면 구조를 확인합니다.", audioPara: 4 },
+    { title: "좌우 파사드 비교", instruction: "좌우에 나란히 배치된 두 파사드의 출입구, 창문, 지붕선과 장식 구성을 비교합니다.", audioPara: 15 },
+    { title: "내부 진입", instruction: "성당 내부에 들어갈 수 있다면 두 개의 신랑이 나란히 이어지는 공간 구조를 살펴봅니다.", audioPara: 18 },
+    { title: "내부 기둥과 아치", instruction: "두 교회가 결합된 내부에서 공간의 비례와 기둥, 아치의 연결 방식을 비교합니다.", audioPara: 19 },
+    { title: "예배당과 프레스코화", instruction: "내부 예배당과 프레스코화에 남은 귀족 가문의 종교적 후원과 예술적 흔적을 감상합니다.", audioPara: 20 }
   ]
 };
