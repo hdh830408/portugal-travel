@@ -42,11 +42,11 @@ const FIELD_SEQUENCES = {
     { title: "정원 카페", instruction: "정원 카페에서 문화와 쇼핑, 휴식이 어우러진 10 코르소 코모의 중정 분위기를 마무리하며 감상합니다.", audioPara: 11 }
   ],
   "가리발디 문": [
-    { title: "개선문 정면", instruction: "중앙 아치와 양옆 통로, 신고전주의적 대칭 구조를 관찰합니다.", audioPara: 0 },
-    { title: "상부 조각상", instruction: "포강, 티치노강, 아다강, 올로나강을 상징하는 네 강의 의인상을 확인합니다.", audioPara: 1 },
-    { title: "측면 명문과 장식", instruction: "바레세와 산 페르모 전투 관련 역사적 흔적을 확인합니다.", audioPara: 2 },
-    { title: "중앙 통로와 양쪽 세관 건물", instruction: "과거 도시 출입과 통행세 징수 기능을 이해합니다.", audioPara: 3 },
-    { title: "주변 도로와 도시 풍경", instruction: "과거 성문과 현대 교통 공간의 변화를 비교합니다.", audioPara: 4 }
+    { title: "개선문 정면", instruction: "고대 로마 개선문을 연상시키는 신고전주의 비례와 중앙의 큰 아치, 양옆의 작은 통로를 비교해 관찰합니다.", audioPara: 10 },
+    { title: "상부 조각상", instruction: "개선문 상부의 네 강 조각상과 포강, 티치노강, 아다강, 올로나강을 상징하는 의미를 확인합니다.", audioPara: 12 },
+    { title: "측면 명문과 장식", instruction: "개선문 양쪽의 바레세와 산 페르모 명문을 찾아 가리발디의 전투와 이탈리아 통일 운동의 흔적을 확인합니다.", audioPara: 15 },
+    { title: "중앙 통로와 양쪽 세관 건물", instruction: "중앙 통로 양옆에 대칭으로 배치된 옛 세관 시설과 물자·사람을 관리하던 기능을 살펴봅니다.", audioPara: 17 },
+    { title: "주변 도로와 도시 풍경", instruction: "개선문과 세관 건물이 연결되는 구조를 살펴본 뒤, 현대의 분주한 교통 풍경과 고전 건축이 겹쳐지는 장면을 감상합니다.", audioPara: 20 }
   ],
   "코르소 가리발디 거리": [
     { title: "코르소 가리발디 거리", instruction: "오래된 상점과 주거 건물, 전통 거리 분위기를 관찰합니다.", audioPara: 0 },
