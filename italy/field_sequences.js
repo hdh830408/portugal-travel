@@ -10,11 +10,12 @@ const FIELD_SEQUENCES = {
     { title: "쇼아 기념관", instruction: "별도 방문을 계획했다면 일반 승강장과 구분되는 옛 우편·화물 적재 공간의 역사를 확인합니다.", audioPara: 28 }
   ],
   "롬바르디 빌딩 전망대": [
-    { title: "건물 외부 전경", instruction: "161미터 높이의 중심 타워와 주변 곡선형 건물군을 조망합니다.", audioPara: 0 },
-    { title: "건물 하부 보행 공간", instruction: "유리 외벽의 곡선과 빛의 반사를 관찰합니다.", audioPara: 1 },
-    { title: "중앙 광장과 아트리움", instruction: "건물 사이에 형성된 개방 공간과 건축물의 연결 구조를 확인합니다.", audioPara: 2 },
-    { title: "피렐리 타워 비교", instruction: "전후 산업화 시대의 수직형 건축과 현대 곡선형 건축을 비교합니다.", audioPara: 3 },
-    { title: "벨베데레 전망대", instruction: "특별 개방 일정과 입장 가능 여부를 확인한 뒤 39층 전망을 감상합니다.", audioPara: 4 }
+    { title: "건물 전체 실루엣", instruction: "서로 다른 높이의 건물들이 부드러운 곡선으로 이어지는 전체 형태와 161미터 중심 타워를 먼저 조망합니다.", audioPara: 1 },
+    { title: "유리 외관과 곡선 파사드", instruction: "건물 가까이에서 유리 외벽의 곡선, 하늘과 주변 풍경의 반사, 롬바르디아의 자연을 연상시키는 형태를 관찰합니다.", audioPara: 10 },
+    { title: "하부 보행 공간", instruction: "건물 아래 보행 공간을 따라 걸으며 곡선형 파사드가 만드는 빛과 그림자를 체감합니다.", audioPara: 11 },
+    { title: "중앙 광장과 아트리움", instruction: "건물 사이의 개방적인 중앙 광장과 아트리움의 높이감, 시민에게 열린 공간 구성을 확인합니다.", audioPara: 12 },
+    { title: "피렐리 타워 비교", instruction: "인근 피렐리 타워의 날렵한 수직형 실루엣과 팔라초 롬바르디아의 곡선·개방형 건축을 비교합니다.", audioPara: 14 },
+    { title: "벨베데레 전망 공간", instruction: "특별 개방 일정과 입장 가능 여부를 확인한 뒤, 39층에서 두오모 첨탑과 포르타 누오바 고층 건물의 풍경을 감상합니다.", audioPara: 17 }
   ],
   "보스코 베르티칼레": [
     { title: "두 타워의 원경", instruction: "높이가 다른 두 건물의 전체 실루엣을 관찰합니다.", audioPara: 0 },
