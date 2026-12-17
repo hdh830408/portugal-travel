@@ -33,13 +33,13 @@ const FIELD_SEQUENCES = {
     { title: "비블리오테카 델리 알베리 공원 방향", instruction: "광장의 수직적인 마천루와 공원의 수평적인 녹지가 연결되는 도시 풍경을 확인합니다.", audioPara: 20 }
   ],
   "코르소 코모 거리": [
-    { title: "코르소 코모 거리 입구", instruction: "거리의 길이와 오래된 건물, 상점의 분위기를 관찰합니다.", audioPara: 0 },
-    { title: "전통 공동주택 외관", instruction: "카사 디 링기에라의 외부 복도와 난간, 중정 구조를 확인합니다.", audioPara: 1 },
-    { title: "10 코르소 코모 입구", instruction: "과거 차고였던 공간이 문화·상업 공간으로 바뀐 흔적을 확인합니다.", audioPara: 2 },
-    { title: "내부 중정", instruction: "식물과 건물 내부 공간이 만드는 정원 분위기를 감상합니다.", audioPara: 3 },
-    { title: "갤러리와 전시 공간", instruction: "사진·예술 전시를 관람합니다.", audioPara: 4 },
-    { title: "서점과 디자인 숍", instruction: "예술과 출판, 디자인 상품이 결합된 콘셉트 스토어를 경험합니다.", audioPara: 5 },
-    { title: "정원 카페", instruction: "중정에서 공간의 분위기를 마무리하며 감상합니다.", audioPara: 6 }
+    { title: "코르소 코모 거리 입구", instruction: "오래된 주거 건물과 작은 상점, 갤러리, 카페가 어우러진 거리의 분위기를 관찰합니다.", audioPara: 1 },
+    { title: "전통 공동주택 외관", instruction: "카사 디 링기에라의 외부 복도와 난간, 공동 중정 구조를 확인합니다.", audioPara: 3 },
+    { title: "10 코르소 코모 입구", instruction: "거리의 소박한 입구와 자동차 정비소였던 공간이 문화·상업 공간으로 바뀐 흔적을 확인합니다.", audioPara: 15 },
+    { title: "내부 중정", instruction: "안쪽으로 들어서며 담쟁이덩굴과 나무, 화분이 어우러진 정원 같은 중정을 감상합니다.", audioPara: 16 },
+    { title: "갤러리와 전시 공간", instruction: "10 코르소 코모 내부의 갤러리와 전시 공간을 관람하며 패션·사진·예술이 결합된 구성을 살펴봅니다.", audioPara: 18 },
+    { title: "서점과 디자인 숍", instruction: "서점과 디자인 숍을 둘러보며 상품뿐 아니라 책, 가구, 조명, 공간 배치가 연결된 디자인 경험을 살펴봅니다.", audioPara: 19 },
+    { title: "정원 카페", instruction: "정원 카페에서 문화와 쇼핑, 휴식이 어우러진 10 코르소 코모의 중정 분위기를 마무리하며 감상합니다.", audioPara: 11 }
   ],
   "가리발디 문": [
     { title: "개선문 정면", instruction: "중앙 아치와 양옆 통로, 신고전주의적 대칭 구조를 관찰합니다.", audioPara: 0 },
