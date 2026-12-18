@@ -18,7 +18,7 @@ const APP_CONFIG = {
   currencyName: "EUR",
   themeColor: "#1a0a00",
   accentColor: "#e8a84a",
-  aiContext: "2027년 5월 23일부터 시작하는 이탈리아 여행 (DAY 1 밀라노, DAY 2~4 돌로미티, DAY 4 저녁~DAY 5 오전 베네치아, DAY 5 오후 산지미냐노, DAY 6 시에나 반영)"
+  aiContext: "2027년 5월 23일부터 시작하는 이탈리아 여행 (DAY 1 밀라노, DAY 2~4 돌로미티, DAY 4 저녁~DAY 5 오전 베네치아, DAY 5 오후 산지미냐노, DAY 6 시에나, DAY 6 오후 발도르차·시비타 디 반뇨레쪼·오르비에토→로마 반영)"
 };
 
 const TYPE_LABELS = {
@@ -1113,6 +1113,129 @@ const PLACES = [
     address: "Via dei Fusari, Siena",
     description: "약 700년 봉인됐다 1999년 재발견·2003년 공개된 지하 공간. 1270~1280년대 시에나 화가들의 수태고지·예수 탄생·십자가에서 내리심 프레스코가 선명한 색으로 남아 있음",
     days: ["DAY 6"]
+  },
+
+  // ── DAY 6 오후: 시에나 출발 → 발도르차 드라이브 · 시비타 디 반뇨레쪼 · 오르비에토 → 로마 ──
+  {
+    name: "산퀴리코도르차 (San Quirico d'Orcia)",
+    searchName: "San Quirico d'Orcia",
+    rating: "발도르차 첫 관문",
+    price: "무료 (외곽 주차 유료)",
+    hours: "순서 ① · 체류 15~20분",
+    type: "square",
+    address: "San Quirico d'Orcia, SI, Toscana",
+    description: "SS2(Via Cassia) 남하 후 발도르차 첫 관문. 성곽 입구와 무료 16세기 르네상스 정원 Horti Leonini 중심 가벼운 산책 (ZTL 외곽 주차)",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "글래디에이터 전망대 (View point Gladiator)",
+    searchName: "View point Gladiator SP146 San Quirico d'Orcia",
+    rating: "포토 스팟",
+    price: "무료",
+    hours: "순서 ② · 체류 약 15분",
+    type: "viewpoint",
+    address: "SP146, 53027 San Quirico d'Orcia SI",
+    description: "SP146 도로변 전망대. 끝없이 펼쳐진 토스카나 언덕 능선과 사이프러스 나무 풍경 촬영 (도로변 무단 정차 금지)",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "막시무스의 집 (SS2 사이프러스 길)",
+    searchName: "SS2 53023 Castiglione d'Orcia SI 2JCP+PQ",
+    rating: "영화 촬영지",
+    price: "무료 (외부 관람)",
+    hours: "순서 ③ · 체류 약 15분 (24시간)",
+    type: "landmark",
+    address: "SS2, 53023 Castiglione d'Orcia SI (Plus Code: 2JCP+PQ)",
+    description: "영화 〈글래디에이터〉 속 양쪽 사이프러스 나무가 뻗어 올라가는 진입로 풍경. 사유지 출입 금지, 합법 정차 후 입구 외부에서만 촬영",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "바뇨 비뇨니 (Bagno Vignoni)",
+    searchName: "Piazza delle Sorgenti Bagno Vignoni",
+    rating: "핵심 온천마을",
+    price: "무료 (외곽 주차 유료)",
+    hours: "순서 ④ · 체류 20~30분",
+    type: "square",
+    address: "Piazza delle Sorgenti, Bagno Vignoni, SI",
+    description: "마을 중심 광장이 거대한 직사각형 온천 수조(Piazza delle Sorgenti)로 이루어진 중세 온천 마을. 여유 시 Parco dei Mulini 전망 산책로 연결",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "비탈레타 예배당 (Chapel Vitaleta)",
+    searchName: "Cappella della Madonna di Vitaleta",
+    rating: "토스카나 대표 뷰",
+    price: "무료",
+    hours: "순서 ⑤ · 체류 20~30분",
+    type: "church",
+    address: "Cappella della Madonna di Vitaleta, San Quirico d'Orcia SI",
+    description: "작은 예배당 양옆으로 사이프러스가 대칭을 이루는 발도르차 대표 포토 명소. 지정 주차 후 도보 이동(비포장 구간 주의)",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "발도르차 파노라마 뷰포인트 (SP146)",
+    searchName: "View point Gladiator SP146 San Quirico d'Orcia",
+    rating: "구릉 파노라마",
+    price: "무료",
+    hours: "순서 ⑥ · 체류 10~15분",
+    type: "viewpoint",
+    address: "SP146, Pienza, SI",
+    description: "피엔차 방향 SP146 도로변 길목에서 발도르차 구릉과 농가 파노라마를 담는 스팟 (안전한 지정 정차 공간 이용)",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "피엔차 (Pienza) & 귀향길 스팟",
+    searchName: "Pienza Toscana",
+    rating: "르네상스 소도시",
+    price: "무료 (ZTL 외곽 주차)",
+    hours: "순서 ⑦ · 체류 30~40분",
+    type: "square",
+    address: "Pienza, SI, Toscana",
+    description: "성벽 산책로에서 발도르차 조망 · Gladiator Homecoming Scene 핀 확인 · 인근 Coop에서 물과 간식 보충 (ZTL 진입 금지)",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "몬티키엘로 (Monticchiello)",
+    searchName: "Monticchiello Pienza SI",
+    rating: "선택 (생략 가능)",
+    price: "무료",
+    hours: "순서 ⑧ · 체류 15~20분 (시간 부족 시 생략)",
+    type: "landmark",
+    address: "Monticchiello, Pienza, SI",
+    description: "피엔차 인근 언덕 마을. 성곽·골목·사이프러스 굽잇길 감상(입구 지정 주차, 시간 부족 시 생략하고 시비타로 직행)",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "시비타 디 반뇨레쪼 (Civita di Bagnoregio)",
+    searchName: "Civita di Bagnoregio",
+    rating: "🎫 천공의 성",
+    price: "유료 (보행교 통행료)",
+    hours: "순서 ⑨ · 체류 60~90분",
+    type: "landmark",
+    address: "Civita di Bagnoregio, VT, Lazio",
+    description: "절벽 위 중세 마을('천공의 성' 모티프). 바뇨레쪼 주차 후 1965년 보행교(Ponte di Civita, 통행료 부과)를 도보로 건너 관람",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "오르비에토 (Orvieto)",
+    searchName: "Duomo di Orvieto",
+    rating: "선택 (시간 여유 시)",
+    price: "구시가 무료 · 대성당 유료",
+    hours: "순서 ⑩ · 체류 60~90분 (늦어지면 생략)",
+    type: "church",
+    address: "Piazza del Duomo, Orvieto, TR",
+    description: "로마 남하 길목의 언덕 도시. 화려한 파사드의 오르비에토 대성당(Duomo di Orvieto)과 구시가지 중심 (로마 도착 지연 시 생략)",
+    days: ["DAY 6 오후"]
+  },
+  {
+    name: "로마 도착 (A due passi da Trastevere)",
+    searchName: "A due passi da Trastevere Roma",
+    rating: "로마 2박 숙소",
+    price: "이동 · 주유 권장",
+    hours: "순서 ⑪ · 오르비에토 출발 → 약 1.5~2h",
+    type: "transport",
+    address: "Trastevere, Roma",
+    description: "A1 고속도로(시비타·고속도로 진입 전 주유 권장) 및 실시간 교통 확인 후 트라스테베레 숙소 또는 렌터카 반납지 이동",
+    days: ["DAY 6 오후"]
   }
 ];
 
@@ -1275,7 +1398,33 @@ const ITINERARY = [
       "👗 대성당은 어깨·무릎 가리는 복장 필수, 일요일 오전은 미사로 입장 제한 가능 · 폐장 30분 전 입장 마감.",
       "🧳 짐은 트렁크 커버를 닫고 귀중품은 휴대. 점심이 늦으니 11시대 간식 챙기기."
     ],
-    transport: "🚶 시에나 구시가 도보 (Santa Caterina 주차장 ↔ 에스컬레이터) → 🚗 다음 목적지"
+    transport: "🚶 시에나 구시가 도보 (Santa Caterina 주차장 ↔ 에스컬레이터) → 🚗 발도르차 출발"
+  },
+  {
+    day: "DAY 6 오후",
+    date: "5/28 (금 오후)",
+    title: "🌾 발도르차 드라이브 · 시비타 디 반뇨레쪼 · 오르비에토 → 로마",
+    schedule: [
+      { time: "출발", activity: "🚗 시에나 Santa Caterina 주차장 출발 → SS2 남하 (트렁크 커버 닫고 귀중품 휴대 필수)" },
+      { time: "순서 ①", activity: "🏘️ 산퀴리코도르차 (San Quirico d'Orcia) — 성곽 입구 · Horti Leonini 무료 정원 산책 (체류 15~20분 · ZTL 외곽 주차)" },
+      { time: "순서 ②", activity: "🌾 글래디에이터 전망대 (View point Gladiator · SP146) — 사이프러스·구릉 풍경 촬영 (약 15분 · 무단 정차 금지)" },
+      { time: "순서 ③", activity: "🎬 막시무스의 집 (SS2 사이프러스 길 · 2JCP+PQ) — 사유지 진입 금지, 외부 촬영 (약 15분)" },
+      { time: "순서 ④", activity: "♨️ 바뇨 비뇨니 (Bagno Vignoni) — Piazza delle Sorgenti 온천 수조 · Parco dei Mulini 방향 전망 (20~30분 · 우선 방문)" },
+      { time: "순서 ⑤", activity: "⛪ 비탈레타 예배당 (Chapel Vitaleta) — 사이프러스 대칭 예배당 (20~30분 · 우선 방문 · 지정 주차 후 도보)" },
+      { time: "순서 ⑥", activity: "📸 발도르차 파노라마 뷰포인트 (SP146 구간) — 구릉·농가 파노라마 촬영 (10~15분)" },
+      { time: "순서 ⑦", activity: "🏛️ 피엔차 (Pienza) & 귀향길 스팟 — 성벽 산책로 조망 · Coop 물/간식 보충 (30~40분 · ZTL 외곽 주차)" },
+      { time: "순서 ⑧", activity: "🌿 [선택] 몬티키엘로 (Monticchiello) — 성곽·골목 (15~20분 · 시간 부족 시 생략하고 시비타 직행)" },
+      { time: "순서 ⑨", activity: "🎫 시비타 디 반뇨레쪼 (Civita di Bagnoregio) — 보행교(Ponte di Civita) 건너 절벽 위 중세 마을 관람 (60~90분 · 통행료/운동화)" },
+      { time: "순서 ⑩", activity: "⛪ [선택] 오르비에토 (Orvieto) — 오르비에토 대성당 · 구시가지 (60~90분 · 로마 도착 늦어지면 생략)" },
+      { time: "순서 ⑪", activity: "🚗 오르비에토 출발 → 로마 도착 (A1 고속도로 전 주유 권장 · 약 1시간 30분~2시간 → 트라스테베레 숙소·렌터카 반납)" }
+    ],
+    tips: [
+      "🧳 렌터카 주차 & 짐 주의: 도로변(SS146·SS2) 무단 정차를 피하고, 로마 이동일 캐리어가 실려 있으니 트렁크 커버를 반드시 닫고 귀중품은 휴대하세요.",
+      "⏱️ 우선순위 조절: 시간이 부족하면 몬티키엘로(⑧) 생략, 더 늦어지면 오르비에토(⑩)는 생략합니다. 바뇨 비뇨니(④)·비탈레타 예배당(⑤)은 핵심 명소로 우선 방문 권장.",
+      "🎫 시비타 디 반뇨레쪼: 바뇨레쪼 주차 후 1965년 보행교(Ponte di Civita · 통행료 부과)를 걸어 진입합니다. 안개·이슬비 시 바닥이 미끄러우니 편한 운동화 착용.",
+      "⛽ 로마 진입 팁: 시비타~로마 약 120km(1.5~2시간). A1 고속도로 진입 전 주유를 마치고 해 질 녘 이전 로마 방향으로 이동하는 것을 권장합니다."
+    ],
+    transport: "🚗 렌터카 (시에나 → SS2·SP146 발도르차 → 바뇨레쪼 → 오르비에토 → A1 고속도로 → 로마) · 🏨 로마 2박 숙소"
   }
 ];
 
@@ -1536,6 +1685,54 @@ const ROUTES = {
       "캄포 광장 도착 즉시 만자의 탑 12:15 회차 확보 (회차별 인원 제한)",
       "시간이 남으면 성 요한 세례당(OPA SI PASS 포함)도 추가 방문",
       "대성당 지붕 투어 '천국의 문(Porta del Cielo)'은 통합권과 별도인 경우가 많음"
+    ]
+  },
+  "DAY 6 오후": {
+    title: "🌾 발도르차 드라이브 · 시비타 디 반뇨레쪼 → 로마 도착",
+    subtitle: "시에나 출발 → 발도르차 8개 포토 스팟 → 천공의 성 시비타 디 반뇨레쪼 → 오르비에토 → 로마",
+    image: "images/valdorcia_day6pm.jpg",
+    sections: [
+      {
+        icon: "🌾",
+        title: "구간 1: 발도르차 진입 & 글래디에이터 · 온천 마을",
+        time: "순서 ①~④ (약 1시간 10~30분)",
+        places: [
+          "산퀴리코도르차 (San Quirico d'Orcia)",
+          "글래디에이터 전망대 (View point Gladiator)",
+          "막시무스의 집 (SS2 사이프러스 길)",
+          "바뇨 비뇨니 (Bagno Vignoni)"
+        ],
+        highlights: ["막시무스의 집 (SS2 사이프러스 길)", "바뇨 비뇨니 (Bagno Vignoni)"]
+      },
+      {
+        icon: "📸",
+        title: "구간 2: 비탈레타 예배당 · SP146 뷰포인트 · 피엔차 · 몬티키엘로",
+        time: "순서 ⑤~⑧ (약 1시간 20~50분)",
+        places: [
+          "비탈레타 예배당 (Chapel Vitaleta)",
+          "발도르차 파노라마 뷰포인트 (SP146)",
+          "피엔차 (Pienza) & 귀향길 스팟",
+          "몬티키엘로 (Monticchiello)"
+        ],
+        highlights: ["비탈레타 예배당 (Chapel Vitaleta)", "피엔차 (Pienza) & 귀향길 스팟"]
+      },
+      {
+        icon: "🏰",
+        title: "구간 3: 천공의 성 시비타 디 반뇨레쪼 · 오르비에토 → 로마",
+        time: "순서 ⑨~⑪ (약 3~4시간 · 이동 포함)",
+        places: [
+          "시비타 디 반뇨레쪼 (Civita di Bagnoregio)",
+          "오르비에토 (Orvieto)",
+          "로마 도착 (A due passi da Trastevere)"
+        ],
+        highlights: ["시비타 디 반뇨레쪼 (Civita di Bagnoregio)"]
+      }
+    ],
+    tips: [
+      "🧳 트렁크·ZTL 주의: 로마 이동일 캐리어 보관을 위해 트렁크 커버를 닫고 귀중품은 휴대, 산퀴리코도르차·피엔차·몬티키엘로 ZTL 진입 금지",
+      "⏱️ 우선순위 조절: 시간 부족 시 몬티키엘로(⑧) 생략 → 더 늦어지면 오르비에토(⑩) 생략 후 로마 직행 (바뇨 비뇨니·비탈레타 예배당 우선)",
+      "🎬 막시무스의 집: SS2, 53023 Castiglione d'Orcia SI (Plus Code: 2JCP+PQ) — 사유지 진입 금지, 외부에서만 촬영",
+      "⛽ 로마 진입 팁: 시비타 보행교(통행료) 관람 후 A1 고속도로 진입 전 주유 완료 → 로마 약 120km(1.5~2시간)"
     ]
   }
 };

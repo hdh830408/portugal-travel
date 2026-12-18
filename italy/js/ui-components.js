@@ -9,7 +9,7 @@ function buildDayPills() {
   const container = document.getElementById('dayPills');
   if (container) {
     container.innerHTML = days.map(d =>
-      `<div class="day-pill ${AppState.filters.food.day === d ? 'active' : ''}" onclick="selectDay('${d}')">${labels[d]}</div>`
+      `<div class="day-pill ${AppState.filters.food.day === d ? 'active' : ''}" data-day="${d}" onclick="selectDay('${d}')">${labels[d]}</div>`
     ).join('');
   }
 }
@@ -31,7 +31,7 @@ function buildLandmarkDayFilter() {
   const container = document.getElementById('landmarkDayPills');
   if (container) {
     container.innerHTML = days.map(d =>
-      `<div class="day-pill ${AppState.filters.landmark.day === d ? 'active' : ''}" onclick="selectLandmarkDay('${d}')">${labels[d]}</div>`
+      `<div class="day-pill ${AppState.filters.landmark.day === d ? 'active' : ''}" data-day="${d}" onclick="selectLandmarkDay('${d}')">${labels[d]}</div>`
     ).join('');
   }
 }

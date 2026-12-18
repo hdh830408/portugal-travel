@@ -33,9 +33,25 @@ function init() {
   }, 10);
 
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
-    navigator.serviceWorker.getRegistrations().then(regs => {
-      regs.forEach(reg => reg.update().catch(() => {}));
-    }).catch(() => {});
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || refreshing) return;
+      const isAudioPlaying = typeof AudioGuideController !== 'undefined' && AudioGuideController.getState?.().status === 'playing';
+      if (isAudioPlaying) {
+        UI.showToast('🔄 새 업데이트가 준비되었습니다. 오디오 정지 후 새로고침하세요.');
+        return;
+      }
+      refreshing = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).then(reg => {
+      reg.update().catch(() => {});
+    }).catch(() => {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(reg => reg.update().catch(() => {}));
+      }).catch(() => {});
+    });
   }
 
   setupSubscriptions();
@@ -184,7 +200,7 @@ function setupSubscriptions() {
   Store.subscribe('foodFilterChange', ({ key, value }) => {
     if (key === 'day') {
       document.querySelectorAll('#dayPills .day-pill').forEach(el =>
-        el.classList.toggle('active', el.textContent.includes(value === 'all' ? '전체' : value.replace('DAY ', 'Day')))
+        el.classList.toggle('active', el.dataset.day ? el.dataset.day === value : el.textContent.trim() === (value === 'all' ? '전체' : value.replace('DAY ', 'Day')))
       );
     }
     if (key === 'cat') {
@@ -219,7 +235,7 @@ function setupSubscriptions() {
   Store.subscribe('landmarkFilterChange', ({ key, value }) => {
     if (key === 'day') {
       document.querySelectorAll('#landmarkDayPills .day-pill').forEach(el =>
-        el.classList.toggle('active', el.textContent.includes(value === 'all' ? '전체' : value.replace('DAY ', 'Day')))
+        el.classList.toggle('active', el.dataset.day ? el.dataset.day === value : el.textContent.trim() === (value === 'all' ? '전체' : value.replace('DAY ', 'Day')))
       );
     }
     if (key === 'cat') {
