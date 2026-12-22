@@ -1236,6 +1236,235 @@ const PLACES = [
     address: "Trastevere, Roma",
     description: "A1 고속도로(시비타·고속도로 진입 전 주유 권장) 및 실시간 교통 확인 후 트라스테베레 숙소 또는 렌터카 반납지 이동",
     days: ["DAY 6 오후"]
+  },
+
+  // ── 시에나 오페라 박물관 작품별 오디오북 체크리스트 (18편: 프롤로그 + 1~16 + 에필로그) ──
+  {
+    name: "시에나 오페라 박물관 프롤로그",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "프롤로그 · 도입",
+    price: "OPA SI PASS 포함",
+    hours: "전체 도입 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "미완성 신축 대성당의 오른쪽 측면 복도를 개조해 만든 시에나 오페라 박물관의 역사와 《그림이 들려주는 시에나 이야기》 전체 감상 동선 안내",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "용서의 성모",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "① 지상층 조각 갤러리",
+    price: "OPA SI PASS 포함",
+    hours: "도나텔로 · 약 1458년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "원래 대성당 남쪽 '용서의 문' 위에 있던 원형 대리석 부조. 얕은 돋을새김(스치아치아토) 기법으로 그림 같은 깊이감과 성모자의 애틋한 감정을 표현한 작품",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "대성당 파사드 원본 조각상들",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "② 지상층 조각 갤러리",
+    price: "OPA SI PASS 포함",
+    hours: "조반니 피사노 등 · 13세기 말 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "대성당 정면 외벽을 장식하던 예언자 하박국·미리암·철학자·시빌라의 대리석 진품 조각상들. 얼굴 표정과 옷 주름을 눈높이에서 감상할 수 있음",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "두초의 스테인드글라스 장미창",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "③ 지상층 조각 갤러리",
+    price: "OPA SI PASS 포함",
+    hours: "두초 디 부오닌세냐 · 1287~1290년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "지름 6m가 넘는 원본 원형 스테인드글라스. 성모의 임종·승천·대관식과 시에나 4대 수호성인, 네 복음서 저자가 배치된 초기 이탈리아 스테인드글라스 걸작",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "두초의 마에스타: 전면",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "④ 두초의 방",
+    price: "OPA SI PASS 포함",
+    hours: "두초 디 부오닌세냐 · 1308~1311년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "시에나 대성당 중앙 제단을 장식하던 양면 제단화의 전면. 대리석 왕좌의 성모자를 천사 20명·사도·시에나 4대 수호성인이 둘러싼 14세기 시에나 화파 최고 걸작",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "두초의 마에스타: 후면, 예수의 수난",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑤ 두초의 방",
+    price: "OPA SI PASS 포함",
+    hours: "두초 디 부오닌세냐 · 1308~1311년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "예루살렘 입성부터 유다의 배신, 십자가 수난과 부활까지를 26개 장면 연작으로 그려 비잔틴 양식의 경직성을 깬 서사 걸작",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "성모 마리아의 탄생",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑥ 두초의 방",
+    price: "OPA SI PASS 포함",
+    hours: "피에트로 로렌체티 · 1342년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "성모 탄생의 순간을 중세 이탈리아 가정집 내부의 3차원 공간(선구적 원근법)과 화려한 색채로 묘사한 삼연작 제단화",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "성모자와 성인들",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑦ 야코포 델라 퀘르차의 방",
+    price: "OPA SI PASS 포함",
+    hours: "야코포 델라 퀘르차 · 1415~1420년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "세례당 세례반을 설계한 시에나 출신 르네상스 조각가 야코포 델라 퀘르차의 우아하고 입체적인 조각 작품",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "주교의 지팡이",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑧ 보물실",
+    price: "OPA SI PASS 포함",
+    hours: "작가 미상 · 15세기 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "보물실(Sala del Tesoro)에 전시된 15세기 상아 조각 주교 지팡이. 정교한 중세 공예 세부가 돋보이는 성물",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "세례 요한의 팔 성해함",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑨ 보물실",
+    price: "OPA SI PASS 포함",
+    hours: "프란체스코 단토니오 · 1466년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "세례 요한의 팔뼈를 보관하기 위해 제작된 화려한 금속 공예 성해함",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "베르니니가 디자인한 황금 장미",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑩ 보물실",
+    price: "OPA SI PASS 포함",
+    hours: "베르니니 디자인 · 1658년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "교황이 시에나 대성당에 기증한 성물 중 하나로, 잔 로렌초 베르니니의 디자인으로 알려진 황금 장미(Golden Rose)",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "큰 눈의 성모",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑪ 큰 눈의 성모 방",
+    price: "OPA SI PASS 포함",
+    hours: "마에스트로 디 트레사 · 13세기 전반 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "1260년 몬타페르티 전투 직전 시에나 시민들이 승리를 기원했던 초기 중세 성모화. 강렬하고 큰 눈빛이 특징이며 3층 전시실 이름의 유래",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "겸손의 성모와 성인들",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑫ 큰 눈의 성모 방",
+    price: "OPA SI PASS 포함",
+    hours: "그레고리오 디 체코 · 1423년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "3층 큰 눈의 성모 방 입구 모서리 벽면에 전시된 우아하고 장식적인 시에나 화파의 제단화",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "캄포 광장에서 설교하는 성 베르나르디노",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑬ 큰 눈의 성모 방",
+    price: "OPA SI PASS 포함",
+    hours: "사노 디 피에트로 · 1440년대 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "15세기 시에나 캄포 광장과 푸블리코 궁전의 모습을 생생하게 담아 역사적 사료 가치가 높은 성 베르나르디노 설교 장면",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "산 프란체스코 광장에서 설교하는 성 베르나르디노",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑭ 큰 눈의 성모 방",
+    price: "OPA SI PASS 포함",
+    hours: "사노 디 피에트로 · 1440년대 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "13번과 나란히 전시된 연작으로, 시에나 산 프란체스코 광장에서 설교하는 성 베르나르디노의 모습을 그린 작품",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "왕좌에 앉은 성모자와 성 안토니오, 성 베르나르디노",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑮ 알피에리 방",
+    price: "OPA SI PASS 포함",
+    hours: "마테오 디 조반니 · 1460년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "3층 알피에리 방에 전시된 15세기 후반 시에나 거장 마테오 디 조반니의 작품. 섬세한 인체 표현과 르네상스풍 왕좌가 특징",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "왕좌에 앉은 성 바오로",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "⑯ 알피에리 방",
+    price: "OPA SI PASS 포함",
+    hours: "도메니코 베카푸미 · 1516년 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "시에나 매너리즘의 거장 베카푸미가 강한 명암 대조와 역동적인 신체 비례로 표현한 성 바오로",
+    days: ["시에나 오페라 박물관"]
+  },
+  {
+    name: "시에나 오페라 박물관 에필로그",
+    searchName: "Museo dell Opera del Duomo Siena",
+    rating: "에필로그 · 마무리",
+    price: "OPA SI PASS 포함",
+    hours: "전체 마무리 · 해설 3분",
+    type: "artwork",
+    checklist: true,
+    address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
+    description: "오페라 박물관 관람을 마치고 파차토네 전망대·캄포 광장으로 이어지는 전체 감상 정리 및 여운",
+    days: ["시에나 오페라 박물관"]
+  }
+];
+
+// ─────────────────────────────────────────────
+// 🎧 체크리스트 전용 테마 컬렉션 (일정 탭 외 별도 오디오북 섹션)
+// ─────────────────────────────────────────────
+const CHECKLIST_COLLECTIONS = [
+  {
+    key: "시에나 오페라 박물관",
+    date: "5/28 · 약 54분",
+    title: "🏛️ 시에나 오페라 박물관 — 《그림이 들려주는 시에나 이야기》 (프롤로그·16작품·에필로그)"
   }
 ];
 

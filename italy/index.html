@@ -12,8 +12,8 @@
     <title>🇮🇹 Italy 2027</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261222a">
-    <link rel="stylesheet" href="css/field-sequence.css?v=20261222a">
+    <link rel="stylesheet" href="css/styles.css?v=20261222b">
+    <link rel="stylesheet" href="css/field-sequence.css?v=20261222b">
 </head>
 <body>
 <div id="app">
@@ -1340,6 +1340,184 @@
         <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏛️ 시에나 대성당 오페라 박물관 · 미술 감상 가이드</h2>
         <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">시에나 · 대성당 2편 · 조각 갤러리 → 두초의 장미창 → 마에스타 → 보물방 → 3층 시에나 회화</p>
 
+        <!-- 상단 작품별 리스트 표 (오디오북 체크리스트 18편 연동) -->
+        <div style="margin-bottom:16px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <h3 style="font-size:15px;font-weight:800;color:var(--accent);margin:0;">🎧 시에나 오페라 박물관 작품별 리스트 (총 18편)</h3>
+            <span style="font-size:11px;color:var(--muted);">《그림이 들려주는 시에나 이야기》 · 프롤로그 + 16작품 + 에필로그</span>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin:0 0 8px;line-height:1.5;">
+            작품명을 누르면 <b style="color:var(--accent);">📋 체크리스트 탭</b>의 해당 작품 오디오북 카드로 바로 이동합니다.
+          </p>
+          <div style="overflow-x:auto;margin-bottom:12px;border-radius:6px;border:1px solid var(--border);">
+            <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;">
+              <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+                <tr>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);width:54px;text-align:center;">번호</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);min-width:170px;">작품명</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);min-width:110px;">작가</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);min-width:86px;">제작 시기</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);width:46px;text-align:center;">해설</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:rgba(232,168,74,.08);">
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--gold);font-weight:700;">도입</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('시에나 오페라 박물관 프롤로그')" style="cursor:pointer;text-decoration:underline;font-weight:700;">🎧 시에나 오페라 박물관 프롤로그</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">전체 도입 안내</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">-</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">1</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('용서의 성모')" style="cursor:pointer;text-decoration:underline;font-weight:700;">용서의 성모</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">도나텔로</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">약 1458년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">2</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('대성당 파사드 원본 조각상들')" style="cursor:pointer;text-decoration:underline;font-weight:700;">대성당 파사드 원본 조각상들</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">조반니 피사노 등</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">13세기 말</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">3</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('두초의 스테인드글라스 장미창')" style="cursor:pointer;text-decoration:underline;font-weight:700;">두초의 스테인드글라스 장미창</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">두초 디 부오닌세냐</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1287~1290년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('두초의 마에스타: 전면')" style="cursor:pointer;text-decoration:underline;font-weight:700;">두초의 마에스타: 전면</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">두초 디 부오닌세냐</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1308~1311년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">5</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('두초의 마에스타: 후면, 예수의 수난')" style="cursor:pointer;text-decoration:underline;font-weight:700;">두초의 마에스타: 후면, 예수의 수난</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">두초 디 부오닌세냐</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1308~1311년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">6</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('성모 마리아의 탄생')" style="cursor:pointer;text-decoration:underline;font-weight:700;">성모 마리아의 탄생</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">피에트로 로렌체티</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1342년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">7</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('성모자와 성인들')" style="cursor:pointer;text-decoration:underline;font-weight:700;">성모자와 성인들</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">야코포 델라 퀘르차</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1415~1420년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">8</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('주교의 지팡이')" style="cursor:pointer;text-decoration:underline;font-weight:700;">주교의 지팡이</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">작가 미상</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">15세기</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">9</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('세례 요한의 팔 성해함')" style="cursor:pointer;text-decoration:underline;font-weight:700;">세례 요한의 팔 성해함</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">프란체스코 단토니오</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1466년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">10</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('베르니니가 디자인한 황금 장미')" style="cursor:pointer;text-decoration:underline;font-weight:700;">베르니니가 디자인한 황금 장미</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">베르니니 디자인</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1658년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">11</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('큰 눈의 성모')" style="cursor:pointer;text-decoration:underline;font-weight:700;">큰 눈의 성모</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">마에스트로 디 트레사</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">13세기 전반</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">12</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('겸손의 성모와 성인들')" style="cursor:pointer;text-decoration:underline;font-weight:700;">겸손의 성모와 성인들</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">그레고리오 디 체코</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1423년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">13</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('캄포 광장에서 설교하는 성 베르나르디노')" style="cursor:pointer;text-decoration:underline;font-weight:700;">캄포 광장에서 설교하는 성 베르나르디노</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">사노 디 피에트로</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1440년대</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">14</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('산 프란체스코 광장에서 설교하는 성 베르나르디노')" style="cursor:pointer;text-decoration:underline;font-weight:700;">산 프란체스코 광장에서 설교하는 성 베르나르디노</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">사노 디 피에트로</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1440년대</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">15</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('왕좌에 앉은 성모자와 성 안토니오, 성 베르나르디노')" style="cursor:pointer;text-decoration:underline;font-weight:700;">왕좌에 앉은 성모자와 성 안토니오, 성 베르나르디노</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">마테오 디 조반니</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1460년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">16</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('왕좌에 앉은 성 바오로')" style="cursor:pointer;text-decoration:underline;font-weight:700;">왕좌에 앉은 성 바오로</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">도메니코 베카푸미</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1516년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td>
+                </tr>
+                <tr style="background:rgba(232,168,74,.08);">
+                  <td style="padding:7px 8px;text-align:center;color:var(--gold);font-weight:700;">마무리</td>
+                  <td style="padding:7px 8px;color:var(--text);"><span onclick="UI.openChecklistGuideByName('시에나 오페라 박물관 에필로그')" style="cursor:pointer;text-decoration:underline;font-weight:700;">🎧 시에나 오페라 박물관 에필로그</span></td>
+                  <td style="padding:7px 8px;color:var(--muted);">전체 마무리 안내</td>
+                  <td style="padding:7px 8px;color:var(--muted);">-</td>
+                  <td style="padding:7px 8px;text-align:center;color:var(--accent);font-weight:700;">3분</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="font-size:13px;font-weight:800;color:var(--gold);margin:0 0 6px;">🧭 전시 구역별 구성</h4>
+          <div style="overflow-x:auto;border-radius:6px;border:1px solid var(--border);">
+            <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;">
+              <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+                <tr>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);">전시 구역</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);text-align:center;">작품 번호</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);text-align:center;">작품 수</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);text-align:center;">예상 시간</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="padding:6px 8px;border-bottom:1px solid var(--line);color:var(--text);font-weight:600;">지상층 조각 갤러리</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">①~③</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3개</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">9분</td></tr>
+                <tr><td style="padding:6px 8px;border-bottom:1px solid var(--line);color:var(--text);font-weight:600;">두초의 방</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">④~⑥</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3개</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">9분</td></tr>
+                <tr><td style="padding:6px 8px;border-bottom:1px solid var(--line);color:var(--text);font-weight:600;">야코포 델라 퀘르차의 방</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">⑦</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">1개</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3분</td></tr>
+                <tr><td style="padding:6px 8px;border-bottom:1px solid var(--line);color:var(--text);font-weight:600;">보물실</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">⑧~⑩</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">3개</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">9분</td></tr>
+                <tr><td style="padding:6px 8px;border-bottom:1px solid var(--line);color:var(--text);font-weight:600;">큰 눈의 성모 방</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">⑪~⑭</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">4개</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">12분</td></tr>
+                <tr><td style="padding:6px 8px;border-bottom:1px solid var(--line);color:var(--text);font-weight:600;">알피에리 방</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">⑮~⑯</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">2개</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);">6분</td></tr>
+                <tr style="background:rgba(232,168,74,.12);font-weight:700;"><td style="padding:7px 8px;color:var(--accent);">합계</td><td style="padding:7px 8px;text-align:center;color:var(--accent);">①~⑯</td><td style="padding:7px 8px;text-align:center;color:var(--accent);">16개</td><td style="padding:7px 8px;text-align:center;color:var(--accent);">48분</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:6px;">
+            전체 구성: <b style="color:var(--text);">프롤로그 3분 + 작품 해설 48분 + 에필로그 3분 = 약 54분</b> (※ 시간은 제작 목표치) · 출처: <a href="https://operaduomo.siena.it/en/cathedral-museum/" target="_blank" style="color:var(--blue);">operaduomo.siena.it/en/cathedral-museum/</a>
+          </div>
+        </div>
+
         <!-- 코스 요약 -->
         <div class="route-summary" style="margin-bottom:14px;">
           <div class="route-summary-title">🗺️ 오페라 박물관 관람 동선 한눈에 보기</div>
@@ -1376,28 +1554,28 @@
             </thead>
             <tbody>
               <tr><td colspan="3" style="background:rgba(232,168,74,.15);color:var(--accent);padding:6px 8px;font-weight:700;">🗿 지상층 · 조각 갤러리</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">1</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="showPlaceFromRoute('두오모 오페라 박물관 · 파차토네 전망대')" style="cursor:pointer;text-decoration:underline;"><b>도나텔로의 〈용서의 성모〉</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena+Piazza+del+Duomo+8" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">원형 대리석 부조, 스치아치아토 기법</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>대성당 파사드 원본 조각상들</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">예언자 하박국, 미리암 등 진품</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>두초의 스테인드글라스 장미창</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">복도 끝 정면, 지름 6m 이상</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">1</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('용서의 성모')" style="cursor:pointer;text-decoration:underline;"><b>도나텔로의 〈용서의 성모〉</b></span><br><a href="https://www.google.com/maps/search/?api=1&query=Museo+dell+Opera+del+Duomo+Siena+Piazza+del+Duomo+8" target="_blank" style="color:var(--blue);font-size:10px;">📍 오페라 박물관</a></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">원형 대리석 부조, 스치아치아토 기법</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">2</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('대성당 파사드 원본 조각상들')" style="cursor:pointer;text-decoration:underline;"><b>대성당 파사드 원본 조각상들</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">예언자 하박국, 미리암 등 진품</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">3</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('두초의 스테인드글라스 장미창')" style="cursor:pointer;text-decoration:underline;"><b>두초의 스테인드글라스 장미창</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">복도 끝 정면, 지름 6m 이상</td></tr>
 
               <tr><td colspan="3" style="background:rgba(74,158,255,.15);color:var(--blue);padding:6px 8px;font-weight:700;">🎨 1층 · 두초의 방과 조각 전시실</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>두초의 마에스타 (전면)</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">1308~1311, 성모와 천사·성인</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">5</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>두초의 마에스타 (후면) — 예수의 수난</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">26개 장면 연작</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">6</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>피에트로 로렌체티의 〈성모 마리아의 탄생〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">1342, 삼연작 제단화</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">7</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>야코포 델라 퀘르차의 방</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">시에나 출신 르네상스 조각가</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">4</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('두초의 마에스타: 전면')" style="cursor:pointer;text-decoration:underline;"><b>두초의 마에스타 (전면)</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">1308~1311, 성모와 천사·성인</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">5</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('두초의 마에스타: 후면, 예수의 수난')" style="cursor:pointer;text-decoration:underline;"><b>두초의 마에스타 (후면) — 예수의 수난</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">26개 장면 연작</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--blue);font-weight:700;">6</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('성모 마리아의 탄생')" style="cursor:pointer;text-decoration:underline;"><b>피에트로 로렌체티의 〈성모 마리아의 탄생〉</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">1342, 삼연작 제단화</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">7</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('성모자와 성인들')" style="cursor:pointer;text-decoration:underline;"><b>야코포 델라 퀘르차의 방</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">시에나 출신 르네상스 조각가</td></tr>
 
               <tr><td colspan="3" style="background:rgba(232,168,74,.15);color:var(--accent);padding:6px 8px;font-weight:700;">💎 보물방 (Sala del Tesoro)</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">8</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>주교의 지팡이</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">15세기 상아 조각</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">9</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>세례 요한의 팔 성해함</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">프란체스코 단토니오</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">10</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>베르니니가 디자인한 황금 장미</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">Golden Rose</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">8</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('주교의 지팡이')" style="cursor:pointer;text-decoration:underline;"><b>주교의 지팡이</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">15세기 상아 조각</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">9</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('세례 요한의 팔 성해함')" style="cursor:pointer;text-decoration:underline;"><b>세례 요한의 팔 성해함</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">프란체스코 단토니오</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">10</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('베르니니가 디자인한 황금 장미')" style="cursor:pointer;text-decoration:underline;"><b>베르니니가 디자인한 황금 장미</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">Golden Rose</td></tr>
 
               <tr><td colspan="3" style="background:rgba(46,196,160,.15);color:var(--teal);padding:6px 8px;font-weight:700;">🖼️ 3층 · 큰 눈의 성모 방과 알피에리 방</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">11</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>마에스트로 디 트레사의 〈큰 눈의 성모〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">방 이름의 유래, 1260년 몬타페르티 전투</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">12</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>그레고리오 디 체코의 〈겸손의 성모와 성인들〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">입구 왼쪽 모서리 벽면</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">13</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>사노 디 피에트로의 〈캄포 광장에서 설교하는 성 베르나르디노〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">방 위쪽 긴 벽면</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">14</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>사노 디 피에트로의 〈산 프란체스코 광장에서 설교하는 성 베르나르디노〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">13번 옆에 나란히</td></tr>
-              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">15</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><b>마테오 디 조반니의 〈왕좌에 앉은 성모자와 성 안토니오, 성 베르나르디노〉</b></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">알피에리 방</td></tr>
-              <tr><td style="padding:8px;text-align:center;color:var(--teal);font-weight:700;">16</td><td style="padding:8px;color:var(--text);"><b>도메니코 베카푸미의 〈왕좌에 앉은 성 바오로〉</b></td><td style="padding:8px;color:var(--muted);">알피에리 방, 시에나 매너리즘</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">11</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('큰 눈의 성모')" style="cursor:pointer;text-decoration:underline;"><b>마에스트로 디 트레사의 〈큰 눈의 성모〉</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">방 이름의 유래, 1260년 몬타페르티 전투</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">12</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('겸손의 성모와 성인들')" style="cursor:pointer;text-decoration:underline;"><b>그레고리오 디 체코의 〈겸손의 성모와 성인들〉</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">입구 왼쪽 모서리 벽면</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">13</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('캄포 광장에서 설교하는 성 베르나르디노')" style="cursor:pointer;text-decoration:underline;"><b>사노 디 피에트로의 〈캄포 광장에서 설교하는 성 베르나르디노〉</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">방 위쪽 긴 벽면</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">14</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('산 프란체스코 광장에서 설교하는 성 베르나르디노')" style="cursor:pointer;text-decoration:underline;"><b>사노 디 피에트로의 〈산 프란체스코 광장에서 설교하는 성 베르나르디노〉</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">13번 옆에 나란히</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--line);text-align:center;color:var(--teal);font-weight:700;">15</td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('왕좌에 앉은 성모자와 성 안토니오, 성 베르나르디노')" style="cursor:pointer;text-decoration:underline;"><b>마테오 디 조반니의 〈왕좌에 앉은 성모자와 성 안토니오, 성 베르나르디노〉</b></span></td><td style="padding:8px;border-bottom:1px solid var(--line);color:var(--muted);">알피에리 방</td></tr>
+              <tr><td style="padding:8px;text-align:center;color:var(--teal);font-weight:700;">16</td><td style="padding:8px;color:var(--text);"><span onclick="UI.openChecklistGuideByName('왕좌에 앉은 성 바오로')" style="cursor:pointer;text-decoration:underline;"><b>도메니코 베카푸미의 〈왕좌에 앉은 성 바오로〉</b></span></td><td style="padding:8px;color:var(--muted);">알피에리 방, 시에나 매너리즘</td></tr>
             </tbody>
           </table>
         </div>
@@ -2007,21 +2185,21 @@
   </div>
 </div>
 
-    <script src="coords_data.js?v=20261222a"></script>
-    <script src="italy_guides.js?v=20261222a"></script>
-    <script src="audio_guides.js?v=20261222a"></script>
-    <script src="field_sequences.js?v=20261222a"></script>
-    <script src="italy_data.js?v=20261222a"></script>
-    <script src="js/state.js?v=20261222a"></script>
-    <script src="js/store.js?v=20261222a"></script>
-    <script src="js/utils.js?v=20261222a"></script>
-    <script src="js/data-service.js?v=20261222a"></script>
-    <script src="js/toast.js?v=20261222a"></script>
-    <script src="js/skeleton.js?v=20261222a"></script>
-    <script src="js/place-card.js?v=20261222a"></script>
-    <script src="js/modal.js?v=20261222a"></script>
-    <script src="js/audio-guide.js?v=20261222a"></script>
-    <script src="js/ui-components.js?v=20261222a"></script>
-    <script src="js/app.js?v=20261222a"></script>
+    <script src="coords_data.js?v=20261222b"></script>
+    <script src="italy_guides.js?v=20261222b"></script>
+    <script src="audio_guides.js?v=20261222b"></script>
+    <script src="field_sequences.js?v=20261222b"></script>
+    <script src="italy_data.js?v=20261222b"></script>
+    <script src="js/state.js?v=20261222b"></script>
+    <script src="js/store.js?v=20261222b"></script>
+    <script src="js/utils.js?v=20261222b"></script>
+    <script src="js/data-service.js?v=20261222b"></script>
+    <script src="js/toast.js?v=20261222b"></script>
+    <script src="js/skeleton.js?v=20261222b"></script>
+    <script src="js/place-card.js?v=20261222b"></script>
+    <script src="js/modal.js?v=20261222b"></script>
+    <script src="js/audio-guide.js?v=20261222b"></script>
+    <script src="js/ui-components.js?v=20261222b"></script>
+    <script src="js/app.js?v=20261222b"></script>
 </body>
 </html>

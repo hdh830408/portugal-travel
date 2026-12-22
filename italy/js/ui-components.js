@@ -804,15 +804,18 @@ function renderChecklist() {
     places.forEach(p => {
       const isChecked = visitedPlaces.includes(p.name);
       const searchName = p.searchName || p.name;
-      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchName)}`;
       const guide = guidesMap[p.name] || null;
       const fieldSequence = fieldSequencesMap[p.name] || [];
       const hasFieldSequence = fieldSequence.length > 0;
       const fieldProgress = getFieldProgress(p.name);
       const hasGuide = Boolean(guide && Array.isArray(guide.paragraphs) && guide.paragraphs.length > 0);
-      const isExpandable = hasGuide || hasFieldSequence;
+      const isArtwork = p.type === 'artwork';
+      const isExpandable = hasGuide || hasFieldSequence || isArtwork;
       const isExpanded = isExpandable && openChecklistGuideName === p.name;
       const displayLabel = guide?.displayTitle || p.name;
+      const subLabel = hasGuide && guide.subtitle
+        ? guide.subtitle
+        : (isArtwork ? [p.rating, p.hours].filter(Boolean).join(' · ') : '');
 
       sectionHtml += `
         <div class="checklist-card ${isChecked ? 'checked' : ''} ${isExpanded ? 'expanded' : ''}" data-place="${esc(p.name)}">
@@ -823,16 +826,16 @@ function renderChecklist() {
             <div class="checklist-title-btn ${isExpandable ? 'has-guide' : ''}" onclick="${isExpandable ? "UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)" : "UI.toggleChecklist(this.closest('.checklist-card').dataset.place)"}">
               <div class="checklist-title-main">
                 <span class="checklist-place-name">${esc(displayLabel)}</span>
-                ${hasGuide ? '<span class="checklist-audio-badge">🎧 오디오</span>' : ''}
+                ${hasGuide ? '<span class="checklist-audio-badge">🎧 오디오</span>' : (isArtwork ? '<span class="checklist-audio-badge checklist-audio-pending">🎧 오디오 준비중</span>' : '')}
               </div>
-              ${hasGuide && guide.subtitle ? `<div class="checklist-place-sub">${esc(guide.subtitle)}</div>` : ''}
+              ${subLabel ? `<div class="checklist-place-sub">${esc(subLabel)}</div>` : ''}
             </div>
             ${isExpandable ? `<span class="checklist-chevron" onclick="UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)">▼</span>` : ''}
             <button type="button" data-query="${esc(searchName)}" onclick="event.stopPropagation(); openMap(this.dataset.query)" class="checklist-map-btn">
               📍 지도
             </button>
           </div>
-                    ${isExpandable ? `
+          ${isExpandable ? `
             <div class="checklist-guide-panel ${isExpanded ? 'open' : ''}">
               ${hasFieldSequence ? `
                 <div class="field-sequence-panel">
@@ -843,40 +846,51 @@ function renderChecklist() {
                         <input type="checkbox" ${fieldProgress.includes(stepIndex) ? 'checked' : ''} onchange="UI.toggleFieldSequence('${p.name.replace(/'/g, "\\'")}', ${stepIndex})">
                         <span class="field-sequence-number">${stepIndex + 1}</span>
                         <span class="field-sequence-copy"><strong>${esc(step.title)}</strong><small>${esc(step.instruction)}</small></span>
-                        ${guide && typeof step.audioPara === 'number' ? `<button type="button" class="field-sequence-audio" onclick="event.stopPropagation(); AudioGuideController.play('${p.name.replace(/'/g, "\\'")}', ${step.audioPara})">▶</button>` : ''}
+                        ${hasGuide && typeof step.audioPara === 'number' ? `<button type="button" class="field-sequence-audio" onclick="event.stopPropagation(); AudioGuideController.play('${p.name.replace(/'/g, "\\'")}', ${step.audioPara})">▶</button>` : ''}
                       </label>
                     `).join('')}
                   </div>
                 </div>
               ` : ''}
-              <div class="checklist-audio-bar">
-                <div class="checklist-audio-actions">
-                  <button class="checklist-play-btn" onclick="AudioGuideController.togglePlayPause(this.closest('.checklist-card').dataset.place)">▶ 오디오 재생</button>
-                  <button class="checklist-skip-btn" onclick="AudioGuideController.seekBy(-15, this.closest('.checklist-card').dataset.place)" title="15초 뒤로">↺15s</button>
-                  <button class="checklist-skip-btn" onclick="AudioGuideController.seekBy(15, this.closest('.checklist-card').dataset.place)" title="15초 앞으로">15s↻</button>
-                  <button class="checklist-stop-btn" onclick="AudioGuideController.stop(this.closest('.checklist-card').dataset.place)" disabled>⏹ 초기화</button>
-                  <span class="checklist-audio-progress">총 ${guide.paragraphs.length}문단</span>
-                </div>
-                ${guide.audioSrc ? `
-                  <div class="checklist-seek-wrap">
-                    <input type="range" class="checklist-audio-seek" min="0" max="${Math.ceil(guide.duration || 100)}" value="0" step="1" aria-label="재생 위치 이동" oninput="this.style.setProperty('--seek-pct', (this.max > 0 ? (this.value / this.max * 100).toFixed(1) : 0) + '%')" onchange="AudioGuideController.seekTo(this.value, this.closest('.checklist-card').dataset.place)">
+              ${hasGuide ? `
+                <div class="checklist-audio-bar">
+                  <div class="checklist-audio-actions">
+                    <button class="checklist-play-btn" onclick="AudioGuideController.togglePlayPause(this.closest('.checklist-card').dataset.place)">▶ 오디오 재생</button>
+                    <button class="checklist-skip-btn" onclick="AudioGuideController.seekBy(-15, this.closest('.checklist-card').dataset.place)" title="15초 뒤로">↺15s</button>
+                    <button class="checklist-skip-btn" onclick="AudioGuideController.seekBy(15, this.closest('.checklist-card').dataset.place)" title="15초 앞으로">15s↻</button>
+                    <button class="checklist-stop-btn" onclick="AudioGuideController.stop(this.closest('.checklist-card').dataset.place)" disabled>⏹ 초기화</button>
+                    <span class="checklist-audio-progress">총 ${guide.paragraphs.length}문단</span>
                   </div>
-                ` : ''}
-                <div class="checklist-rate-group">
-                  ${rates.map(r => `<button class="checklist-rate-btn" data-rate="${r}" onclick="AudioGuideController.setRate(${r})">${r}x</button>`).join('')}
+                  ${guide.audioSrc ? `
+                    <div class="checklist-seek-wrap">
+                      <input type="range" class="checklist-audio-seek" min="0" max="${Math.ceil(guide.duration || 100)}" value="0" step="1" aria-label="재생 위치 이동" oninput="this.style.setProperty('--seek-pct', (this.max > 0 ? (this.value / this.max * 100).toFixed(1) : 0) + '%')" onchange="AudioGuideController.seekTo(this.value, this.closest('.checklist-card').dataset.place)">
+                    </div>
+                  ` : ''}
+                  <div class="checklist-rate-group">
+                    ${rates.map(r => `<button class="checklist-rate-btn" data-rate="${r}" onclick="AudioGuideController.setRate(${r})">${r}x</button>`).join('')}
+                  </div>
                 </div>
-              </div>
-              <div class="checklist-guide-body">
-                <div class="checklist-guide-header">
-                  <div class="checklist-guide-title">${esc(guide.title || p.name)}</div>
-                  ${guide.subtitle ? `<div class="checklist-guide-subtitle">${esc(guide.subtitle)}</div>` : ''}
+                <div class="checklist-guide-body">
+                  <div class="checklist-guide-header">
+                    <div class="checklist-guide-title">${esc(guide.title || p.name)}</div>
+                    ${guide.subtitle ? `<div class="checklist-guide-subtitle">${esc(guide.subtitle)}</div>` : ''}
+                  </div>
+                  <div class="checklist-guide-paragraphs">
+                    ${guide.paragraphs.map((para, idx) => `
+                      <p class="audio-para" data-idx="${idx}" onclick="AudioGuideController.play(this.closest('.checklist-card').dataset.place, ${idx})">${esc(para)}</p>
+                    `).join('')}
+                  </div>
                 </div>
-                <div class="checklist-guide-paragraphs">
-                  ${guide.paragraphs.map((para, idx) => `
-                    <p class="audio-para" data-idx="${idx}" onclick="AudioGuideController.play(this.closest('.checklist-card').dataset.place, ${idx})">${esc(para)}</p>
-                  `).join('')}
+              ` : `
+                <div class="checklist-guide-body">
+                  <div class="checklist-guide-header">
+                    <div class="checklist-guide-title">${esc(p.name)}</div>
+                    ${subLabel ? `<div class="checklist-guide-subtitle">${esc(subLabel)}</div>` : ''}
+                  </div>
+                  ${p.description ? `<p class="checklist-artwork-desc">${esc(p.description)}</p>` : ''}
+                  <div class="checklist-artwork-pending-note">🎧 오디오북 원고·MP3 연결 대기 중입니다. 원고를 등록하면 이 화면에서 작품별 오디오북을 바로 재생할 수 있습니다.</div>
                 </div>
-              </div>
+              `}
             </div>
           ` : ''}
         </div>
@@ -889,9 +903,16 @@ function renderChecklist() {
 
   let html = '';
   ITINERARY.forEach((d, dayIndex) => {
-    const dayLandmarks = PLACES.filter(p => (LANDMARK_TYPES.includes(p.type) || p.checklist) && p.days && p.days.includes(d.day));
+    const dayLandmarks = PLACES.filter(p => (LANDMARK_TYPES.includes(p.type) || (p.checklist && p.type !== 'artwork')) && p.days && p.days.includes(d.day));
     html += buildSection(`${d.day} (${d.date}) — ${d.title}`, dayLandmarks, dayIndex);
   });
+
+  if (typeof CHECKLIST_COLLECTIONS !== 'undefined' && Array.isArray(CHECKLIST_COLLECTIONS)) {
+    CHECKLIST_COLLECTIONS.forEach((col, colIdx) => {
+      const colPlaces = PLACES.filter(p => p.checklist && p.days && p.days.includes(col.key));
+      html += buildSection(`${col.key} (${col.date}) — ${col.title}`, colPlaces, ITINERARY.length + colIdx);
+    });
+  }
 
   if (!html) {
     html = '<div class="empty-state"><div class="icon">📋</div>등록된 관광지 체크리스트가 없어요</div>';
@@ -972,6 +993,19 @@ function openChecklistGuideByName(name) {
     });
     if (typeof AudioGuideController !== 'undefined' && typeof AudioGuideController.syncUI === 'function') {
       AudioGuideController.syncUI();
+    }
+  }
+  const targetCardNow = Array.from(document.querySelectorAll('.checklist-card[data-place]')).find(el => el.dataset.place === name);
+  const parentSection = targetCardNow?.closest('.checklist-day-section');
+  if (parentSection && !parentSection.classList.contains('open')) {
+    const dayIdx = Number(parentSection.dataset.dayIndex);
+    parentSection.classList.add('open');
+    const header = parentSection.querySelector('.checklist-day-header');
+    if (header) header.setAttribute('aria-expanded', 'true');
+    if (!Number.isNaN(dayIdx)) {
+      const state = getChecklistDayState();
+      state[dayIdx] = true;
+      try { localStorage.setItem(CHECKLIST_DAY_STATE_KEY, JSON.stringify(state)); } catch (e) { }
     }
   }
   setTimeout(() => {
