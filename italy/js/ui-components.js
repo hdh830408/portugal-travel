@@ -170,6 +170,7 @@ function renderScheduleBodyHtml(d) {
       <img src="${src}" alt="${esc(d.day)} 일러스트" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--border);display:block;">
     </a>`).join('');
   return `
+    <div class="weather-day-strip" data-weather-day="${esc(d.day)}"></div>
     ${imagesHtml}
     <div class="schedule-list-container">
       ${scheduleData.map(s => `
@@ -207,6 +208,10 @@ function renderSchedule() {
     </div>
   `;
   }).join('');
+
+  if (typeof WeatherService !== 'undefined' && typeof WeatherService.refreshAllInlineWidgets === 'function') {
+    WeatherService.refreshAllInlineWidgets();
+  }
 }
 
 function editDaySchedule(dayKey, btn) {
@@ -287,6 +292,7 @@ function renderRoute(routesData) {
     <div class="route-summary-text">${data.subtitle}</div>
     <button class="schedule-edit-btn" onclick="UI.editRoute()" style="position:absolute; top: 12px; right: 12px; background: rgba(46,196,160,.15); border: 1px solid rgba(46,196,160,.3); color: var(--teal);">✏️ 수정</button>
   </div>`;
+  html += `<div class="weather-day-strip" data-weather-day="${esc(currentDay)}" style="margin-bottom:12px;"></div>`;
 
   const routeImage = data.image || routesData[currentDay].image;
   [].concat(routeImage || []).forEach(src => {
@@ -337,6 +343,10 @@ function renderRoute(routesData) {
 
   html += `</div>`;
   container.innerHTML = html;
+
+  if (typeof WeatherService !== 'undefined' && typeof WeatherService.refreshAllInlineWidgets === 'function') {
+    WeatherService.refreshAllInlineWidgets();
+  }
 }
 
 function editRoute() {

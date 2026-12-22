@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travel-archive-v91';
+const CACHE_NAME = 'travel-archive-v92';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const ASSETS = [
   './italy/italy_guides.js',
   './italy/js/app.js',
   './italy/js/audio-guide.js',
+  './italy/js/weather.js',
   './italy/js/ui-components.js',
   './manifest.json',
   './icons/icon-192x192.png'

@@ -12,8 +12,8 @@
     <title>🇮🇹 Italy 2027</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261222h">
-    <link rel="stylesheet" href="css/field-sequence.css?v=20261222h">
+    <link rel="stylesheet" href="css/styles.css?v=20261222i">
+    <link rel="stylesheet" href="css/field-sequence.css?v=20261222i">
 </head>
 <body>
 <div id="app">
@@ -25,6 +25,7 @@
     </div>
     <div class="header-right">
       <a href="../index.html" class="settings-btn" style="text-decoration:none;width:auto;padding:0 10px;border-radius:20px;font-size:11px;color:var(--text);" title="메인 홈으로">🏠 홈</a>
+      <button type="button" class="settings-btn weather-header-btn" id="btnWeatherOpen" style="width:auto;padding:0 10px;border-radius:20px;font-size:11px;color:var(--text);gap:4px;" title="여행지역 실시간 날씨" onclick="WeatherService.openModal()">🌤️ <span id="headerWeatherTemp">날씨</span></button>
       <button class="settings-btn" id="settingsBtn">⚙️</button>
     </div>
   </div>
@@ -360,6 +361,8 @@
         <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏔️ 돌로미티 2박 3일 가이드 (5/24~5/26)</h2>
         <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">밀라노 출발 → 산타 크리스티나(2박) → 베네치아 도착 · 되돌아감 없는 '8'자 서→동 동선</p>
 
+        <div class="weather-region-card" data-weather-region="dolomiti"></div>
+
         <!-- 8자 동선 요약 -->
         <div class="route-summary" style="margin-bottom:14px;">
           <div class="route-summary-title">🗺️ 전체 이동 흐름 (DAY 2 ~ DAY 4)</div>
@@ -496,6 +499,8 @@
       <div id="tuscany-sangimignano" class="sub-page active">
         <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🏰 산지미냐노 당일 코스 · 미술 감상</h2>
         <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">피렌체에서 차로 약 50분 · 걸어서 2시간 · 중세의 맨해튼 &amp; 두오모 미술 감상</p>
+
+        <div class="weather-region-card" data-weather-region="tuscany"></div>
 
         <!-- 실제 여행 일정 (DAY 5 오후 ~ DAY 6) -->
         <div class="route-summary" style="margin-bottom:14px;">
@@ -758,6 +763,8 @@
       <div id="siena-overview" class="sub-page active">
         <h2 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">🐎 시에나 (Siena) 전체 여행 코스</h2>
         <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">캄포 광장에서 시작해 두오모 복합 단지·산 도메니코 성당까지 둘러보는 시에나 1~6번 코스</p>
+
+        <div class="weather-region-card" data-weather-region="siena"></div>
 
         <!-- 전체 동선 요약 -->
         <div class="route-summary" style="margin-bottom:14px;">
@@ -2152,6 +2159,24 @@
   </div>
 </div>
 
+<!-- WEATHER MODAL (실시간 여행지역 날씨) -->
+<div class="modal" id="weatherModal">
+  <div class="modal-card weather-modal-card">
+    <div class="weather-modal-header">
+      <div class="weather-modal-title-wrap">
+        <div class="weather-modal-title">🌤️ 여행지역 실시간 날씨</div>
+        <div class="weather-modal-status" id="weatherModalStatus">🇮🇹 이탈리아 날씨 정보 불러오는 중...</div>
+      </div>
+      <button type="button" class="weather-modal-close" id="btnWeatherClose" onclick="WeatherService.closeModal()">✕</button>
+    </div>
+    <div class="weather-modal-toolbar">
+      <button type="button" class="weather-tool-btn" onclick="WeatherService.ensureLoaded(true)">🔄 새로고침</button>
+      <button type="button" class="weather-tool-btn gps" onclick="WeatherService.fetchMyLocationWeather()">📍 내 현재 위치</button>
+    </div>
+    <div class="weather-modal-body" id="weatherModalBody"></div>
+  </div>
+</div>
+
 <!-- MODAL -->
 <div class="modal" id="placeModal">
   <div class="modal-card" id="modalCard">
@@ -2265,21 +2290,22 @@
   </div>
 </div>
 
-    <script src="coords_data.js?v=20261222h"></script>
-    <script src="italy_guides.js?v=20261222h"></script>
-    <script src="audio_guides.js?v=20261222h"></script>
-    <script src="field_sequences.js?v=20261222h"></script>
-    <script src="italy_data.js?v=20261222h"></script>
-    <script src="js/state.js?v=20261222h"></script>
-    <script src="js/store.js?v=20261222h"></script>
-    <script src="js/utils.js?v=20261222h"></script>
-    <script src="js/data-service.js?v=20261222h"></script>
-    <script src="js/toast.js?v=20261222h"></script>
-    <script src="js/skeleton.js?v=20261222h"></script>
-    <script src="js/place-card.js?v=20261222h"></script>
-    <script src="js/modal.js?v=20261222h"></script>
-    <script src="js/audio-guide.js?v=20261222h"></script>
-    <script src="js/ui-components.js?v=20261222h"></script>
-    <script src="js/app.js?v=20261222h"></script>
+    <script src="coords_data.js?v=20261222i"></script>
+    <script src="italy_guides.js?v=20261222i"></script>
+    <script src="audio_guides.js?v=20261222i"></script>
+    <script src="field_sequences.js?v=20261222i"></script>
+    <script src="italy_data.js?v=20261222i"></script>
+    <script src="js/state.js?v=20261222i"></script>
+    <script src="js/store.js?v=20261222i"></script>
+    <script src="js/utils.js?v=20261222i"></script>
+    <script src="js/data-service.js?v=20261222i"></script>
+    <script src="js/toast.js?v=20261222i"></script>
+    <script src="js/skeleton.js?v=20261222i"></script>
+    <script src="js/place-card.js?v=20261222i"></script>
+    <script src="js/modal.js?v=20261222i"></script>
+    <script src="js/audio-guide.js?v=20261222i"></script>
+    <script src="js/weather.js?v=20261222i"></script>
+    <script src="js/ui-components.js?v=20261222i"></script>
+    <script src="js/app.js?v=20261222i"></script>
 </body>
 </html>

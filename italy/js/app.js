@@ -30,6 +30,7 @@ function init() {
     UI.buildLandmarkCatFilter();
     UI.buildRouteDaySelector();
     UI.renderSchedule();
+    if (typeof WeatherService !== 'undefined') WeatherService.init();
   }, 10);
 
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
@@ -186,13 +187,18 @@ function setupSubscriptions() {
     if (tab === 'route') UI.renderRoute(ROUTES);
     if (tab === 'schedule') UI.renderSchedule();
     if (tab === 'food') UI.renderFood();
+    if (tab === 'dolomiti' && typeof WeatherService !== 'undefined') {
+      WeatherService.refreshAllInlineWidgets();
+    }
     if (tab === 'tuscany') {
       const savedSub = localStorage.getItem('it_tuscany_subtab') || 'sangimignano';
       UI.switchTuscanySubTab(savedSub);
+      if (typeof WeatherService !== 'undefined') WeatherService.refreshAllInlineWidgets();
     }
     if (tab === 'siena') {
       const savedSub = localStorage.getItem('it_siena_subtab') || 'overview';
       UI.switchSienaSubTab(savedSub);
+      if (typeof WeatherService !== 'undefined') WeatherService.refreshAllInlineWidgets();
     }
     if (tab === 'checklist') UI.renderChecklist();
   });
@@ -282,6 +288,10 @@ function setupEventListeners() {
     if (e.target === e.currentTarget) closeModal();
   });
   document.getElementById('btnModalClose')?.addEventListener('click', closeModal);
+
+  document.getElementById('weatherModal')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget && typeof WeatherService !== 'undefined') WeatherService.closeModal();
+  });
 
   document.getElementById('guideModal')?.addEventListener('click', (e) => {
     if (e.target === e.currentTarget) closeGuide();
