@@ -61,22 +61,22 @@ const Modal = {
           <div class="nearby-note">${esc(detail.nearbyNote || '')}</div>
           <div class="nearby-foods-list">
             ${nearbyFoods.slice(0, 2).map(f => `
-              <div class="nearby-food-item" onclick="closeModal();goToFood('${esc(f.name)}')">
+              <div class="nearby-food-item" data-food="${esc(f.name)}" onclick="closeModal();goToFood(this.dataset.food)">
                 <span class="food-name">${esc(f.name)}</span>
                 <span class="food-meta">★ ${f.rating} ${f.price} →</span>
               </div>
             `).join('')}
           </div>
-          <button class="btn-nearby-all" onclick="closeModal();goToNearbyFood('${p.name.replace(/'/g, "\\'")}')">🍽️ 근처 맛집 보기</button>
+          <button class="btn-nearby-all" data-place="${esc(p.name)}" onclick="closeModal();goToNearbyFood(this.dataset.place)">🍽️ 근처 맛집 보기</button>
         </div>
         ` : ''}
         <div class="place-actions modal-actions">
-          <button class="place-btn btn-map" onclick="openMap('${esc(p.searchName || p.name)}')">📍 지도</button>
-          <button class="place-btn btn-dir" onclick="openDirections('${esc(p.name)}')">🏃 가는길</button>
-          <button class="place-btn btn-search" onclick="openSearch('${esc(p.searchName || p.name)}')">🔍 검색</button>
-          <button class="place-btn btn-review" onclick="openReview('${esc(p.searchName || p.name)}')">⭐ 리뷰</button>
-          <button class="place-btn btn-kr" onclick="openKrReview('${esc(p.searchName || p.name)}')">🇰🇷</button>
-          <button class="place-btn btn-save ${AppState.saved.has(p.name)?'saved':''}" onclick="toggleSave('${esc(p.name)}');updateModalSaveBtn('${esc(p.name)}')">
+          <button class="place-btn btn-map" data-query="${esc(p.searchName || p.name)}" onclick="openMap(this.dataset.query)">📍 지도</button>
+          <button class="place-btn btn-dir" data-place="${esc(p.name)}" onclick="openDirections(this.dataset.place)">🏃 가는길</button>
+          <button class="place-btn btn-search" data-query="${esc(p.searchName || p.name)}" onclick="openSearch(this.dataset.query)">🔍 검색</button>
+          <button class="place-btn btn-review" data-query="${esc(p.searchName || p.name)}" onclick="openReview(this.dataset.query)">⭐ 리뷰</button>
+          <button class="place-btn btn-kr" data-query="${esc(p.searchName || p.name)}" onclick="openKrReview(this.dataset.query)">🇰🇷</button>
+          <button class="place-btn btn-save ${AppState.saved.has(p.name)?'saved':''}" data-place="${esc(p.name)}" onclick="toggleSave(this.dataset.place);updateModalSaveBtn(this.dataset.place)">
             ${AppState.saved.has(p.name)?'★':'☆'}
           </button>
         </div>
@@ -94,16 +94,16 @@ const Modal = {
         <div style="font-size:12px;color:var(--muted);margin-bottom:8px">📍 ${esc(p.address)}</div>
         <div style="font-size:13px;line-height:1.6;margin-bottom:12px">${esc(p.description)}</div>
         ${showNearbyBtn ? `
-          <button class="place-btn" style="width:100%;margin-bottom:10px;background:rgba(46,196,160,.15);border:1px solid rgba(46,196,160,.3);color:var(--teal);" 
-                  onclick="closeModal();goToNearbyFood('${p.name.replace(/'/g, "\\'")}')">🍽️ 근처 맛집 보기</button>
+          <button class="place-btn" data-place="${esc(p.name)}" style="width:100%;margin-bottom:10px;background:rgba(46,196,160,.15);border:1px solid rgba(46,196,160,.3);color:var(--teal);" 
+                  onclick="closeModal();goToNearbyFood(this.dataset.place)">🍽️ 근처 맛집 보기</button>
         ` : ''}
         <div class="place-actions">
-          <button class="place-btn btn-map" onclick="openMap('${esc(p.searchName || p.name)}')">📍 지도</button>
-          <button class="place-btn btn-dir" onclick="openDirections('${esc(p.name)}')">🏃 가는길</button>
-          <button class="place-btn btn-search" onclick="openSearch('${esc(p.searchName || p.name)}')">🔍 검색</button>
-          <button class="place-btn btn-review" onclick="openReview('${esc(p.searchName || p.name)}')">⭐ 리뷰</button>
-          <button class="place-btn btn-kr" onclick="openKrReview('${esc(p.searchName || p.name)}')">🇰🇷</button>
-          <button class="place-btn btn-save ${AppState.saved.has(p.name)?'saved':''}" onclick="toggleSave('${esc(p.name)}');closeModal()">
+          <button class="place-btn btn-map" data-query="${esc(p.searchName || p.name)}" onclick="openMap(this.dataset.query)">📍 지도</button>
+          <button class="place-btn btn-dir" data-place="${esc(p.name)}" onclick="openDirections(this.dataset.place)">🏃 가는길</button>
+          <button class="place-btn btn-search" data-query="${esc(p.searchName || p.name)}" onclick="openSearch(this.dataset.query)">🔍 검색</button>
+          <button class="place-btn btn-review" data-query="${esc(p.searchName || p.name)}" onclick="openReview(this.dataset.query)">⭐ 리뷰</button>
+          <button class="place-btn btn-kr" data-query="${esc(p.searchName || p.name)}" onclick="openKrReview(this.dataset.query)">🇰🇷</button>
+          <button class="place-btn btn-save ${AppState.saved.has(p.name)?'saved':''}" data-place="${esc(p.name)}" onclick="toggleSave(this.dataset.place);closeModal()">
             ${AppState.saved.has(p.name)?'★':'☆'}
           </button>
         </div>

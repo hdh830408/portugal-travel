@@ -633,7 +633,7 @@ function openGuide(placeName) {
       html += `<div class="guide-section"><div class="guide-section-title"><span class="guide-section-icon">🍽️</span>주변 맛집</div><div class="guide-food-list">${guide.nearbyFood.map(foodName => {
         const foodPlace = PLACES.find(p => p.name === foodName);
         return foodPlace
-          ? `<div class="guide-food-item" onclick="closeGuide();setTimeout(()=>Modal.show(PLACES.find(p=>p.name==='${foodName.replace(/'/g, "\\'")}')),300)"><span class="guide-food-name">${esc(foodName)}</span><div class="guide-food-meta"><span class="guide-food-rating">★ ${foodPlace.rating}</span><span class="guide-food-price">${esc(foodPlace.price)}</span><span class="guide-food-arrow">→</span></div></div>`
+          ? `<div class="guide-food-item" data-food="${esc(foodName)}" onclick="closeGuide();const fn=this.dataset.food;setTimeout(()=>Modal.show(PLACES.find(p=>p.name===fn)),300)"><span class="guide-food-name">${esc(foodName)}</span><div class="guide-food-meta"><span class="guide-food-rating">★ ${foodPlace.rating}</span><span class="guide-food-price">${esc(foodPlace.price)}</span><span class="guide-food-arrow">→</span></div></div>`
           : `<div class="guide-food-item"><span class="guide-food-name">${esc(foodName)}</span><div class="guide-food-meta"><span class="guide-food-arrow">→</span></div></div>`;
       }).join('')}</div></div>`;
     }
@@ -641,12 +641,15 @@ function openGuide(placeName) {
   document.getElementById('guideContent').innerHTML = html;
 
   if (DataService.hasNearbyFoods(placeName)) {
-    document.getElementById('guideContent').innerHTML += `<div style="margin-top:16px;padding:0 16px;"><button class="guide-btn" style="width:100%;background:rgba(46,196,160,.15);border:1px solid rgba(46,196,160,.3);color:var(--teal);padding:12px;font-size:13px;" onclick="goToNearbyFood('${placeName.replace(/'/g, "\\'")}')">🍽️ 근처 맛집 보기</button></div>`;
+    document.getElementById('guideContent').innerHTML += `<div style="margin-top:16px;padding:0 16px;"><button class="guide-btn" data-place="${esc(placeName)}" style="width:100%;background:rgba(46,196,160,.15);border:1px solid rgba(46,196,160,.3);color:var(--teal);padding:12px;font-size:13px;" onclick="goToNearbyFood(this.dataset.place)">🍽️ 근처 맛집 보기</button></div>`;
   }
 
   const placeData = PLACES.find(p => p.name === placeName);
   if (placeData) {
-    document.getElementById('guideContent').innerHTML += `<div class="guide-actions"><button class="guide-btn guide-btn-map" onclick="openMap('${esc(placeData.searchName || placeData.name)}')">📍 지도</button><button class="guide-btn guide-btn-dir" onclick="openDirections('${esc(placeData.name)}')">🏃 가는길</button><button class="guide-btn guide-btn-search" onclick="openSearch('${esc(placeData.searchName || placeData.name)}')">🔍 검색</button><button class="guide-btn guide-btn-review" onclick="openReview('${esc(placeData.searchName || placeData.name)}')">⭐ 리뷰</button><button class="guide-btn guide-btn-kr" onclick="openKrReview('${esc(placeData.searchName || placeData.name)}')">🇰🇷</button><button class="guide-btn guide-btn-save ${AppState.saved.has(placeName) ? 'saved' : ''}" onclick="toggleSaveFromGuide('${placeName.replace(/'/g, "\\'")}')">${AppState.saved.has(placeName) ? '★' : '☆'}</button></div>`;
+    const qAttr = esc(placeData.searchName || placeData.name);
+    const pAttr = esc(placeData.name);
+    const saveAttr = esc(placeName);
+    document.getElementById('guideContent').innerHTML += `<div class="guide-actions"><button class="guide-btn guide-btn-map" data-query="${qAttr}" onclick="openMap(this.dataset.query)">📍 지도</button><button class="guide-btn guide-btn-dir" data-place="${pAttr}" onclick="openDirections(this.dataset.place)">🏃 가는길</button><button class="guide-btn guide-btn-search" data-query="${qAttr}" onclick="openSearch(this.dataset.query)">🔍 검색</button><button class="guide-btn guide-btn-review" data-query="${qAttr}" onclick="openReview(this.dataset.query)">⭐ 리뷰</button><button class="guide-btn guide-btn-kr" data-query="${qAttr}" onclick="openKrReview(this.dataset.query)">🇰🇷</button><button class="guide-btn guide-btn-save ${AppState.saved.has(placeName) ? 'saved' : ''}" data-place="${saveAttr}" onclick="toggleSaveFromGuide(this.dataset.place)">${AppState.saved.has(placeName) ? '★' : '☆'}</button></div>`;
   }
   document.getElementById('guideModal').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -825,7 +828,7 @@ function renderChecklist() {
               ${hasGuide && guide.subtitle ? `<div class="checklist-place-sub">${esc(guide.subtitle)}</div>` : ''}
             </div>
             ${isExpandable ? `<span class="checklist-chevron" onclick="UI.toggleChecklistGuide(this.closest('.checklist-card').dataset.place)">▼</span>` : ''}
-            <button onclick="event.stopPropagation(); window.open('${mapUrl}', '_blank')" class="checklist-map-btn">
+            <button type="button" data-query="${esc(searchName)}" onclick="event.stopPropagation(); openMap(this.dataset.query)" class="checklist-map-btn">
               📍 지도
             </button>
           </div>
