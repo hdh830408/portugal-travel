@@ -1454,6 +1454,92 @@ const PLACES = [
     address: "Museo dell'Opera del Duomo, Piazza del Duomo 8, Siena",
     description: "오페라 박물관 관람을 마치고 파차토네 전망대·캄포 광장으로 이어지는 전체 감상 정리 및 여운",
     days: ["시에나 오페라 박물관"]
+  },
+
+  // ── 시에나 성 요한 세례당 작품별 오디오북 체크리스트 (7편) ──
+  {
+    name: "세례반",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "① 세례당 정중앙",
+    price: "OPA SI PASS 포함",
+    hours: "도나텔로, 로렌초 기베르티, 야코포 델라 퀘르차, 조반니 디 투리노 등 · 1417~1431년",
+    type: "artwork",
+    checklist: true,
+    address: "Battistero di San Giovanni, Piazza San Giovanni, Siena",
+    description: "대리석, 청동, 금도금, 에나멜로 제작된 육각형 수조로, 6면에 세례자 요한의 생애가 묘사된 초기 르네상스 조각 걸작",
+    days: ["시에나 성 요한 세례당"]
+  },
+  {
+    name: "세례반 - 그리스도의 세례",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "① (세부) 세례당 정중앙 (세례반 수조)",
+    price: "OPA SI PASS 포함",
+    hours: "로렌초 기베르티 · 1417~1431년",
+    type: "artwork",
+    checklist: true,
+    address: "Battistero di San Giovanni, Piazza San Giovanni, Siena",
+    description: "세례자 요한이 요르단강에서 예수에게 세례를 베푸는 장면으로, 미세한 부조 높낮이로 공간의 깊이를 표현함",
+    days: ["시에나 성 요한 세례당"]
+  },
+  {
+    name: "세례반 - 헤로데의 연회",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "① (세부) 세례당 정중앙 (세례반 수조)",
+    price: "OPA SI PASS 포함",
+    hours: "도나텔로 · 1417~1431년",
+    type: "artwork",
+    checklist: true,
+    address: "Battistero di San Giovanni, Piazza San Giovanni, Siena",
+    description: "잘린 세례자 요한의 머리가 연회장에 전달되는 순간의 충격과 건축적 원근법을 극적으로 묘사함",
+    days: ["시에나 성 요한 세례당"]
+  },
+  {
+    name: "사도신경 연작 (12개 신앙 조항)",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "② 중앙 및 좌우 천장",
+    price: "OPA SI PASS 포함",
+    hours: "베키에타 (로렌초 디 피에트로) · 1447~1450년",
+    type: "artwork",
+    checklist: true,
+    address: "Battistero di San Giovanni, Piazza San Giovanni, Siena",
+    description: "기독교 신앙의 핵심 12개 장면을 사도·예언자와 함께 표현한 프레스코화",
+    days: ["시에나 성 요한 세례당"]
+  },
+  {
+    name: "성 안토니오의 기적",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "③ 평면도 왼쪽 위 벽 (북쪽 측랑 끝)",
+    price: "OPA SI PASS 포함",
+    hours: "벤베누토 디 조반니 · 약 1460년",
+    type: "artwork",
+    checklist: true,
+    address: "Battistero di San Giovanni, Piazza San Giovanni, Siena",
+    description: "말하는 아기의 기적과 성체 앞에 무릎 꿇은 당나귀 일화를 묘사한 프레스코화",
+    days: ["시에나 성 요한 세례당"]
+  },
+  {
+    name: "그리스도의 채찍질",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "④ 제단 왼쪽 벽면",
+    price: "OPA SI PASS 포함",
+    hours: "베키에타 · 15세기 중반",
+    type: "artwork",
+    checklist: true,
+    address: "Battistero di San Giovanni, Piazza San Giovanni, Siena",
+    description: "예수가 빌라도의 명령으로 로마 병사들에게 채찍질당하는 수난 장면",
+    days: ["시에나 성 요한 세례당"]
+  },
+  {
+    name: "골고타로 가는 길",
+    searchName: "Battistero di San Giovanni Siena",
+    rating: "⑤ 제단 오른쪽 벽면",
+    price: "OPA SI PASS 포함",
+    hours: "베키에타 · 15세기 중반",
+    type: "artwork",
+    checklist: true,
+    address: "Battistero di San Giovanni, Piazza San Giovanni, Siena",
+    description: "사형 선고를 받은 예수가 십자가를 지고 골고타 언덕으로 향하는 장면",
+    days: ["시에나 성 요한 세례당"]
   }
 ];
 
@@ -1465,6 +1551,11 @@ const CHECKLIST_COLLECTIONS = [
     key: "시에나 오페라 박물관",
     date: "5/28 · 약 54분",
     title: "🏛️ 시에나 오페라 박물관 — 《그림이 들려주는 시에나 이야기》 (프롤로그·16작품·에필로그)"
+  },
+  {
+    key: "시에나 성 요한 세례당",
+    date: "5/28 · 7개 작품",
+    title: "⛲ 시에나 성 요한 세례당 — 주요 작품별 오디오 가이드 체크리스트"
   }
 ];
 

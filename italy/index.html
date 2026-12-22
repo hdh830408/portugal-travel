@@ -12,8 +12,8 @@
     <title>🇮🇹 Italy 2027</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261222f">
-    <link rel="stylesheet" href="css/field-sequence.css?v=20261222f">
+    <link rel="stylesheet" href="css/styles.css?v=20261222g">
+    <link rel="stylesheet" href="css/field-sequence.css?v=20261222g">
 </head>
 <body>
 <div id="app">
@@ -1810,22 +1810,102 @@
           </div>
         </div>
 
+        <!-- 성 요한 세례당 작품별 체크리스트 연동 표 -->
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <h4 style="font-size:13.5px;font-weight:800;color:var(--accent);margin:0;">🎧 성 요한 세례당 작품별 리스트 (7편)</h4>
+            <span style="font-size:10.5px;color:var(--muted);">작품명을 누르면 체크리스트 오디오 카드로 이동</span>
+          </div>
+          <div style="overflow-x:auto;border-radius:6px;border:1px solid var(--border);">
+            <table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;">
+              <thead style="background:var(--card2);color:var(--gold);text-align:left;">
+                <tr>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);width:64px;text-align:center;">평면도 번호</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);min-width:135px;">작품명</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);min-width:110px;">작가</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);min-width:86px;">제작 연도</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);min-width:115px;">위치</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid var(--border);min-width:180px;">주요 내용 및 특징</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">①</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('세례반')" style="cursor:pointer;text-decoration:underline;font-weight:700;">세례반</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">도나텔로, 로렌초 기베르티, 야코포 델라 퀘르차, 조반니 디 투리노 등</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1417~1431년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">세례당 정중앙</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">대리석, 청동, 금도금, 에나멜로 제작된 육각형 수조로, 6면에 세례자 요한의 생애가 묘사된 초기 르네상스 조각 걸작</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">① (세부)</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('세례반 - 그리스도의 세례')" style="cursor:pointer;text-decoration:underline;font-weight:700;">세례반 - 그리스도의 세례</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">로렌초 기베르티</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1417~1431년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">세례당 정중앙 (세례반 수조)</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">세례자 요한이 요르단강에서 예수에게 세례를 베푸는 장면으로, 미세한 부조 높낮이로 공간의 깊이를 표현함</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">① (세부)</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('세례반 - 헤로데의 연회')" style="cursor:pointer;text-decoration:underline;font-weight:700;">세례반 - 헤로데의 연회</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">도나텔로</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1417~1431년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">세례당 정중앙 (세례반 수조)</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">잘린 세례자 요한의 머리가 연회장에 전달되는 순간의 충격과 건축적 원근법을 극적으로 묘사함</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">②</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('사도신경 연작 (12개 신앙 조항)')" style="cursor:pointer;text-decoration:underline;font-weight:700;">사도신경 연작 (12개 신앙 조항)</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">베키에타 (로렌초 디 피에트로)</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">1447~1450년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">중앙 및 좌우 천장</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">기독교 신앙의 핵심 12개 장면을 사도·예언자와 함께 표현한 프레스코화</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">③</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('성 안토니오의 기적')" style="cursor:pointer;text-decoration:underline;font-weight:700;">성 안토니오의 기적</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">벤베누토 디 조반니</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">약 1460년</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">평면도 왼쪽 위 벽 (북쪽 측랑 끝)</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">말하는 아기의 기적과 성체 앞에 무릎 꿇은 당나귀 일화를 묘사한 프레스코화</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--accent);font-weight:700;">④</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text);"><span onclick="UI.openChecklistGuideByName('그리스도의 채찍질')" style="cursor:pointer;text-decoration:underline;font-weight:700;">그리스도의 채찍질</span></td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">베키에타</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">15세기 중반</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">제단 왼쪽 벽면</td>
+                  <td style="padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);">예수가 빌라도의 명령으로 로마 병사들에게 채찍질당하는 수난 장면</td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 8px;text-align:center;color:var(--accent);font-weight:700;">⑤</td>
+                  <td style="padding:7px 8px;color:var(--text);"><span onclick="UI.openChecklistGuideByName('골고타로 가는 길')" style="cursor:pointer;text-decoration:underline;font-weight:700;">골고타로 가는 길</span></td>
+                  <td style="padding:7px 8px;color:var(--muted);">베키에타</td>
+                  <td style="padding:7px 8px;color:var(--muted);">15세기 중반</td>
+                  <td style="padding:7px 8px;color:var(--muted);">제단 오른쪽 벽면</td>
+                  <td style="padding:7px 8px;color:var(--muted);">사형 선고를 받은 예수가 십자가를 지고 골고타 언덕으로 향하는 장면</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="booking-card" style="margin-bottom:14px;">
           <div style="font-size:12px;color:var(--muted);line-height:1.7;">
             <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
-              <b style="color:var(--accent);">① 세례반 (Fonte Battesimale) — 르네상스 조각의 정수</b><br>
+              <b style="color:var(--accent);cursor:pointer;text-decoration:underline;" onclick="UI.openChecklistGuideByName('세례반')">① 세례반 (Fonte Battesimale) — 르네상스 조각의 정수</b><br>
               오랜 습기로 부식되던 세례반은 <b style="color:var(--text);">3년간의 정밀 복원</b>을 마치고 본래의 황금빛 청동으로 다시 공개되었습니다. 시에나 출신 거장 <b style="color:var(--text);">야코포 델라 퀘르차</b>가 전체 설계를 맡고 당대 최고의 조각가들이 참여해 <b style="color:var(--text);">1417~1431년</b>에 완성했습니다. 중앙에서 솟은 대리석 성막(Tabernacle)과 맨 꼭대기 성 요한 대리석상은 야코포가 직접 조각했습니다.
               <div style="text-align:center;margin:8px 0;">
                 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battistero_siena_07.jpg?width=480" alt="세례반과 꼭대기의 성 요한상" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
                 <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">세례반과 꼭대기의 성 요한상 · <a href="https://commons.wikimedia.org/wiki/File:Battistero_siena_07.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (gaspa, CC BY-SA 2.0)</a></div>
               </div>
-              <b style="color:var(--text);">▪ 도나텔로 〈헤로데의 연회〉</b><br>
+              <b style="color:var(--text);cursor:pointer;text-decoration:underline;" onclick="UI.openChecklistGuideByName('세례반 - 헤로데의 연회')">▪ 도나텔로 〈헤로데의 연회〉</b><br>
               세례반을 둘러싼 6개의 청동 부조 중 가장 유명합니다. 수학적 원근법과 아주 얕은 깊이로 새기는 <b style="color:var(--text);">스키아차토(Stiacciato)</b> 기법으로 좁은 청동 판 안에 깊이감 있는 공간을 만들었습니다. 세례 요한의 잘린 머리가 쟁반에 담겨 들어오는 순간 등장인물들의 공포와 충격이 생생합니다. 도나텔로의 청동 미덕상 '신덕'과 '망덕'도 볼 수 있습니다.
               <div style="text-align:center;margin:8px 0;">
                 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baptismal_font_of_the_Siena_Baptistry_la-test_battista_presenta.jpg?width=480" alt="도나텔로 〈헤로데의 연회〉 (1427)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
                 <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">도나텔로 〈헤로데의 연회〉 (1427) · <a href="https://commons.wikimedia.org/wiki/File:Baptismal_font_of_the_Siena_Baptistry_la-test_battista_presenta.jpg" target="_blank" style="color:var(--blue);">Wikimedia Commons (CC BY-SA 3.0)</a></div>
               </div>
-              <b style="color:var(--text);">▪ 기베르티 〈그리스도의 세례〉 · 〈세례 요한의 체포〉</b><br>
+              <b style="color:var(--text);cursor:pointer;text-decoration:underline;" onclick="UI.openChecklistGuideByName('세례반 - 그리스도의 세례')">▪ 기베르티 〈그리스도의 세례〉 · 〈세례 요한의 체포〉</b><br>
               피렌체 세례당 '천국의 문'을 만든 기베르티의 청동 부조 두 점이 나란히 있습니다. 도나텔로의 극적인 연출과 대비되는 <b style="color:var(--text);">우아하고 회화적인 양식</b>을 비교해 보세요. 〈세례 요한의 체포〉는 아치 건물 앞에서 갑옷 입은 병사들이 낙타털 옷의 요한을 붙잡고, 왼쪽에 왕과 왕비가 앉아 지시하는 장면입니다.
               <div style="text-align:center;margin:8px 0 0;">
                 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lorenzo_ghiberti%2C_battesimo_di_cristo%2C_1427%2C_11.JPG?width=480" alt="기베르티 〈그리스도의 세례〉 (1427)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
@@ -1834,7 +1914,7 @@
             </div>
 
             <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
-              <b style="color:var(--accent);">② 천장과 벽의 프레스코 · 베키에타 〈사도신경〉 연작</b><br>
+              <b style="color:var(--accent);cursor:pointer;text-decoration:underline;" onclick="UI.openChecklistGuideByName('사도신경 연작 (12개 신앙 조항)')">② 천장과 벽의 프레스코 · 베키에타 〈사도신경〉 연작</b><br>
               세례당에 들어서면 사방 벽과 천장을 빈틈없이 메운 15세기 벽화의 선명한 색채에 압도됩니다. 시에나 학파 거장 <b style="color:var(--text);">로렌초 디 피에트로(베키에타)</b>가 <b style="color:var(--text);">1447~1450년</b>에 천장 구획마다 사도신경 12개 조항을 시각화했습니다. 글을 모르는 중세 신도에게 교리를 가르치려는 목적이라 각 조항을 상징하는 성경 장면과 예언자·사도가 정교하게 그려져 있습니다.
               <div style="text-align:center;margin:8px 0 0;">
                 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battistero_di_siena%2C_interno_01.JPG?width=480" alt="세례당 내부 (볼트 천장)" style="max-width:100%;width:420px;border-radius:6px;border:1px solid var(--border);">
@@ -1843,7 +1923,7 @@
             </div>
 
             <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
-              <b style="color:var(--accent);">③ 성 안토니오의 기적 (벤베누토 디 조반니)</b><br>
+              <b style="color:var(--accent);cursor:pointer;text-decoration:underline;" onclick="UI.openChecklistGuideByName('성 안토니오의 기적')">③ 성 안토니오의 기적 (벤베누토 디 조반니)</b><br>
               성체의 신성함을 의심한 이단자가 <b style="color:var(--text);">"굶주린 내 나귀가 성체 앞에 무릎을 꿇으면 믿겠다"</b>고 도전하자 성 안토니오가 받아들입니다. 사흘 굶긴 나귀 앞 한쪽에는 곡식 사료를, 반대편에는 안토니오가 든 성체를 두었는데, 나귀는 먹이를 외면하고 안토니오 앞에 앞다리를 꿇고 경배했고 이단자는 개종했습니다.<br>
               <b style="color:var(--gold);">눈여겨볼 점</b><br>
               • 기적의 무대는 툴루즈나 리미니로 전해지지만 배경에 <b style="color:var(--text);">시에나 대성당의 흑백 줄무늬 파사드</b>를 그려 넣은 현지화 재치<br>
@@ -1856,7 +1936,7 @@
             </div>
 
             <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid var(--accent);">
-              <b style="color:var(--accent);">④ 그리스도의 채찍질 (베키에타)</b><br>
+              <b style="color:var(--accent);cursor:pointer;text-decoration:underline;" onclick="UI.openChecklistGuideByName('그리스도의 채찍질')">④ 그리스도의 채찍질 (베키에타)</b><br>
               제단(아프스) 하단 벽면을 장식한 <b style="color:var(--text);">예수 수난 연작</b> 중 하나로, 시에나의 전통적 장식미와 피렌체 르네상스의 공간 과학이 결합된 대표작입니다.<br>
               ▪ <b style="color:var(--text);">선원근법:</b> 소실점을 향해 좁아지는 격자무늬 바닥, 뒤로 갈수록 작아지는 코린트식 기둥과 아치<br>
               ▪ <b style="color:var(--text);">중앙:</b> 대리석 기둥에 묶인 그리스도는 고통 속에서도 고요하고 초연하며, 다리를 살짝 교차한 모습이 고대 조각을 닮았습니다. 양옆 집행관들은 비틀린 자세와 근육 표현이 격렬합니다.<br>
@@ -1868,7 +1948,7 @@
             </div>
 
             <div style="padding-left:10px;border-left:3px solid var(--accent);">
-              <b style="color:var(--accent);">⑤ 골고타 가는 길 (베키에타)</b><br>
+              <b style="color:var(--accent);cursor:pointer;text-decoration:underline;" onclick="UI.openChecklistGuideByName('골고타로 가는 길')">⑤ 골고타 가는 길 (베키에타)</b><br>
               십자가를 지고 골고타 언덕으로 향하는 수난의 길을 인물을 밀집시켜 긴박하게 그렸습니다.<br>
               ▪ <b style="color:var(--text);">중앙:</b> 가시관을 쓰고 핑크색 로브를 입은 그리스도가 십자가를 메고, 뒤에서 구레네 시몬이 함께 멥니다.<br>
               ▪ <b style="color:var(--text);">오른쪽:</b> 청색·붉은색 로브의 성모 마리아가 무릎 꿇고 기도하고, 다른 여인들이 애도합니다.<br>
@@ -2185,21 +2265,21 @@
   </div>
 </div>
 
-    <script src="coords_data.js?v=20261222f"></script>
-    <script src="italy_guides.js?v=20261222f"></script>
-    <script src="audio_guides.js?v=20261222f"></script>
-    <script src="field_sequences.js?v=20261222f"></script>
-    <script src="italy_data.js?v=20261222f"></script>
-    <script src="js/state.js?v=20261222f"></script>
-    <script src="js/store.js?v=20261222f"></script>
-    <script src="js/utils.js?v=20261222f"></script>
-    <script src="js/data-service.js?v=20261222f"></script>
-    <script src="js/toast.js?v=20261222f"></script>
-    <script src="js/skeleton.js?v=20261222f"></script>
-    <script src="js/place-card.js?v=20261222f"></script>
-    <script src="js/modal.js?v=20261222f"></script>
-    <script src="js/audio-guide.js?v=20261222f"></script>
-    <script src="js/ui-components.js?v=20261222f"></script>
-    <script src="js/app.js?v=20261222f"></script>
+    <script src="coords_data.js?v=20261222g"></script>
+    <script src="italy_guides.js?v=20261222g"></script>
+    <script src="audio_guides.js?v=20261222g"></script>
+    <script src="field_sequences.js?v=20261222g"></script>
+    <script src="italy_data.js?v=20261222g"></script>
+    <script src="js/state.js?v=20261222g"></script>
+    <script src="js/store.js?v=20261222g"></script>
+    <script src="js/utils.js?v=20261222g"></script>
+    <script src="js/data-service.js?v=20261222g"></script>
+    <script src="js/toast.js?v=20261222g"></script>
+    <script src="js/skeleton.js?v=20261222g"></script>
+    <script src="js/place-card.js?v=20261222g"></script>
+    <script src="js/modal.js?v=20261222g"></script>
+    <script src="js/audio-guide.js?v=20261222g"></script>
+    <script src="js/ui-components.js?v=20261222g"></script>
+    <script src="js/app.js?v=20261222g"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import threading
 import tkinter as tk
+from collections import Counter
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
 import edge_tts
@@ -18,10 +19,28 @@ VOICES = [
     ('ko-KR-SunHiNeural', '차분한 여성 (ko-KR-SunHiNeural)'),
     ('ko-KR-InJoonNeural', '차분한 남성 (ko-KR-InJoonNeural)'),
 ]
-PLACE_TYPES = ['landmark', 'church', 'viewpoint', 'square', 'transport']
-DAYS_LIST = ['DAY 1', 'DAY 2', 'DAY 3', 'DAY 4', 'DAY 5', 'DAY 6']
+DEFAULT_LANDMARK_TYPES = ['landmark', 'church', 'viewpoint', 'square', 'transport']
+DEFAULT_PLACE_TYPES = ['landmark', 'church', 'viewpoint', 'square', 'transport', 'artwork']
+DEFAULT_DAYS_LIST = ['DAY 1', 'DAY 2', 'DAY 3', 'DAY 4', 'DAY 5', 'DAY 6', 'DAY 6 오후', '시에나 오페라 박물관']
 
-TRAILING_NOTE_KEYWORDS = ('여행 당일 동선', '관람 확인 메모', '참고 메모', '체크 포인트')
+TRAILING_NOTE_KEYWORDS = (
+    '여행 당일 동선',
+    '관람 확인 메모',
+    '참고 메모',
+    '체크 포인트',
+    '원고 검토 결과',
+    '제작 시 유의사항',
+    '제작상 참고',
+)
+SPECIAL_BOOKEND_TITLES = ('프롤로그', '에필로그')
+
+CIRCLED_CHARS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
+CIRCLED_DIGIT_MAP = {ch: str(idx) for idx, ch in enumerate(CIRCLED_CHARS, start=1)}
+PAUSE_MARKER_RE = re.compile(r'(?:\\?\[)?\s*(?:약\s*)?(\d+(?:\.\d+)?)\s*초\s*(?:정지|휴지|멈춤)\s*\]')
+
+# MPEG-2 Layer III, 48 kbps, 24000 Hz, Mono, no CRC (edge_tts 출력 규격과 동일)
+MP3_SILENCE_FRAME = b'\xff\xf3\x64\xc4' + b'\x00' * 140
+MP3_FRAME_DURATION = 576 / 24000.0  # 0.024s (24ms) per 144-byte frame
 
 
 # ─────────────────────────────────────────────────────────────
@@ -60,25 +79,92 @@ def make_audio_slug(title, subtitle):
 # ─────────────────────────────────────────────────────────────
 # 1. 통합 원고 파서 (.md / .txt / 직접 붙여넣기 모두 지원)
 # ─────────────────────────────────────────────────────────────
+def normalize_manuscript_text(raw_text):
+    """복사/붙여넣기 과정에서 이스케이프되거나 한 줄로 붙은 구분선·헤딩을 정규화."""
+    text = raw_text.lstrip('\ufeff').replace('\r\n', '\n').replace('\r', '\n').strip()
+    if not text:
+        return ''
+
+    # \[3초 정지], \* 등 마크다운 이스케이프 해제
+    text = re.sub(r'\\([\[\]*_#])', r'\1', text)
+    # *** 구분선 (인라인 포함) -> --- 블록 구분
+    text = re.sub(r'\s*\*{3,}\s*', '\n\n---\n\n', text)
+    # 한 줄 중간에 붙은 # 헤딩 분리 (예: "... --- # ② ... " 또는 "...습니다. # ③ ...")
+    text = re.sub(
+        rf'[ \t]+(#{{1,3}}\s*(?:[{CIRCLED_CHARS}]|\d+\s*[.)]|프롤로그|에필로그|원고\s*검토|제작\s*시\s*유의사항))',
+        r'\n\n\1',
+        text,
+    )
+    # 제목 뒤 영문/이탈리아어 괄호 표기 바로 다음에 본문이 붙은 경우 줄바꿈 분리
+    text = re.sub(
+        rf'^(\s*(?:#{{1,3}}\s*)?(?:[{CIRCLED_CHARS}]|\d+\s*[.)])\s+[^\n()]{{2,90}}\([A-Za-zÀ-ÖØ-öø-ÿ0-9\'’\s,.:;-]{{3,}}\))[ \t]+(\S)',
+        r'\1\n\n\2',
+        text,
+        flags=re.M,
+    )
+    return text.strip()
+
+
 def clean_heading_title(line):
     t = re.sub(r'^#+\s*', '', line).strip()
     t = t.strip('*').strip()
-    t_no_num = re.sub(r'^\d+\s*[.)]\s*', '', t).strip()
-    return t, t_no_num
+
+    circled_m = re.match(rf'^([{CIRCLED_CHARS}])\s*(.+)$', t)
+    if circled_m:
+        num = CIRCLED_DIGIT_MAP[circled_m.group(1)]
+        rest = circled_m.group(2).strip()
+        t = f'{num}. {rest}'
+        t_no_num = rest
+    else:
+        t_no_num = re.sub(r'^\d+\s*[.)]\s*', '', t).strip()
+
+    # 제목 끝의 원어 괄호 (예: (Madonna del Perdono)) 분리
+    paren_sub = ''
+    m_lat = re.search(r'\s*\(([A-Za-zÀ-ÖØ-öø-ÿ0-9\'’\s,.:;-]{3,})\)\s*$', t_no_num)
+    if m_lat:
+        paren_sub = m_lat.group(1).strip()
+        t_no_num = t_no_num[:m_lat.start()].strip()
+        t_prefix_m = re.match(r'^(\d+\s*[.)]\s*)', t)
+        if t_prefix_m:
+            t = f'{t_prefix_m.group(1)}{t_no_num}'
+        else:
+            t = t_no_num
+
+    return t, t_no_num, paren_sub
 
 
 def is_numbered_heading(line):
-    return bool(re.match(r'^#{1,3}\s*\d+\s*[.)]\s+\S', line))
+    return bool(re.match(rf'^#{{1,3}}\s*(?:\d+\s*[.)]|[{CIRCLED_CHARS}])\s*\S', line))
+
+
+def is_plain_circled_heading(line):
+    return bool(re.match(rf'^[{CIRCLED_CHARS}]\s+\S', line)) and len(line) < 140
+
+
+def is_bookend_heading(line):
+    """번호 없는 프롤로그/에필로그 마크다운 헤딩 여부 판단."""
+    if not re.match(r'^#{1,3}\s+\S', line):
+        return False
+    _, clean, _ = clean_heading_title(line)
+    return any(clean == k or clean.endswith(f' {k}') or clean.startswith(f'{k}:') or clean.startswith(f'{k} ') for k in SPECIAL_BOOKEND_TITLES)
+
+
+def is_note_heading(line):
+    """참고/검토 메모용 마크다운 헤딩 여부 판단."""
+    if not re.match(r'^#{1,3}\s+\S', line):
+        return False
+    _, clean, _ = clean_heading_title(line)
+    return any(k in clean for k in TRAILING_NOTE_KEYWORDS)
 
 
 def is_plain_numbered_heading(line):
-    return bool(re.match(r'^\d+\s*[.)]\s+\S', line)) and len(line) < 70
+    return bool(re.match(rf'^(?:\d+\s*[.)]|[{CIRCLED_CHARS}])\s+\S', line)) and len(line) < 140
 
 
 def is_subtitle_line(line):
     if line.startswith('#'):
         return True
-    if line.startswith('**') and line.endswith('**') and len(line) >= 5:
+    if line.startswith('**') and line.endswith('**') and len(line) >= 5 and len(line) < 120:
         return True
     return False
 
@@ -90,14 +176,61 @@ def strip_subtitle_markup(line):
     return s
 
 
-def parse_single_block(block_text):
+def extract_doc_context(intro_lines):
+    """첫 섹션 이전 문서 헤더에서 작품군/지역 컨텍스트 문자열 추출."""
+    headers = []
+    for line in intro_lines:
+        s = line.strip()
+        if s.startswith('#'):
+            _, clean, _ = clean_heading_title(s)
+            if clean and not any(k in clean for k in ('오디오 가이드', '최종완성본', '최종 완성본')):
+                headers.append(clean)
+            elif clean:
+                trimmed = re.sub(r'\s*(?:오디오\s*가이드|최종\s*완성본).*$', '', clean).strip()
+                if trimmed:
+                    headers.append(trimmed)
+    return ' '.join(headers[:2]).strip()
+
+
+def clean_body_and_build_timeline(body_text):
+    """본문에서 마크다운 강조(**)와 [N초 정지] 지시문을 파싱해 문단과 무음 타임라인 생성."""
+    cleaned = re.sub(r'\*\*(.+?)\*\*', r'\1', body_text, flags=re.S)
+    tokens = PAUSE_MARKER_RE.split(cleaned)
+    # tokens: [text0, pause_sec1, text1, pause_sec2, ...]
+    timeline = []
+    for idx, tok in enumerate(tokens):
+        if idx % 2 == 0:
+            part = tok.strip()
+            if not part:
+                continue
+            for raw_p in re.split(r'\n\s*\n', part):
+                p_clean = re.sub(r'[ \t]*\n[ \t]*', ' ', raw_p).strip()
+                if p_clean:
+                    timeline.append(('text', p_clean))
+        else:
+            try:
+                sec = float(tok)
+            except ValueError:
+                sec = 0.0
+            if sec > 0 and timeline and timeline[-1][0] == 'text':
+                timeline.append(('pause', sec))
+
+    while timeline and timeline[-1][0] == 'pause':
+        timeline.pop()
+
+    paragraphs = [val for kind, val in timeline if kind == 'text']
+    pause_count = sum(1 for kind, _ in timeline if kind == 'pause')
+    return paragraphs, timeline, pause_count
+
+
+def parse_single_block(block_text, doc_context=''):
     lines = [l.rstrip() for l in block_text.splitlines()]
     non_empty_indices = [i for i, l in enumerate(lines) if l.strip() and not re.match(r'^-{3,}$', l.strip())]
     if not non_empty_indices:
         return None
 
     first_i = non_empty_indices[0]
-    full_title, clean_title = clean_heading_title(lines[first_i])
+    full_title, clean_title, paren_sub = clean_heading_title(lines[first_i])
 
     if not clean_title:
         return None
@@ -107,12 +240,14 @@ def parse_single_block(block_text):
         return None
 
     cursor = first_i + 1
-    subtitle = ''
+    subtitle = paren_sub
 
     # 바로 다음 비어있지 않은 줄이 부제(##, ###, **...**)인지 확인
     next_idx = next((i for i in non_empty_indices if i > first_i), None)
     if next_idx is not None and is_subtitle_line(lines[next_idx].strip()):
-        subtitle = strip_subtitle_markup(lines[next_idx].strip())
+        explicit_sub = strip_subtitle_markup(lines[next_idx].strip())
+        if explicit_sub:
+            subtitle = explicit_sub
         cursor = next_idx + 1
 
     body_lines = []
@@ -122,9 +257,8 @@ def parse_single_block(block_text):
         body_lines.append(l)
 
     body_text = '\n'.join(body_lines).strip()
-    paragraphs = [p.strip() for p in re.split(r'\n\s*\n', body_text) if p.strip()]
+    paragraphs, timeline, pause_count = clean_body_and_build_timeline(body_text)
 
-    # 만약 부제 없이 줄바꿈 없이 바로 본문이 나온 경우 처리
     if not paragraphs:
         return None
 
@@ -133,25 +267,48 @@ def parse_single_block(block_text):
         'clean_title': clean_title,
         'subtitle': subtitle,
         'paragraphs': paragraphs,
+        'timeline': timeline,
+        'pause_count': pause_count,
+        'doc_context': doc_context,
     }
 
 
 def parse_manuscript(raw_text):
-    text = raw_text.lstrip('\ufeff').replace('\r\n', '\n').replace('\r', '\n').strip()
+    text = normalize_manuscript_text(raw_text)
     if not text:
         return []
 
     lines = text.split('\n')
 
-    # 패턴 1: 마크다운 번호 헤딩 (# 1., ## 1., ### 1.)이 존재하는 경우
-    numbered_idxs = [i for i, l in enumerate(lines) if is_numbered_heading(l.strip())]
-    if numbered_idxs:
-        # 첫 번호 헤딩 이전의 인트로 제거
-        lines = lines[numbered_idxs[0]:]
+    # 패턴 1: 마크다운 번호 헤딩 또는 원문자 헤딩(①~⑳) / 프롤로그·에필로그가 포함된 경우
+    section_idxs = [
+        i for i, l in enumerate(lines)
+        if is_numbered_heading(l.strip()) or is_plain_circled_heading(l.strip())
+    ]
+    if section_idxs:
+        all_markers = [
+            i for i, l in enumerate(lines)
+            if (
+                is_numbered_heading(l.strip())
+                or is_plain_circled_heading(l.strip())
+                or is_bookend_heading(l.strip())
+                or is_note_heading(l.strip())
+            )
+        ]
+        first_sec = all_markers[0]
+        doc_context = extract_doc_context(lines[:first_sec])
+        body_lines = lines[first_sec:]
         blocks = []
         current = []
-        for l in lines:
-            if is_numbered_heading(l.strip()) and current:
+        for l in body_lines:
+            s = l.strip()
+            is_boundary = (
+                is_numbered_heading(s)
+                or is_plain_circled_heading(s)
+                or is_bookend_heading(s)
+                or is_note_heading(s)
+            )
+            if is_boundary and current:
                 blocks.append('\n'.join(current))
                 current = [l]
             else:
@@ -161,21 +318,21 @@ def parse_manuscript(raw_text):
 
         results = []
         for b in blocks:
-            # 블록 안에 --- 가 있으면 그 뒤 부록 제거
             if '\n---' in b:
                 b = b.split('\n---')[0]
-            parsed = parse_single_block(b)
+            parsed = parse_single_block(b, doc_context=doc_context)
             if parsed:
                 results.append(parsed)
         return results
 
-    # 패턴 2: 마크다운 # 없이 '1. 장소명' 형태가 2개 이상 있는 순수 txt 원고
+    # 패턴 2: 마크다운 # 없이 '1. 장소명' 또는 '① 장소명' 형태가 2개 이상 있는 순수 txt 원고
     plain_idxs = [i for i, l in enumerate(lines) if is_plain_numbered_heading(l.strip())]
     if len(plain_idxs) >= 2:
-        lines = lines[plain_idxs[0]:]
+        doc_context = extract_doc_context(lines[:plain_idxs[0]])
+        body_lines = lines[plain_idxs[0]:]
         blocks = []
         current = []
-        for l in lines:
+        for l in body_lines:
             if is_plain_numbered_heading(l.strip()) and current:
                 blocks.append('\n'.join(current))
                 current = [l]
@@ -188,7 +345,7 @@ def parse_manuscript(raw_text):
         for b in blocks:
             if '\n---' in b:
                 b = b.split('\n---')[0]
-            parsed = parse_single_block(b)
+            parsed = parse_single_block(b, doc_context=doc_context)
             if parsed:
                 results.append(parsed)
         return results
@@ -196,9 +353,10 @@ def parse_manuscript(raw_text):
     # 패턴 3: 번호는 없지만 --- 구분선으로 여러 개 나뉘었거나 단일 원고인 경우
     if re.search(r'(?m)^-{3,}$', text):
         raw_blocks = [b.strip() for b in re.split(r'(?m)^-{3,}$', text) if b.strip()]
+        doc_context = extract_doc_context(raw_blocks[0].splitlines()) if raw_blocks else ''
         results = []
         for b in raw_blocks:
-            parsed = parse_single_block(b)
+            parsed = parse_single_block(b, doc_context=doc_context)
             if parsed:
                 results.append(parsed)
         return results
@@ -209,25 +367,21 @@ def parse_manuscript(raw_text):
 
 
 # ─────────────────────────────────────────────────────────────
-# 2. italy_data.js & audio_guides.js 로더 / 4단계 스마트 매칭
+# 2. italy_data.js 동적 스키마 로더 & 스마트 매칭 엔진
 # ─────────────────────────────────────────────────────────────
-def load_places_from_italy_data(italy_data_path):
-    with open(italy_data_path, 'r', encoding='utf-8') as f:
-        src = f.read()
-
-    m = re.search(r'const\s+PLACES\s*=\s*\[', src)
+def extract_js_array_literal(src, const_name):
+    """JS 파일에서 `const <const_name> = [ ... ];`의 내부 문자열과 닫는 괄호 위치를 반환."""
+    m = re.search(rf'const\s+{re.escape(const_name)}\s*=\s*\[', src)
     if not m:
-        raise ValueError('italy_data.js에서 PLACES 배열을 찾을 수 없습니다.')
+        return None, -1
 
     arr_start = m.end()
-    # PLACES 배열 끝 찾기 (문자열/주석 무시)
     depth = 1
     i = arr_start
     in_str = None
     in_line_comment = False
     in_block_comment = False
     n = len(src)
-    arr_end = n
 
     while i < n and depth > 0:
         ch = src[i]
@@ -258,13 +412,17 @@ def load_places_from_italy_data(italy_data_path):
             elif ch == ']':
                 depth -= 1
                 if depth == 0:
-                    arr_end = i
-                    break
+                    return src[arr_start:i], i
         i += 1
 
-    arr_body = src[arr_start:arr_end]
-    places = []
-    # 최상위 { ... } 객체 추출
+    return None, -1
+
+
+def extract_top_level_objects(arr_body):
+    """JS 배열 본문에서 최상위 `{ ... }` 객체 블록 리스트를 순서대로 추출."""
+    if not arr_body:
+        return []
+    blocks = []
     obj_depth = 0
     obj_start = -1
     in_str = None
@@ -272,6 +430,7 @@ def load_places_from_italy_data(italy_data_path):
     in_block_comment = False
     j = 0
     m_len = len(arr_body)
+
     while j < m_len:
         ch = arr_body[j]
         nxt = arr_body[j + 1] if j + 1 < m_len else ''
@@ -303,71 +462,219 @@ def load_places_from_italy_data(italy_data_path):
             elif ch == '}':
                 obj_depth -= 1
                 if obj_depth == 0 and obj_start != -1:
-                    block = arr_body[obj_start:j + 1]
-                    name_m = re.search(r'\bname\s*:\s*(["\'])(.*?)\1', block)
-                    if name_m:
-                        sname_m = re.search(r'\bsearchName\s*:\s*(["\'])(.*?)\1', block)
-                        type_m = re.search(r'\btype\s*:\s*(["\'])(.*?)\1', block)
-                        days_m = re.search(r'\bdays\s*:\s*\[(.*?)\]', block, re.S)
-                        days = re.findall(r'["\']([^"\']+)["\']', days_m.group(1)) if days_m else []
-                        places.append({
-                            'name': name_m.group(2),
-                            'searchName': sname_m.group(2) if sname_m else '',
-                            'type': type_m.group(2) if type_m else 'landmark',
-                            'days': days,
-                        })
+                    blocks.append(arr_body[obj_start:j + 1])
                     obj_start = -1
         j += 1
 
-    return places, arr_end
+    return blocks
+
+
+def load_repo_schema(italy_data_path):
+    """italy_data.js에서 PLACES, LANDMARK_TYPES, ITINERARY, CHECKLIST_COLLECTIONS를 동적 파싱."""
+    with open(italy_data_path, 'r', encoding='utf-8') as f:
+        src = f.read()
+
+    # 1) LANDMARK_TYPES
+    lm_body, _ = extract_js_array_literal(src, 'LANDMARK_TYPES')
+    landmark_types = re.findall(r'["\']([^"\']+)["\']', lm_body) if lm_body else list(DEFAULT_LANDMARK_TYPES)
+    if not landmark_types:
+        landmark_types = list(DEFAULT_LANDMARK_TYPES)
+
+    # 2) PLACES
+    places_body, arr_end = extract_js_array_literal(src, 'PLACES')
+    if places_body is None:
+        raise ValueError('italy_data.js에서 PLACES 배열을 찾을 수 없습니다.')
+
+    places = []
+    for block in extract_top_level_objects(places_body):
+        name_m = re.search(r'\bname\s*:\s*(["\'])(.*?)\1', block)
+        if not name_m:
+            continue
+        sname_m = re.search(r'\bsearchName\s*:\s*(["\'])(.*?)\1', block)
+        type_m = re.search(r'\btype\s*:\s*(["\'])(.*?)\1', block)
+        chk_m = re.search(r'\bchecklist\s*:\s*(true|false)\b', block)
+        rating_m = re.search(r'\brating\s*:\s*(["\'])(.*?)\1', block)
+        hours_m = re.search(r'\bhours\s*:\s*(["\'])(.*?)\1', block)
+        days_m = re.search(r'\bdays\s*:\s*\[(.*?)\]', block, re.S)
+        days = re.findall(r'["\']([^"\']+)["\']', days_m.group(1)) if days_m else []
+        ptype = type_m.group(2) if type_m else 'landmark'
+        is_chk_flag = bool(chk_m and chk_m.group(1) == 'true')
+        is_checklist = (ptype in landmark_types) or is_chk_flag
+
+        places.append({
+            'name': name_m.group(2),
+            'searchName': sname_m.group(2) if sname_m else '',
+            'type': ptype,
+            'checklist': is_chk_flag,
+            'is_checklist': is_checklist,
+            'rating': rating_m.group(2) if rating_m else '',
+            'hours': hours_m.group(2) if hours_m else '',
+            'days': days,
+        })
+
+    # 3) ITINERARY & CHECKLIST_COLLECTIONS
+    itinerary_days = []
+    itin_body, _ = extract_js_array_literal(src, 'ITINERARY')
+    if itin_body:
+        for block in extract_top_level_objects(itin_body):
+            dm = re.search(r'\bday\s*:\s*(["\'])(.*?)\1', block)
+            if dm and dm.group(2) not in itinerary_days:
+                itinerary_days.append(dm.group(2))
+
+    collection_keys = []
+    col_body, _ = extract_js_array_literal(src, 'CHECKLIST_COLLECTIONS')
+    if col_body:
+        for block in extract_top_level_objects(col_body):
+            km = re.search(r'\bkey\s*:\s*(["\'])(.*?)\1', block)
+            if km and km.group(2) not in collection_keys:
+                collection_keys.append(km.group(2))
+
+    all_groups = itinerary_days + [k for k in collection_keys if k not in itinerary_days]
+    if not all_groups:
+        all_groups = list(DEFAULT_DAYS_LIST)
+
+    all_types = list(dict.fromkeys(landmark_types + ['artwork'] + [p['type'] for p in places if p['is_checklist']]))
+
+    search_counts = Counter(norm_place_name(p['searchName']) for p in places if p.get('searchName'))
+    shared_search_names = {sn for sn, cnt in search_counts.items() if sn and cnt >= 2}
+
+    return {
+        'places': places,
+        'checklist_places': [p for p in places if p['is_checklist']],
+        'arr_end': arr_end,
+        'landmark_types': landmark_types,
+        'place_types': all_types,
+        'itinerary_days': itinerary_days,
+        'collection_keys': collection_keys,
+        'groups': all_groups,
+        'shared_search_names': shared_search_names,
+    }
+
+
+def load_places_from_italy_data(italy_data_path):
+    """하위 호환 래퍼: (places, arr_end) 반환."""
+    schema = load_repo_schema(italy_data_path)
+    return schema['places'], schema['arr_end']
 
 
 def norm_place_name(s):
-    # 공백, 특수기호, 흔한 접속 조사 정리
-    s = s.lower()
+    s = (s or '').lower()
     s = re.sub(r'\s+', '', s)
-    s = re.sub(r'[·•—\-&(),.\'"`]', '', s)
+    s = re.sub(r'[·•—\-:&(),.\'"`〈〉《》「」\[\]/!?]', '', s)
     return s
 
 
 def norm_no_particles(s):
-    # 단어 경계의 접속사 과/와 제거 후 정규화
-    s = re.sub(r'(?<=[가-힣])(?:과|와)\s+', ' ', s)
+    s = re.sub(r'(?<=[가-힣])(?:과|와)\s+', ' ', s or '')
     return norm_place_name(s)
 
 
-def smart_match_place(clean_title, subtitle, places, existing_guides=None):
+def build_missing_checklist_entries(schema, existing_guides):
+    """현재 체크리스트 대상 중 AUDIO_GUIDES에 아직 없는 항목 목록을 그룹 순서대로 반환."""
+    groups_order = schema['groups']
+    checklist_places = schema['checklist_places']
+    entries = []
+    seen_pairs = set()
+
+    for g in groups_order:
+        for p in checklist_places:
+            if g in (p.get('days') or []):
+                has_audio = p['name'] in existing_guides
+                pair = (g, p['name'])
+                if pair in seen_pairs:
+                    continue
+                seen_pairs.add(pair)
+                entries.append({
+                    'group': g,
+                    'name': p['name'],
+                    'type': p['type'],
+                    'has_audio': has_audio,
+                    'meta': ' · '.join(x for x in (p.get('rating'), p.get('hours')) if x),
+                })
+
+    # days가 기존 ITINERARY/CHECKLIST_COLLECTIONS에 없는 checklist 항목도 누락 없이 포함
+    listed_names = {e['name'] for e in entries}
+    for p in checklist_places:
+        if p['name'] not in listed_names:
+            g = p['days'][0] if p.get('days') else '기타'
+            entries.append({
+                'group': g,
+                'name': p['name'],
+                'type': p['type'],
+                'has_audio': p['name'] in existing_guides,
+                'meta': ' · '.join(x for x in (p.get('rating'), p.get('hours')) if x),
+            })
+
+    return entries
+
+
+def smart_match_place(
+    clean_title,
+    subtitle,
+    places,
+    existing_guides=None,
+    shared_search_names=None,
+    doc_context='',
+    used_targets=None,
+):
+    shared_sn = shared_search_names or set()
+    used = used_targets or set()
+
+    def available_bonus(name):
+        return 0.0 if name not in used else -0.25
+
     # 0단계: 기존 AUDIO_GUIDES의 title/displayTitle과 일치하면 해당 키 반환
     if existing_guides:
         target_n = norm_no_particles(clean_title)
         for k, g in existing_guides.items():
             g_title = re.sub(r'^\d+\s*[.)]\s*', '', str(g.get('title', ''))).strip()
-            if g_title and norm_no_particles(g_title) == target_n:
+            if g_title and norm_no_particles(g_title) == target_n and k not in used:
                 return k, 'alias'
+
+    # 0.5단계: 프롤로그 / 에필로그 + doc_context 결합 매칭
+    title_norm = norm_no_particles(clean_title)
+    if doc_context and any(title_norm == k or title_norm.startswith(k) for k in SPECIAL_BOOKEND_TITLES):
+        bookend_key = next(k for k in SPECIAL_BOOKEND_TITLES if title_norm == k or title_norm.startswith(k))
+        ctx_tokens = [norm_place_name(tok) for tok in re.split(r'\s+', doc_context) if len(norm_place_name(tok)) >= 2]
+        best_ctx_name = None
+        best_ctx_hits = 0
+        for p in places:
+            if p['name'] in used:
+                continue
+            pn = norm_no_particles(p['name'])
+            if bookend_key in pn:
+                hits = sum(1 for tok in ctx_tokens if tok in pn)
+                if hits > best_ctx_hits:
+                    best_ctx_hits = hits
+                    best_ctx_name = p['name']
+        if best_ctx_name and best_ctx_hits > 0:
+            return best_ctx_name, 'context-bookend'
 
     # 1단계: 완전 일치
     for p in places:
-        if p['name'] == clean_title:
+        if p['name'] == clean_title and p['name'] not in used:
             return p['name'], 'exact'
 
-    # 2단계: 정규화 일치 (괄호·띄어쓰기·특수문자·접속사 과/와 무시)
+    # 2단계: 정규화 일치 (괄호·띄어쓰기·특수문자·콜론·접속사 과/와 무시)
     target_n1 = norm_place_name(clean_title)
     target_n2 = norm_no_particles(clean_title)
     for p in places:
+        if p['name'] in used:
+            continue
         pn1 = norm_place_name(p['name'])
         pn2 = norm_no_particles(p['name'])
-        if target_n1 == pn1 or target_n2 == pn2 or target_n2 == pn1:
+        base_p = norm_no_particles(re.sub(r'\([^)]*\)', '', p['name']))
+        if target_n1 == pn1 or target_n2 == pn2 or target_n2 == pn1 or (base_p and target_n2 == base_p):
             return p['name'], 'normalized'
 
-    # 3단계: 유사도 + 영문 부제/접두 포함 매칭
+    # 3단계: 유사도 + 고유 searchName 부제 비교
     best_name = None
     best_score = 0.0
     sub_norm = norm_place_name(subtitle or '')
 
     for p in places:
-        pn = norm_place_name(p['name'])
-        # 괄호 제거한 기본 이름과도 비교
-        base_p = norm_place_name(re.sub(r'\([^)]*\)', '', p['name']))
+        pn = norm_no_particles(p['name'])
+        base_p = norm_no_particles(re.sub(r'\([^)]*\)', '', p['name']))
         s1 = difflib.SequenceMatcher(None, target_n2, pn).ratio()
         s2 = difflib.SequenceMatcher(None, target_n2, base_p).ratio() if base_p else 0.0
         score = max(s1, s2)
@@ -375,12 +682,15 @@ def smart_match_place(clean_title, subtitle, places, existing_guides=None):
         if target_n2 and (target_n2 in pn or pn in target_n2):
             score = max(score, 0.88)
 
-        if sub_norm and p['searchName']:
-            sn = norm_place_name(p['searchName'])
+        sn = norm_place_name(p.get('searchName', ''))
+        # 여러 항목이 공유하는 searchName(예: 오페라 박물관 18개)은 오매칭 방지를 위해 제외
+        if sub_norm and sn and sn not in shared_sn:
             sub_sim = difflib.SequenceMatcher(None, sub_norm, sn).ratio()
             if sub_norm in sn or sn in sub_norm:
                 sub_sim = max(sub_sim, 0.9)
             score = max(score, sub_sim * 0.96)
+
+        score += available_bonus(p['name'])
 
         if score > best_score:
             best_score = score
@@ -453,18 +763,68 @@ def map_word_events_to_paragraphs(paragraphs, events):
     return para_times
 
 
+def make_mp3_silence_frames(seconds):
+    """edge_tts와 동일한 규격(MPEG-2 Layer III 48kbps 24kHz Mono)의 무음 MP3 프레임 생성."""
+    n_frames = max(1, int(round(float(seconds) / MP3_FRAME_DURATION)))
+    return MP3_SILENCE_FRAME * n_frames, round(n_frames * MP3_FRAME_DURATION, 4)
+
+
+async def _synthesize_edge_segment(text, voice):
+    c = edge_tts.Communicate(text, voice, rate='+0%', boundary='WordBoundary')
+    seg_bytes = bytearray()
+    seg_events = []
+    async for ch in c.stream():
+        if ch['type'] == 'audio':
+            seg_bytes.extend(ch['data'])
+        elif ch['type'] == 'WordBoundary':
+            seg_events.append(ch)
+    return seg_bytes, seg_events
+
+
 async def synth_one(sem, item, out_path, voice):
     async with sem:
         paras = item['paragraphs']
-        text = '\n\n'.join(paras)
-        c = edge_tts.Communicate(text, voice, rate='+0%', boundary='WordBoundary')
+        timeline = item.get('timeline') or [('text', p) for p in paras]
+        has_pause = any(kind == 'pause' for kind, _ in timeline)
+
         audio_bytes = bytearray()
         events = []
-        async for ch in c.stream():
-            if ch['type'] == 'audio':
-                audio_bytes.extend(ch['data'])
-            elif ch['type'] == 'WordBoundary':
-                events.append(ch)
+
+        if not has_pause:
+            text = '\n\n'.join(paras)
+            seg_bytes, seg_events = await _synthesize_edge_segment(text, voice)
+            audio_bytes.extend(seg_bytes)
+            events.extend(seg_events)
+        else:
+            # 연속된 텍스트 문단을 묶어 합성하고 [N초 정지] 위치마다 실제 무음 프레임 삽입
+            grouped = []
+            text_buf = []
+            for kind, val in timeline:
+                if kind == 'text':
+                    text_buf.append(val)
+                elif kind == 'pause':
+                    if text_buf:
+                        grouped.append(('text_group', '\n\n'.join(text_buf)))
+                        text_buf = []
+                    grouped.append(('pause', val))
+            if text_buf:
+                grouped.append(('text_group', '\n\n'.join(text_buf)))
+
+            elapsed_sec = 0.0
+            for kind, val in grouped:
+                if kind == 'text_group':
+                    seg_bytes, seg_events = await _synthesize_edge_segment(val, voice)
+                    base_ticks = int(round(elapsed_sec * 1e7))
+                    for ev in seg_events:
+                        ev_copy = dict(ev)
+                        ev_copy['offset'] = ev['offset'] + base_ticks
+                        events.append(ev_copy)
+                    audio_bytes.extend(seg_bytes)
+                    elapsed_sec += len(seg_bytes) / 6000.0
+                elif kind == 'pause':
+                    sil_bytes, sil_dur = make_mp3_silence_frames(val)
+                    audio_bytes.extend(sil_bytes)
+                    elapsed_sec += sil_dur
 
         with open(out_path, 'wb') as f:
             f.write(audio_bytes)
@@ -478,17 +838,24 @@ async def synth_one(sem, item, out_path, voice):
 # ─────────────────────────────────────────────────────────────
 # 4. 코드 반영 (italy_data.js, audio_guides.js, index.html, sw.js)
 # ─────────────────────────────────────────────────────────────
-def append_places_to_italy_data(italy_data_path, new_places):
+def append_places_to_italy_data(italy_data_path, new_places, collection_keys=None):
     if not new_places:
         return
     with open(italy_data_path, 'r', encoding='utf-8') as f:
         src = f.read()
     _, arr_end = load_places_from_italy_data(italy_data_path)
+    col_set = set(collection_keys or [])
 
     snippets = []
     for np in new_places:
         esc = lambda v: str(v).replace('\\', '\\\\').replace('"', '\\"')
         days_js = ', '.join(f'"{esc(d)}"' for d in np['days'])
+        needs_checklist_flag = bool(
+            np.get('checklist')
+            or np['type'] == 'artwork'
+            or any(d in col_set for d in np['days'])
+        )
+        checklist_line = '    checklist: true,\n' if needs_checklist_flag else ''
         snippets.append(
             f'  ,{{\n'
             f'    name: "{esc(np["name"])}",\n'
@@ -497,6 +864,7 @@ def append_places_to_italy_data(italy_data_path, new_places):
             f'    price: "현장 확인",\n'
             f'    hours: "일정 확인",\n'
             f'    type: "{esc(np["type"])}",\n'
+            f'{checklist_line}'
             f'    address: "Italy",\n'
             f'    description: "{esc(np["description"])}",\n'
             f'    days: [{days_js}]\n'
@@ -519,7 +887,6 @@ def bump_cache_versions(repo_dir):
         with open(index_path, 'r', encoding='utf-8') as f:
             html = f.read()
         today = datetime.date.today().strftime('%Y%m%d')
-        # 기존 버전 suffix 계산
         existing = re.findall(rf'\?v={today}([a-z])', html)
         next_char = chr(ord(max(existing)) + 1) if existing else 'a'
         if ord(next_char) > ord('z'):
@@ -550,15 +917,27 @@ def bump_cache_versions(repo_dir):
 class AudioBuilderApp:
     def __init__(self, root):
         self.root = root
-        self.root.title('🎧 Italy Audio Guide Builder (EXE)')
-        self.root.geometry('1080x820')
-        self.root.minsize(920, 700)
+        self.root.title('🎧 Italy Audio Guide Builder (체크리스트 자동 연동)')
+        self.root.geometry('1240x860')
+        self.root.minsize(1020, 720)
 
         self.log_queue = queue.Queue()
+        self.schema = {
+            'places': [],
+            'checklist_places': [],
+            'landmark_types': list(DEFAULT_LANDMARK_TYPES),
+            'place_types': list(DEFAULT_PLACE_TYPES),
+            'itinerary_days': [],
+            'collection_keys': [],
+            'groups': list(DEFAULT_DAYS_LIST),
+            'shared_search_names': set(),
+        }
         self.places = []
         self.existing_guides = {}
+        self.checklist_entries = []
         self.parsed_items = []
         self.is_running = False
+        self.last_mtimes = (0.0, 0.0)
 
         default_repo = self.detect_default_repo()
         self.repo_var = tk.StringVar(value=default_repo)
@@ -566,14 +945,18 @@ class AudioBuilderApp:
         self.voice_var = tk.StringVar(value=VOICES[0][0])
         self.bump_cache_var = tk.BooleanVar(value=True)
         self.git_push_var = tk.BooleanVar(value=False)
+        self.show_all_places_var = tk.BooleanVar(value=False)
+        self.checklist_filter_var = tk.StringVar(value='전체 미연결')
+        self.missing_summary_var = tk.StringVar(value='로딩 중...')
 
         self.target_var = tk.StringVar()
-        self.new_day_var = tk.StringVar(value='DAY 5')
+        self.new_day_var = tk.StringVar(value='DAY 6 오후')
         self.new_type_var = tk.StringVar(value='landmark')
         self.selected_idx = None
 
         self.build_ui()
         self.reload_repo_data()
+        self.root.bind('<FocusIn>', self.on_window_focus)
         self.root.after(120, self.drain_logs)
 
     def detect_default_repo(self):
@@ -593,7 +976,7 @@ class AudioBuilderApp:
     def build_ui(self):
         pad = {'padx': 10, 'pady': 6}
 
-        # 1) 프로젝트 경로
+        # 1) 프로젝트 경로 및 원고 입력
         top_frame = ttk.LabelFrame(self.root, text='1. 프로젝트 경로 및 원고 입력 (.md / .txt / 붙여넣기)')
         top_frame.pack(fill='x', **pad)
 
@@ -602,7 +985,7 @@ class AudioBuilderApp:
         ttk.Label(row1, text='저장소 폴더:').pack(side='left')
         ttk.Entry(row1, textvariable=self.repo_var, width=56).pack(side='left', padx=6, fill='x', expand=True)
         ttk.Button(row1, text='폴더 찾기', command=self.choose_repo).pack(side='left', padx=2)
-        ttk.Button(row1, text='새로고침', command=self.reload_repo_data).pack(side='left', padx=2)
+        ttk.Button(row1, text='🔄 새로고침', command=self.reload_repo_data).pack(side='left', padx=2)
 
         row2 = ttk.Frame(top_frame)
         row2.pack(fill='x', padx=8, pady=(0, 6))
@@ -612,15 +995,52 @@ class AudioBuilderApp:
         ttk.Label(row2, textvariable=self.file_label_var, foreground='#555').pack(side='left', padx=10)
         ttk.Button(row2, text='🔍 원고 분석 · 자동 매칭', command=self.analyze_input).pack(side='right')
 
-        self.text_input = scrolledtext.ScrolledText(top_frame, height=10, font=('Malgun Gothic', 9))
+        self.text_input = scrolledtext.ScrolledText(top_frame, height=9, font=('Malgun Gothic', 9))
         self.text_input.pack(fill='x', padx=8, pady=(0, 8))
 
-        # 2) 매칭 확인 표
-        mid_frame = ttk.LabelFrame(self.root, text='2. 파싱 결과 및 체크리스트 매칭 확인 (행을 클릭하면 매핑 수정 가능)')
-        mid_frame.pack(fill='both', expand=True, **pad)
+        # 2) 좌: 오디오 미연결 체크리스트 자동 감지 | 우: 원고 매칭 표
+        mid_pane = ttk.PanedWindow(self.root, orient='horizontal')
+        mid_pane.pack(fill='both', expand=True, **pad)
+
+        # 좌측: 체크리스트 미연결 현황
+        left_frame = ttk.LabelFrame(mid_pane, text='2-A. 📋 체크리스트 오디오 현황 (자동 감지)')
+        mid_pane.add(left_frame, weight=1)
+
+        filter_row = ttk.Frame(left_frame)
+        filter_row.pack(fill='x', padx=8, pady=(6, 4))
+        ttk.Label(filter_row, text='보기:').pack(side='left')
+        self.checklist_filter_combo = ttk.Combobox(filter_row, textvariable=self.checklist_filter_var, width=22, state='readonly')
+        self.checklist_filter_combo.pack(side='left', padx=6, fill='x', expand=True)
+        self.checklist_filter_combo.bind('<<ComboboxSelected>>', lambda _e: self.refresh_checklist_tree())
+        ttk.Label(filter_row, textvariable=self.missing_summary_var, foreground='#b45309', font=('Malgun Gothic', 9, 'bold')).pack(side='right')
+
+        c_cols = ('group', 'place', 'audio_state')
+        self.checklist_tree = ttk.Treeview(left_frame, columns=c_cols, show='headings', height=8)
+        self.checklist_tree.heading('group', text='그룹')
+        self.checklist_tree.heading('place', text='체크리스트 항목')
+        self.checklist_tree.heading('audio_state', text='오디오')
+
+        self.checklist_tree.column('group', width=115)
+        self.checklist_tree.column('place', width=190)
+        self.checklist_tree.column('audio_state', width=65, anchor='center')
+
+        c_vsb = ttk.Scrollbar(left_frame, orient='vertical', command=self.checklist_tree.yview)
+        self.checklist_tree.configure(yscrollcommand=c_vsb.set)
+        self.checklist_tree.pack(side='top', fill='both', expand=True, padx=8, pady=(0, 4))
+        c_vsb.place(in_=self.checklist_tree, relx=1.0, rely=0, relheight=1.0, anchor='ne')
+        self.checklist_tree.bind('<Double-1>', lambda _e: self.assign_checklist_to_selected_row())
+
+        left_btns = ttk.Frame(left_frame)
+        left_btns.pack(fill='x', padx=8, pady=(2, 8))
+        ttk.Button(left_btns, text='🔗 선택 원고에 연결', command=self.assign_checklist_to_selected_row).pack(side='left')
+        ttk.Button(left_btns, text='📝 미연결 원고 템플릿 삽입', command=self.insert_missing_template).pack(side='right')
+
+        # 우측: 원고 파싱 및 매칭 표
+        right_frame = ttk.LabelFrame(mid_pane, text='2-B. 파싱 결과 및 체크리스트 매칭 확인 (행 클릭으로 수정)')
+        mid_pane.add(right_frame, weight=2)
 
         cols = ('idx', 'raw_title', 'subtitle', 'target_place', 'status', 'paras')
-        self.tree = ttk.Treeview(mid_frame, columns=cols, show='headings', height=8)
+        self.tree = ttk.Treeview(right_frame, columns=cols, show='headings', height=8)
         self.tree.heading('idx', text='#')
         self.tree.heading('raw_title', text='원고 제목')
         self.tree.heading('subtitle', text='인식된 부제')
@@ -628,31 +1048,40 @@ class AudioBuilderApp:
         self.tree.heading('status', text='상태')
         self.tree.heading('paras', text='문단')
 
-        self.tree.column('idx', width=40, anchor='center')
-        self.tree.column('raw_title', width=210)
-        self.tree.column('subtitle', width=220)
-        self.tree.column('target_place', width=250)
-        self.tree.column('status', width=140, anchor='center')
-        self.tree.column('paras', width=55, anchor='center')
+        self.tree.column('idx', width=34, anchor='center')
+        self.tree.column('raw_title', width=180)
+        self.tree.column('subtitle', width=165)
+        self.tree.column('target_place', width=215)
+        self.tree.column('status', width=130, anchor='center')
+        self.tree.column('paras', width=45, anchor='center')
 
-        vsb = ttk.Scrollbar(mid_frame, orient='vertical', command=self.tree.yview)
+        vsb = ttk.Scrollbar(right_frame, orient='vertical', command=self.tree.yview)
         self.tree.configure(yscrollcommand=vsb.set)
         self.tree.pack(side='top', fill='both', expand=True, padx=8, pady=(6, 4))
         vsb.place(in_=self.tree, relx=1.0, rely=0, relheight=1.0, anchor='ne')
         self.tree.bind('<<TreeviewSelect>>', self.on_row_select)
 
-        # 선택 행 편집 바
-        edit_bar = ttk.Frame(mid_frame)
-        edit_bar.pack(fill='x', padx=8, pady=(2, 8))
-        ttk.Label(edit_bar, text='선택 항목 연결:').pack(side='left')
-        self.target_combo = ttk.Combobox(edit_bar, textvariable=self.target_var, width=36, state='readonly')
-        self.target_combo.pack(side='left', padx=6)
-        ttk.Label(edit_bar, text='(신규 시 DAY:').pack(side='left')
-        ttk.Combobox(edit_bar, textvariable=self.new_day_var, values=DAYS_LIST, width=7, state='readonly').pack(side='left', padx=2)
-        ttk.Label(edit_bar, text='구분:').pack(side='left')
-        ttk.Combobox(edit_bar, textvariable=self.new_type_var, values=PLACE_TYPES, width=10, state='readonly').pack(side='left', padx=2)
+        edit_bar = ttk.Frame(right_frame)
+        edit_bar.pack(fill='x', padx=8, pady=(2, 4))
+        ttk.Label(edit_bar, text='연결:').pack(side='left')
+        self.target_combo = ttk.Combobox(edit_bar, textvariable=self.target_var, width=28, state='readonly')
+        self.target_combo.pack(side='left', padx=4, fill='x', expand=True)
+        ttk.Label(edit_bar, text='(신규:').pack(side='left')
+        self.new_day_combo = ttk.Combobox(edit_bar, textvariable=self.new_day_var, values=DEFAULT_DAYS_LIST, width=14, state='readonly')
+        self.new_day_combo.pack(side='left', padx=2)
+        self.new_type_combo = ttk.Combobox(edit_bar, textvariable=self.new_type_var, values=DEFAULT_PLACE_TYPES, width=9, state='readonly')
+        self.new_type_combo.pack(side='left', padx=2)
         ttk.Label(edit_bar, text=')').pack(side='left')
-        ttk.Button(edit_bar, text='적용', command=self.apply_row_mapping).pack(side='left', padx=8)
+        ttk.Button(edit_bar, text='적용', command=self.apply_row_mapping).pack(side='left', padx=6)
+
+        edit_opt_bar = ttk.Frame(right_frame)
+        edit_opt_bar.pack(fill='x', padx=8, pady=(0, 6))
+        ttk.Checkbutton(
+            edit_opt_bar,
+            text='드롭다운·매칭에 체크리스트 외 항목(맛집/숙소)도 포함',
+            variable=self.show_all_places_var,
+            command=self.update_target_combo_values,
+        ).pack(side='left')
 
         # 3) 실행 옵션 및 로그
         bot_frame = ttk.LabelFrame(self.root, text='3. MP3 생성 및 코드 반영 실행')
@@ -675,7 +1104,7 @@ class AudioBuilderApp:
         self.progress = ttk.Progressbar(bot_frame, mode='determinate')
         self.progress.pack(fill='x', padx=8, pady=(0, 6))
 
-        self.log_box = scrolledtext.ScrolledText(bot_frame, height=8, font=('Consolas', 9), state='disabled', bg='#111', fg='#e5e5e5')
+        self.log_box = scrolledtext.ScrolledText(bot_frame, height=7, font=('Consolas', 9), state='disabled', bg='#111', fg='#e5e5e5')
         self.log_box.pack(fill='x', padx=8, pady=(0, 8))
 
     def log(self, msg):
@@ -696,7 +1125,57 @@ class AudioBuilderApp:
             self.repo_var.set(os.path.normpath(chosen))
             self.reload_repo_data()
 
-    def reload_repo_data(self):
+    def get_repo_mtimes(self, repo):
+        p1 = os.path.join(repo, 'italy', 'italy_data.js')
+        p2 = os.path.join(repo, 'italy', 'audio_guides.js')
+        m1 = os.path.getmtime(p1) if os.path.exists(p1) else 0.0
+        m2 = os.path.getmtime(p2) if os.path.exists(p2) else 0.0
+        return (m1, m2)
+
+    def on_window_focus(self, _event=None):
+        if self.is_running:
+            return
+        repo = self.repo_var.get().strip()
+        cur_mtimes = self.get_repo_mtimes(repo)
+        if cur_mtimes != (0.0, 0.0) and cur_mtimes != self.last_mtimes:
+            self.reload_repo_data(auto_triggered=True)
+
+    def get_candidate_places(self):
+        if self.show_all_places_var.get():
+            return self.schema['places']
+        return self.schema['checklist_places']
+
+    def update_target_combo_values(self):
+        candidates = self.get_candidate_places()
+        # 미연결 항목을 앞쪽에 배치해 수동 선택 시 찾기 쉽게 구성
+        missing_names = [p['name'] for p in candidates if p['name'] not in self.existing_guides]
+        done_names = [p['name'] for p in candidates if p['name'] in self.existing_guides]
+        combo_vals = ['[🆕 체크리스트에 신규 장소로 추가]', '[⏭️ 이번 실행에서 제외]'] + missing_names + done_names
+        self.target_combo['values'] = combo_vals
+
+    def refresh_checklist_tree(self):
+        for row in self.checklist_tree.get_children():
+            self.checklist_tree.delete(row)
+
+        filt = self.checklist_filter_var.get()
+        for i, ent in enumerate(self.checklist_entries):
+            if filt == '전체 미연결':
+                if ent['has_audio']:
+                    continue
+            elif filt == '전체 체크리스트':
+                pass
+            elif filt.startswith('[미연결] '):
+                grp = filt[len('[미연결] '):]
+                if ent['group'] != grp or ent['has_audio']:
+                    continue
+            else:
+                if ent['group'] != filt:
+                    continue
+
+            state_text = '✅ 완료' if ent['has_audio'] else '⏳ 미연결'
+            self.checklist_tree.insert('', 'end', iid=f"chk_{i}", values=(ent['group'], ent['name'], state_text))
+
+    def reload_repo_data(self, auto_triggered=False):
         repo = self.repo_var.get().strip()
         italy_data_path = os.path.join(repo, 'italy', 'italy_data.js')
         guide_js_path = os.path.join(repo, 'italy', 'audio_guides.js')
@@ -704,13 +1183,99 @@ class AudioBuilderApp:
             self.log(f'[경고] italy_data.js를 찾을 수 없습니다: {italy_data_path}')
             return
         try:
-            self.places, _ = load_places_from_italy_data(italy_data_path)
+            self.schema = load_repo_schema(italy_data_path)
+            self.places = self.schema['places']
             self.existing_guides = load_audio_guides(guide_js_path)
-            combo_vals = ['[🆕 체크리스트에 신규 장소로 추가]', '[⏭️ 이번 실행에서 제외]'] + [p['name'] for p in self.places]
-            self.target_combo['values'] = combo_vals
-            self.log(f'[준비] PLACES {len(self.places)}개 · 기존 오디오 가이드 {len(self.existing_guides)}개 로드 완료')
+            self.checklist_entries = build_missing_checklist_entries(self.schema, self.existing_guides)
+            self.last_mtimes = self.get_repo_mtimes(repo)
+
+            # 동적 콤보박스 갱신
+            self.new_day_combo['values'] = self.schema['groups']
+            if self.new_day_var.get() not in self.schema['groups'] and self.schema['groups']:
+                self.new_day_var.set(self.schema['groups'][-1])
+            self.new_type_combo['values'] = self.schema['place_types']
+            if self.new_type_var.get() not in self.schema['place_types'] and self.schema['place_types']:
+                self.new_type_var.set(self.schema['place_types'][0])
+
+            missing_entries = [e for e in self.checklist_entries if not e['has_audio']]
+            missing_groups = []
+            for g in self.schema['groups']:
+                cnt = sum(1 for e in missing_entries if e['group'] == g)
+                if cnt > 0:
+                    missing_groups.append(f'[미연결] {g}')
+
+            filter_options = ['전체 미연결', '전체 체크리스트'] + missing_groups + self.schema['groups']
+            self.checklist_filter_combo['values'] = filter_options
+            if self.checklist_filter_var.get() not in filter_options:
+                self.checklist_filter_var.set('전체 미연결')
+
+            self.missing_summary_var.set(f'미연결 {len(missing_entries)} / 전체 {len(self.checklist_entries)}')
+            self.update_target_combo_values()
+            self.refresh_checklist_tree()
+
+            prefix = '[자동 감지]' if auto_triggered else '[준비]'
+            self.log(
+                f'{prefix} 체크리스트 {len(self.checklist_entries)}개 '
+                f'(오디오 완료 {len(self.checklist_entries) - len(missing_entries)}개 · '
+                f'미연결 {len(missing_entries)}개) · 그룹 {len(self.schema["groups"])}개 로드'
+            )
+            if self.parsed_items and not auto_triggered:
+                self.analyze_input()
         except Exception as e:
             messagebox.showerror('로드 오류', f'데이터 읽기 실패: {e}')
+
+    def assign_checklist_to_selected_row(self):
+        chk_sel = self.checklist_tree.selection()
+        if not chk_sel:
+            messagebox.showinfo('안내', '왼쪽 체크리스트 목록에서 연결할 항목을 먼저 선택하세요.')
+            return
+        if self.selected_idx is None or self.selected_idx >= len(self.parsed_items):
+            messagebox.showinfo('안내', '오른쪽 원고 매칭 표에서 연결할 원고 행을 먼저 선택하세요.')
+            return
+        idx = int(chk_sel[0].replace('chk_', ''))
+        entry = self.checklist_entries[idx]
+        self.target_var.set(entry['name'])
+        self.apply_row_mapping()
+
+    def insert_missing_template(self):
+        filt = self.checklist_filter_var.get()
+        if filt.startswith('[미연결] '):
+            target_group = filt[len('[미연결] '):]
+            targets = [e for e in self.checklist_entries if not e['has_audio'] and e['group'] == target_group]
+            header = f'# {target_group} 오디오 가이드'
+        elif filt in self.schema['groups']:
+            targets = [e for e in self.checklist_entries if not e['has_audio'] and e['group'] == filt]
+            header = f'# {filt} 오디오 가이드'
+        else:
+            targets = [e for e in self.checklist_entries if not e['has_audio']]
+            header = '# 오디오 미연결 체크리스트 원고'
+
+        if not targets:
+            messagebox.showinfo('안내', '현재 필터에 오디오 미연결 항목이 없습니다.')
+            return
+
+        lines = [header, '']
+        num = 1
+        for ent in targets:
+            name = ent['name']
+            if any(name.endswith(k) for k in SPECIAL_BOOKEND_TITLES):
+                lines.append(f'## {name}')
+            else:
+                lines.append(f'## {num}. {name}')
+                num += 1
+            if ent.get('meta'):
+                lines.append(f'### {ent["meta"]}')
+            lines.append('')
+            lines.append('(여기에 오디오 가이드 대본 문단을 입력하세요.)')
+            lines.append('')
+            lines.append('---')
+            lines.append('')
+
+        template_text = '\n'.join(lines)
+        self.text_input.delete('1.0', 'end')
+        self.text_input.insert('1.0', template_text)
+        self.file_label_var.set(f'미연결 템플릿 ({len(targets)}개)')
+        self.log(f'[템플릿] 미연결 항목 {len(targets)}개 원고 뼈대를 입력창에 삽입했습니다.')
 
     def open_file(self):
         path = filedialog.askopenfilename(
@@ -755,10 +1320,23 @@ class AudioBuilderApp:
             messagebox.showwarning('파싱 실패', '인식된 장소 원고가 없습니다. 제목과 본문 형식을 확인해 주세요.')
             return
 
+        candidates = self.get_candidate_places()
+        shared_sn = self.schema['shared_search_names']
+        used_targets = set()
+
         self.parsed_items = []
         for sec in sections:
-            matched_name, match_kind = smart_match_place(sec['clean_title'], sec['subtitle'], self.places, self.existing_guides)
+            matched_name, match_kind = smart_match_place(
+                sec['clean_title'],
+                sec['subtitle'],
+                candidates,
+                self.existing_guides,
+                shared_search_names=shared_sn,
+                doc_context=sec.get('doc_context', ''),
+                used_targets=used_targets,
+            )
             if matched_name:
+                used_targets.add(matched_name)
                 target = matched_name
                 if matched_name in self.existing_guides:
                     status = f'♻️ 기존 덮어쓰기 ({match_kind})'
@@ -775,14 +1353,18 @@ class AudioBuilderApp:
                 'clean_title': sec['clean_title'],
                 'subtitle': sec['subtitle'],
                 'paragraphs': sec['paragraphs'],
+                'timeline': sec.get('timeline'),
+                'pause_count': sec.get('pause_count', 0),
                 'target': target,
                 'status': status,
                 'new_day': self.new_day_var.get(),
-                'new_type': 'landmark',
+                'new_type': self.new_type_var.get(),
             })
 
         self.refresh_tree()
-        self.log(f'[분석] 총 {len(self.parsed_items)}개 장소 파싱 완료 — 매칭 표를 확인한 뒤 실행하세요.')
+        total_pauses = sum(it.get('pause_count', 0) for it in self.parsed_items)
+        pause_msg = f' · 무음 정지 구간 {total_pauses}회 적용' if total_pauses else ''
+        self.log(f'[분석] 총 {len(self.parsed_items)}개 항목 파싱 완료{pause_msg} — 매칭 표를 확인한 뒤 실행하세요.')
 
     def refresh_tree(self):
         for row in self.tree.get_children():
@@ -869,12 +1451,12 @@ class AudioBuilderApp:
                         'searchName': item['subtitle'] or place_key,
                         'type': item['new_type'],
                         'days': [item['new_day']],
+                        'checklist': item['new_type'] == 'artwork' or item['new_day'] in self.schema['collection_keys'],
                         'description': item['subtitle'] or f'{place_key} 오디오 가이드',
                     })
                 else:
                     place_key = item['target']
 
-                # 기존 항목이면 기존 파일명 재사용
                 existing_entry = guides.get(place_key)
                 if existing_entry and existing_entry.get('audioSrc'):
                     rel_src = existing_entry['audioSrc']
@@ -886,7 +1468,7 @@ class AudioBuilderApp:
                 plan.append((item, place_key, rel_src))
 
             if new_places_to_add:
-                append_places_to_italy_data(italy_data_path, new_places_to_add)
+                append_places_to_italy_data(italy_data_path, new_places_to_add, collection_keys=self.schema['collection_keys'])
                 self.log(f'[체크리스트 추가] italy_data.js에 신규 {len(new_places_to_add)}개 장소 등록')
 
             self.log(f'[음성 생성 시작] 총 {len(plan)}개 · 음성={voice}')
@@ -908,7 +1490,6 @@ class AudioBuilderApp:
 
             results = asyncio.run(run_all())
 
-            # 신규/업데이트 항목 검증 및 병합
             added_keys = []
             for it, pkey, rel_src, dur, para_times in results:
                 out_path = os.path.join(repo, 'italy', rel_src)
@@ -952,7 +1533,7 @@ class AudioBuilderApp:
                 subprocess.run(['git', 'push'], cwd=repo, check=True)
                 self.log('[Git 완료] 원격 저장소 푸시까지 성공했습니다.')
 
-            self.root.after(0, lambda: self.reload_repo_data())
+            self.root.after(0, lambda: self.reload_repo_data(auto_triggered=True))
             self.root.after(0, lambda: messagebox.showinfo('완료', f'{len(added_keys)}개 장소 오디오 가이드 반영이 완료되었습니다!'))
         except Exception as e:
             self.log(f'[오류] {e}')
