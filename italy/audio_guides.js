@@ -7654,7 +7654,7 @@ const AUDIO_GUIDES = {
     ]
   },
   "🎧 기베르티의 〈그리스도의 세례〉": {
-    "title": "기베르티의 〈그리스도의 세례〉",
+    "title": "🎧 기베르티의 〈그리스도의 세례〉",
     "displayTitle": "🎧 기베르티의 〈그리스도의 세례〉",
     "subtitle": "",
     "paragraphs": [
