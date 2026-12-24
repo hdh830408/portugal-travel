@@ -1551,6 +1551,272 @@ const PLACES = [
     address: "Italy",
     description: "🎧 기베르티의 〈그리스도의 세례〉 오디오 가이드",
     days: ["DAY 6 오후"]
+  },
+
+  // ── 시에나 대성당 본당 작품별 오디오북 체크리스트 (22편: 3~24번) ──
+  {
+    name: "정문 앞 바닥 패널 · 입문 예식",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "3 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "외부 바닥 · 성직자들이 새겨진 패널",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "성직자들이 새겨진 외부 바닥. 대성당 정문 바로 앞에서 성당 진입 전 영적 준비와 정화를 상징하는 대리석 상감 패널",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "헤르메스 트리스메기스토스 패널",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "4 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "조반니 디 스테파노 · 1488 · 본당 중앙 통로 1번째",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "본당 중앙 통로 첫 번째 패널, 1488. 기독교 도래를 미리 알린 고대 현자로 묘사된 헤르메스 트리스메기스토스 패널",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "시에나의 암늑대와 동맹 도시들",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "5 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "본당 중앙 통로 2번째 · 로물루스와 레무스",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "시에나의 상징, 로물루스와 레무스. 가운데 SENA 문구와 암늑대, 주변 8개 동맹 도시 상징 동물이 새겨진 패널",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "성수대 (안토니오 페데리기)",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "6 · 제단·예배당·조각 (공식 1번)",
+    price: "OPA SI PASS 포함",
+    hours: "안토니오 페데리기 · 1462~1463",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "유리 원통으로 보호된 15세기 대리석 조각. 진입로 양옆에 대칭으로 선 대리석 성수대",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "제국의 독수리 패널",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "7 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "본당 중앙 통로 3번째 · 황제파 선언",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "황제파 도시 시에나의 정치적 선언. 신성로마제국을 상징하는 날개 편 독수리와 고딕 장미창 형태 문양",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "쿠마에의 시빌라 (젊은 모습과 노인)",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "8 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "1482~1483 · 베르길리우스 목가와 메시아 예언",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "베르길리우스의 목가와 메시아 예언. 10인의 시빌라 중 가장 권위 있는 예언자로 젊은 모습과 노인의 모습이 함께 묘사됨",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "에리트레아의 시빌라",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "9 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "안토니오 페데리기 공방 · 1482",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "첫 글자를 이으면 예수 그리스도가 되는 행시로 중세 기독교인에게 가장 추앙받은 시빌라 패널",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "핀투리키오의 지혜의 산",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "10 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "핀투리키오 · 1505 · 중앙 통로",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "바닥 패널 중 가장 유명한 걸작, 1505. 운명의 여신 포르투나, 험난한 산길을 오르는 현자들, 지혜의 여신과 소크라테스·크라테스 묘사",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "리비아의 시빌라",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "11 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "귀도치오 코차렐리 · 약 1483",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "SOLVS DEVS SVMMVS, 유일신 사상. 펼친 책의 유일신 명문과 선명한 그라피토 기법이 특징",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "피콜로미니 제단 (미켈란젤로 조각)",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "12 · 제단·예배당·조각 (공식 2번)",
+    price: "OPA SI PASS 포함",
+    hours: "안드레아 브레뇨 · 미켈란젤로 조각 4점",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "젊은 미켈란젤로의 조각 4점. 본당 왼쪽 제단 니치에 배치된 성 베드로·성 바오로 등 대리석 조각상",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "티부르티나의 시빌라",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "13 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "벤베누토 디 조반니 · 약 1483",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "아우구스투스 황제에게 메시아를 예언. 동방풍 터번 모자와 명판 위의 성령 비둘기가 특징",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "운명의 바퀴 패널",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "14 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "약 1372 제작 후 복원 · 중앙 통로",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "권력의 오름과 추락, 인생의 덧없음. 붉은 대리석 바퀴살에 매달린 네 인물을 통해 세속적 성공의 무상함을 전하는 패널",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "보티의 성모 예배당 (베르니니)",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "15 · 제단·예배당·조각 (공식 11~13번)",
+    price: "OPA SI PASS 포함",
+    hours: "베르니니 · 약 1661",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "1260년 몬타페르티 전투 서약의 성모. 시에나 노란 대리석 기둥과 베르니니의 성 제롬·막달라 마리아 조각이 모인 바로크 예배당",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "페르시아의 시빌라",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "16 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "우르바노 다 코르토나 참여 · 약 1483",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "가장 동방의 예언자. 하단 SIBILLA PERSICA 명문과 그리스도의 기적·구원을 가리키는 패널",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "지극히 거룩한 성체 경당",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "17 · 제단·예배당·조각 (공식 9번)",
+    price: "OPA SI PASS 포함",
+    hours: "기도 공간 · 알레산드로 카졸라니",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "별빛 천장과 〈목자들의 경배〉. 제단 오른쪽 부근에 위치한 조용한 기도 경당",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "니콜라 피사노의 설교단",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "18 · 제단·예배당·조각 (공식 4번)",
+    price: "OPA SI PASS 포함",
+    hours: "니콜라 피사노 · 1265~1268",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "1265~1268, 고딕 조각의 정점. 사자 받침 기둥, 7자유학과 베이스, 예수 수난과 최후의 심판 부조가 새겨진 팔각형 설교단",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "중앙 제단과 돔 천장",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "19 · 제단·예배당·조각 (공식 7~8번)",
+    price: "OPA SI PASS 포함",
+    hours: "두초 장미창 · 베카푸미 · 베키에타",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "두초 장미창, 베카푸미 프레스코, 청동 천사. 성가대석 목재 상감(7번)과 청동 성체 감실(8번), 발다사레 페루치 제대가 모인 중심 공간",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "리카르도 페트로니 무덤 기념비",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "20 · 제단·예배당·조각 (공식 5번)",
+    price: "OPA SI PASS 포함",
+    hours: "티노 디 카마이노 · 1314~1318",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "티노 디 카마이노, 14세기 초. 대리석 커튼을 걷어 올리는 두 천사와 고딕 천개 속 성모자상이 돋보이는 추기경 묘비",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "베툴리아의 포위 · 영아 학살 패널",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "21 · 바닥 대리석 패널",
+    price: "OPA SI PASS 포함",
+    hours: "1473~1482 · 마테오 디 조반니 외",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "바닥에서 가장 극적인 두 장면. 유딧의 적장 참수를 다룬 베툴리아의 포위와 연극 무대처럼 정교한 죄 없는 아이들의 학살 패널",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "세례 요한 채플 (도나텔로)",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "22 · 제단·예배당·조각 (공식 3번)",
+    price: "OPA SI PASS 포함",
+    hours: "도나텔로 · 1457 · 핀투리키오 벽화",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "도나텔로의 청동 세례 요한, 1457. 왼쪽 익랑 원형 채플 중앙의 청동상과 핀투리키오의 세례 요한 일대기 벽화",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "전장 패널 · 교황과 황제 흉상",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "23 · 바닥 패널 · 신랑 상부",
+    price: "OPA SI PASS 포함",
+    hours: "붉은 대리석 전투 장면 · 172 교황 & 32 황제",
+    type: "artwork",
+    checklist: true,
+    address: "Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "붉은 대리석 전투 장면과 흉상들. 본당 신랑 기둥 위 172명의 교황과 32명의 황제 흉상 및 대형 전장 패널",
+    days: ["시에나 대성당 본당"]
+  },
+  {
+    name: "피콜로미니 도서관 (핀투리키오)",
+    searchName: "Duomo di Siena Piazza del Duomo 8",
+    rating: "24 · 📚 피콜로미니 도서관",
+    price: "OPA SI PASS 포함",
+    hours: "핀투리키오 · 삼미신 조각 · 채색 필사본",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "피우스 2세 일대기 10화, 삼미신 조각. 시계 방향으로 읽는 핀투리키오 프레스코 10화와 그로테스크 천장, 채색 성가집 보존 공간",
+    days: ["시에나 대성당 본당"]
   }
 ];
 
@@ -1567,6 +1833,11 @@ const CHECKLIST_COLLECTIONS = [
     key: "시에나 성 요한 세례당",
     date: "5/28 · 7개 작품",
     title: "⛲ 시에나 성 요한 세례당 — 주요 작품별 오디오 가이드 체크리스트"
+  },
+  {
+    key: "시에나 대성당 본당",
+    date: "5/28 · 22개 항목",
+    title: "⛪ 시에나 대성당 본당 — 바닥 패널·제단·조각·피콜로미니 도서관 (3~24번)"
   }
 ];
 
