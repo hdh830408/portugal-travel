@@ -1817,6 +1817,128 @@ const PLACES = [
     address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
     description: "피우스 2세 일대기 10화, 삼미신 조각. 시계 방향으로 읽는 핀투리키오 프레스코 10화와 그로테스크 천장, 채색 성가집 보존 공간",
     days: ["시에나 대성당 본당"]
+  },
+
+  // ── 피콜로미니 도서관 — 피우스 2세 일대기 10화 체크리스트 ──
+  {
+    name: "바젤 공의회로의 출발과 폭풍우",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "1화 · 오른쪽 창문 가장 가까운 첫 칸",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 1/10 · 핀투리키오",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "흰 말을 탄 27세 청년 에네아. 왼쪽 먹구름과 번개, 오른쪽 위 맑은 하늘이 앞날의 시련과 희망을 암시",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "스코틀랜드 왕 제임스 1세 궁정의 외교관",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "2화 · 시계 방향 관람",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 2/10 · 핀투리키오",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "왕 왼쪽에서 설득하는 붉은 옷의 에네아, 원근법의 건축 배경, 아래 금빛 라틴어 비문",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "황제에게 계관시인 화관을 받다 (1442)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "3화 · 시계 방향 관람",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 3/10 · 1442년",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "왼쪽 왕좌의 프리드리히 3세, 웅장한 분홍빛 광장",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "교황 에우제니오 4세에게 충성 서약 (1445)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "4화 · 시계 방향 관람",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 4/10 · 1445년",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "교황의 발에 입 맞추는 에네아, 왼쪽 뒤 아치 너머 사제 서품 장면",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "황제와 약혼녀 엘레오노라의 만남 (1452)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "5화 · 시계 방향 관람",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 5/10 · 1452년",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "시에나 카몰리아 성문 밖, 두 사람 손을 맞잡아 주는 에네아. 이 장면은 와인 라벨에도 쓰임",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "추기경 승품, 붉은 모자를 받다 (1456)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "6화 · 시계 방향 관람",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 6/10 · 1456년",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "교황 칼리스토 3세가 붉은 모자를 씌우는 장면, 밀도 높은 군중 묘사",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "교황 피우스 2세 등극 대관식 (1458)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "7화 · 시계 방향 관람",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 7/10 · 1458년",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "삼중관을 쓰고 가마에 앉은 교황, 뒤로 길게 이어지는 대리석 기둥의 원근법",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "만토바 공의회 연설 (1459)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "8화 · 시계 방향 관람",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 8/10 · 1459년",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "오스만 제국에 맞선 십자군 결의, 오른쪽 왕좌의 피우스 2세와 기록하는 서기들",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "시에나의 성녀 카타리나 시성 (1461)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "9화 · 시계 방향 관람",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 9/10 · 1461년",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "흰 수도복의 성체 앞에서 촛불을 든 시민과 수도자들",
+    days: ["피콜로미니 도서관"]
+  },
+  {
+    name: "안코나 항구에서의 서거 (1464)",
+    searchName: "Libreria Piccolomini Duomo di Siena",
+    rating: "10화 · 첫 창문 바로 왼쪽",
+    price: "OPA SI PASS 포함",
+    hours: "피우스 2세 일대기 10/10 · 1464년",
+    type: "artwork",
+    checklist: true,
+    address: "Libreria Piccolomini, Duomo di Siena, Piazza del Duomo 8, Siena",
+    description: "가마에 앉아 항구를 바라보는 교황, 중앙의 외로운 나무가 고독한 삶을 상징, 1화의 바다와 수미상관",
+    days: ["피콜로미니 도서관"]
   }
 ];
 
@@ -1838,6 +1960,11 @@ const CHECKLIST_COLLECTIONS = [
     key: "시에나 대성당 본당",
     date: "5/28 · 22개 항목",
     title: "⛪ 시에나 대성당 본당 — 바닥 패널·제단·조각·피콜로미니 도서관 (3~24번)"
+  },
+  {
+    key: "피콜로미니 도서관",
+    date: "5/28 · 10화",
+    title: "📚 피콜로미니 도서관 — 피우스 2세 일대기 10화 (시계 방향)"
   }
 ];
 
