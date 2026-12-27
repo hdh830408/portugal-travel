@@ -133,12 +133,12 @@ const WeatherService = (() => {
     {
       id: 'roma',
       name: '로마',
-      sub: '트라스테베레 숙소',
+      sub: '산 피에트로 · 아우렐리오 숙소',
       region: 'roma',
       days: ['DAY 6 오후'],
-      lat: 41.8897,
-      lon: 12.4694,
-      elev: 21,
+      lat: 41.8975,
+      lon: 12.4480,
+      elev: 45,
       mayNorm: '5월 평년 14~25°C · 초여름 맑음'
     }
   ];

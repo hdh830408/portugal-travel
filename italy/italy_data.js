@@ -1227,14 +1227,14 @@ const PLACES = [
     days: ["DAY 6 오후"]
   },
   {
-    name: "로마 도착 (A due passi da Trastevere)",
-    searchName: "A due passi da Trastevere Roma",
+    name: "로마 도착 (Le Piazze di Roma Sweet Apartment San Pietro)",
+    searchName: "Le Piazze di Roma Sweet Apartment San Pietro 13 Via di San Telesforo Roma",
     rating: "로마 2박 숙소",
     price: "이동 · 주유 권장",
     hours: "순서 ⑪ · 오르비에토 출발 → 약 1.5~2h",
     type: "transport",
-    address: "Trastevere, Roma",
-    description: "A1 고속도로(시비타·고속도로 진입 전 주유 권장) 및 실시간 교통 확인 후 트라스테베레 숙소 또는 렌터카 반납지 이동",
+    address: "13 Via di San Telesforo, Aurelio, 00165 Roma",
+    description: "A1 고속도로(시비타·고속도로 진입 전 주유 권장) 및 실시간 교통 확인 후 산 피에트로 인근 숙소(Le Piazze di Roma Sweet Apartment San Pietro · 체크인 14:00~20:00) 또는 렌터카 반납지 이동",
     days: ["DAY 6 오후"]
   },
 
@@ -2145,7 +2145,7 @@ const ITINERARY = [
       { time: "순서 ⑧", activity: "🌿 [선택] 몬티키엘로 (Monticchiello) — 성곽·골목 (15~20분 · 시간 부족 시 생략하고 시비타 직행)" },
       { time: "순서 ⑨", activity: "🎫 시비타 디 반뇨레쪼 (Civita di Bagnoregio) — 보행교(Ponte di Civita) 건너 절벽 위 중세 마을 관람 (60~90분 · 통행료/운동화)" },
       { time: "순서 ⑩", activity: "⛪ [선택] 오르비에토 (Orvieto) — 오르비에토 대성당 · 구시가지 (60~90분 · 로마 도착 늦어지면 생략)" },
-      { time: "순서 ⑪", activity: "🚗 오르비에토 출발 → 로마 도착 (A1 고속도로 전 주유 권장 · 약 1시간 30분~2시간 → 트라스테베레 숙소·렌터카 반납)" }
+      { time: "순서 ⑪", activity: "🚗 오르비에토 출발 → 로마 도착 (A1 고속도로 전 주유 권장 · 약 1시간 30분~2시간 → 산 피에트로 숙소 20시 전 체크인·렌터카 반납)" }
     ],
     tips: [
       "🧳 렌터카 주차 & 짐 주의: 도로변(SS146·SS2) 무단 정차를 피하고, 로마 이동일 캐리어가 실려 있으니 트렁크 커버를 반드시 닫고 귀중품은 휴대하세요.",
@@ -2452,7 +2452,7 @@ const ROUTES = {
         places: [
           "시비타 디 반뇨레쪼 (Civita di Bagnoregio)",
           "오르비에토 (Orvieto)",
-          "로마 도착 (A due passi da Trastevere)"
+          "로마 도착 (Le Piazze di Roma Sweet Apartment San Pietro)"
         ],
         highlights: ["시비타 디 반뇨레쪼 (Civita di Bagnoregio)"]
       }
